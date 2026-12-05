@@ -1,0 +1,34 @@
+{
+  "name": "MnCast Squeezelite",
+  "version": "s31-v0.1.0-exp-usb",
+  "new_install_prompt_erase": true,
+  "new_install_improv_wait_time": 60,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S31",
+      "parts": [
+        {
+          "path": "bootloader.bin",
+          "offset": 8192
+        },
+        {
+          "path": "partition-table.bin",
+          "offset": 32768
+        },
+        {
+          "path": "ota_data_initial.bin",
+          "offset": 53248
+        },
+        {
+          "path": "recovery.bin",
+          "offset": 65536
+        },
+        {
+          "path": "squeezelite.bin",
+          "offset": 4259840
+        }
+      ]
+    }
+  ],
+  "keep_user_data": true
+}

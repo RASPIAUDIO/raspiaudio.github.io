@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>USB Configurator | RASPIAUDIO</title>
+  <script type="module" src="../S31/Squeezelite/web/install-button.js"></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@improv-wifi/serial-sdk@3.1.1/+esm"></script>
+  <script type="module" src="./configurator.js"></script>
+  <style>
+    :root{font:16px/1.5 system-ui,sans-serif;color-scheme:dark;--page:#0d1521;--panel:#172435;--line:#354966;--text:#edf5ff;--muted:#b3c5db;--accent:#89d4ff;background:var(--page);color:var(--text)}
+    body{margin:0 auto;max-width:1220px;padding:24px clamp(16px,4vw,48px) 36px}header{margin-bottom:20px}a{color:var(--accent)}
+    h1{font-size:clamp(2rem,4vw,3rem);line-height:1.08;margin:.45rem 0}h2{font-size:1.2rem;margin:0 0 .7rem}p{color:var(--muted);margin:.65rem 0 0}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+    label{display:block;color:var(--muted);font-size:.9rem;margin-bottom:5px} select{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--page);color:var(--text)}
+    button{font:600 .94rem system-ui,sans-serif;cursor:pointer;padding:9px 13px;border:1px solid #536e8e;border-radius:7px;background:#233852;color:var(--text)}button.primary{background:var(--accent);border-color:var(--accent);color:#082137}button:disabled{opacity:.55;cursor:default}
+    .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.settings{margin-top:16px;overflow:hidden;padding:0}.toolbar{padding:10px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar h2{margin:0 auto 0 0}.toolbar button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+    iframe{width:100%;height:clamp(590px,75vh,900px);border:0;background:#111b2b;display:block}#status{min-height:1.5em;color:var(--accent)}#status[data-error]{color:#ffb8a5}[hidden]{display:none!important}
+  </style>
+</head>
+<body>
+  <header><a href="../">RASPIAUDIO Apps</a><h1>USB Configurator</h1><p>Install firmware and open the device settings over USB.</p></header>
+  <main>
+    <div class="cards">
+      <section class="card">
+        <h2>Firmware</h2>
+        <label for="device">Device to flash</label>
+        <select id="device"><option value="mncast-s31">MnCast · Squeezelite ESP32-S31</option><option value="muse-s3">Muse Radio · ESP32-S3</option></select>
+        <div class="row"><esp-web-install-button id="installer"><button slot="activate">Install firmware</button></esp-web-install-button></div>
+        <p>Keep the erase option unchecked to retain existing settings. Close the installer when it finishes.</p>
+      </section>
+      <section class="card">
+        <h2>Connect to the radio</h2>
+        <div class="row"><button id="connect" class="primary">Open settings over USB</button><button id="disconnect" hidden>Disconnect</button>
+          <improv-wifi-serial-launch-button id="wifi"><button slot="activate">Quick Wi-Fi setup</button></improv-wifi-serial-launch-button></div>
+        <p>Choose the radio's serial port. After a flash the port can appear under a new name.</p>
+        <p id="status" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+    <section class="card settings" id="settings" hidden>
+      <div class="toolbar"><h2 id="radio">Device settings</h2><button id="system" aria-pressed="true">System</button><button id="setup" aria-pressed="false" hidden>Wi-Fi &amp; presets</button></div>
+      <iframe id="panel" sandbox="allow-scripts allow-forms allow-modals" title="Settings served by the connected radio"></iframe>
+    </section>
+  </main>
+</body>
+</html>
