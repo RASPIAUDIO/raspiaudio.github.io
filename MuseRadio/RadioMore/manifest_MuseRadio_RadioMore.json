@@ -1,13 +1,27 @@
 {
-  "name": "MuseRadio - Radio & more",
-  "version": "2.0-rc2-509a7c3",
+  "name": "Muse Radio",
+  "version": "2.0-network-preview-r35",
+  "new_install_prompt_erase": true,
+  "new_install_improv_wait_time": 30,
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "./MuseRadio-Radio-and-more-V2.0-rc2-full.bin",
+          "path": "../../SerialConfig/firmware/s3/bootloader.bin?v=r35",
           "offset": 0
+        },
+        {
+          "path": "../../SerialConfig/firmware/s3/partitions.bin?v=r35",
+          "offset": 32768
+        },
+        {
+          "path": "../../SerialConfig/firmware/s3/boot_app0.bin?v=r35",
+          "offset": 57344
+        },
+        {
+          "path": "../../SerialConfig/firmware/s3/firmware.bin?v=r35",
+          "offset": 4194304
         }
       ]
     }

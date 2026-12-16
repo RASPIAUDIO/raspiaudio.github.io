@@ -6,7 +6,7 @@
   <title>USB Configurator | RASPIAUDIO</title>
   <script type="module" src="../S31/Squeezelite/web/install-button.js"></script>
   <script type="module" src="https://cdn.jsdelivr.net/npm/@improv-wifi/serial-sdk@3.1.1/+esm"></script>
-  <script type="module" src="./configurator.js"></script>
+  <script type="module" src="./configurator.js?v=mr35"></script>
   <style>
     :root{font:16px/1.5 system-ui,sans-serif;color-scheme:dark;--page:#0d1521;--panel:#172435;--line:#354966;--text:#edf5ff;--muted:#b3c5db;--accent:#89d4ff;background:var(--page);color:var(--text)}
     body{margin:0 auto;max-width:1220px;padding:24px clamp(16px,4vw,48px) 36px}header{margin-bottom:20px}a{color:var(--accent)}
@@ -25,9 +25,18 @@
       <section class="card">
         <h2>Firmware</h2>
         <label for="device">Device to flash</label>
-        <select id="device"><option value="mncast-s31">MnCast · Squeezelite ESP32-S31</option><option value="muse-s3">Muse Radio · ESP32-S3</option></select>
+        <select id="device"><option value="mncast-s31">MnCast · Squeezelite ESP32-S31</option><option value="muse-s3">Muse Radio · ESP32-S3 · r35</option></select>
+        <div id="museInstall" hidden>
+          <label for="installMode" style="margin-top:12px">Muse Radio · Radio &amp; more r35</label>
+          <select id="installMode">
+            <option value="update">Update · keep networks and presets</option>
+            <option value="factory">First install · replace settings and presets</option>
+          </select>
+          <p id="museHelp" aria-live="polite"></p>
+          <p>Start in BOOT mode by holding the button inside the headphone jack while powering on. Select the ESP32-S3 serial port. After the flash, power-cycle if needed and reconnect to the radio's new USB port.</p>
+        </div>
         <div class="row"><esp-web-install-button id="installer"><button slot="activate">Install firmware</button></esp-web-install-button></div>
-        <p>Keep the erase option unchecked to retain existing settings. Close the installer when it finishes.</p>
+        <p id="installHelp">Keep the erase option unchecked to retain existing settings. Close the installer when it finishes.</p>
       </section>
       <section class="card">
         <h2>Connect to the radio</h2>

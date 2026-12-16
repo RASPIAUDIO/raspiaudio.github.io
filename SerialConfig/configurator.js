@@ -2,7 +2,7 @@ import { SerialSettings } from "./transport.js";
 
 const profiles = {
   "mncast-s31": {title: "MnCast · Squeezelite ESP32-S31", manifest: "./firmware/s31/manifest.json", page: "/"},
-  "muse-s3": {title: "Muse Radio · ESP32-S3", manifest: "./firmware/s3/manifest.json", page: "/system"},
+  "muse-s3": {title: "Muse Radio · ESP32-S3", manifest: "./firmware/s3/manifest.json?v=r35", page: "/system"},
 };
 const ui = Object.fromEntries([...document.querySelectorAll("[id]")].map(element => [element.id, element]));
 const radioOrigin = "http://radio.invalid";
@@ -24,7 +24,14 @@ function status(message, error = false) {
 }
 
 function updateInstaller() {
-  const manifest = profiles[ui.device.value].manifest;
+  const muse = ui.device.value === "muse-s3";
+  ui.museInstall.hidden = !muse || Boolean(link);
+  ui.installHelp.hidden = muse;
+  const factory = muse && ui.installMode.value === "factory";
+  ui.museHelp.textContent = factory
+    ? "For a blank device or a different storage layout. This replaces the radio’s saved Wi-Fi networks, stations and local settings with factory defaults."
+    : "For Radio & more or the network preview with a working preset filesystem. Leave Erase unchecked. For a blank board, select First install.";
+  const manifest = factory ? "./firmware/s3/factory.json?v=r35" : profiles[ui.device.value].manifest;
   ui.installer.manifest = manifest;
   ui.installer.setAttribute("manifest", manifest);
 }
@@ -98,6 +105,9 @@ async function render(reply, path, generation) {
     } else script.remove();
   }
   if (!link || generation !== navigation) return;
+  if (path === "/system" && !ui.setup.hidden) {
+    ui.setup.textContent = settings.querySelector("#radioSettings") ? "Wi-Fi" : "Wi-Fi & presets";
+  }
   currentPage = path;
   activeChannel = channel;
   // A frame mounted inside a hidden section can retain a zero-sized viewport.
@@ -130,6 +140,8 @@ async function disconnect(message = "USB disconnected.") {
   ui.panel.srcdoc = "";
   ui.settings.hidden = ui.disconnect.hidden = true;
   ui.installer.hidden = ui.wifi.hidden = false;
+  ui.installMode.value = "update";
+  updateInstaller();
   ui.connect.disabled = false;
   await previous?.close();
   status(message);
@@ -169,7 +181,14 @@ ui.connect.addEventListener("click", async () => {
 });
 
 ui.disconnect.addEventListener("click", () => disconnect());
-ui.device.addEventListener("change", updateInstaller);
+if (new URLSearchParams(location.search).get("device") === "muse-s3") {
+  ui.device.value = "muse-s3";
+}
+ui.device.addEventListener("change", () => {
+  ui.installMode.value = "update";
+  updateInstaller();
+});
+ui.installMode.addEventListener("change", updateInstaller);
 ui.system.addEventListener("click", () => openPage("/system").catch(error => status(error.message, true)));
 ui.setup.addEventListener("click", () => openPage("/setup").catch(error => status(error.message, true)));
 window.addEventListener("message", async event => {

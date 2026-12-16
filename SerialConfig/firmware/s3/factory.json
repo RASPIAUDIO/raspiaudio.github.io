@@ -1,0 +1,33 @@
+{
+  "name": "Muse Radio",
+  "version": "2.0-network-preview-r35",
+  "new_install_prompt_erase": true,
+  "new_install_improv_wait_time": 30,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "bootloader.bin?v=r35",
+          "offset": 0
+        },
+        {
+          "path": "partitions.bin?v=r35",
+          "offset": 32768
+        },
+        {
+          "path": "boot_app0.bin?v=r35",
+          "offset": 57344
+        },
+        {
+          "path": "littlefs-r35.bin?v=r35",
+          "offset": 3211264
+        },
+        {
+          "path": "firmware.bin?v=r35",
+          "offset": 4194304
+        }
+      ]
+    }
+  ]
+}
