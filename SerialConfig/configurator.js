@@ -100,8 +100,12 @@ async function render(reply, path, generation) {
   if (!link || generation !== navigation) return;
   currentPage = path;
   activeChannel = channel;
-  ui.panel.srcdoc = `<!doctype html>${settings.documentElement.outerHTML}`;
+  // A frame mounted inside a hidden section can retain a zero-sized viewport.
+  // Mount it only after the settings section is visible, including on reconnect.
+  ui.panel.remove();
   ui.settings.hidden = false;
+  ui.panel.srcdoc = `<!doctype html>${settings.documentElement.outerHTML}`;
+  ui.settings.append(ui.panel);
   ui.system.setAttribute("aria-pressed", String(!path.startsWith("/setup")));
   ui.setup.setAttribute("aria-pressed", String(path.startsWith("/setup")));
   status(`${profiles[profile].title} · connected over USB`);
