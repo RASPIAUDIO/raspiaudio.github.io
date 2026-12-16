@@ -6,7 +6,7 @@
   <title>USB Configurator | RASPIAUDIO</title>
   <script type="module" src="../S31/Squeezelite/web/install-button.js"></script>
   <script type="module" src="https://cdn.jsdelivr.net/npm/@improv-wifi/serial-sdk@3.1.1/+esm"></script>
-  <script type="module" src="./configurator.js?v=mr35"></script>
+  <script type="module" src="./configurator.js?v=auto35-1"></script>
   <style>
     :root{font:16px/1.5 system-ui,sans-serif;color-scheme:dark;--page:#0d1521;--panel:#172435;--line:#354966;--text:#edf5ff;--muted:#b3c5db;--accent:#89d4ff;background:var(--page);color:var(--text)}
     body{margin:0 auto;max-width:1220px;padding:24px clamp(16px,4vw,48px) 36px}header{margin-bottom:20px}a{color:var(--accent)}
@@ -17,38 +17,75 @@
     .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.settings{margin-top:16px;overflow:hidden;padding:0}.toolbar{padding:10px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar h2{margin:0 auto 0 0}.toolbar button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
     iframe{width:100%;height:clamp(590px,75vh,900px);border:0;background:#111b2b;display:block}#status{min-height:1.5em;color:var(--accent)}#status[data-error]{color:#ffb8a5}[hidden]{display:none!important}
   </style>
+  <link rel="stylesheet" href="./muse.css?v=1">
 </head>
 <body>
-  <header><a href="../">RASPIAUDIO Apps</a><h1>USB Configurator</h1><p>Install firmware and open the device settings over USB.</p></header>
+  <header id="genericHeader"><a href="../">RASPIAUDIO Apps</a><h1>USB Configurator</h1><p>Install firmware and open the device settings over USB.</p></header>
+  <nav id="radioNav" hidden>
+    <a class="brand" href="../"><svg width="30" height="28" viewBox="0 0 30 28" aria-hidden="true"><path d="M3 11v6M9 5v18M15 2v24M21 7v14M27 11v6" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>RASPIAUDIO <span>Apps</span></a>
+    <div><a href="https://raspiaudio.com/product/muse-radio/" target="_blank" rel="noopener">Muse Radio ↗</a>
+    <a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/radio-and-more#readme" target="_blank" rel="noopener">GitHub ↗</a></div>
+  </nav>
   <main>
+    <div id="intro" hidden>
+      <div class="copy">
+        <b class="edition">RADIO &amp; MORE &nbsp; / &nbsp; r35 PREVIEW</b>
+        <h1>Muse Radio <em>S3</em></h1>
+        <p>Save your favorite stations on the radio. Stream over AirPlay 2 or Sendspin, or plug in for USB audio.</p>
+        <a href="#tour">Explore the controls ↓</a>
+      </div>
+      <div class="stage">
+        <img loading="lazy" src="../MuseRadio/MuseRadio.png" alt="Muse Radio with two dials, three preset buttons and a color display">
+      </div>
+    </div>
     <div class="cards">
-      <section class="card">
-        <h2>Firmware</h2>
-        <label for="device">Device to flash</label>
-        <select id="device"><option value="mncast-s31">MnCast · Squeezelite ESP32-S31</option><option value="muse-s3">Muse Radio · ESP32-S3 · r35</option></select>
-        <div id="museInstall" hidden>
-          <label for="installMode" style="margin-top:12px">Muse Radio · Radio &amp; more r35</label>
-          <select id="installMode">
-            <option value="update">Update · keep networks and presets</option>
-            <option value="factory">First install · replace settings and presets</option>
-          </select>
-          <p id="museHelp" aria-live="polite"></p>
-          <p>Start in BOOT mode by holding the button inside the headphone jack while powering on. Select the ESP32-S3 serial port. After the flash, power-cycle if needed and reconnect to the radio's new USB port.</p>
+      <section class="card" id="flashCard">
+        <h2 id="flashTitle">Firmware</h2>
+        <div id="picker">
+          <label for="device">Device to flash</label>
+          <select id="device"><option value="mncast-s31">MnCast · Squeezelite ESP32-S31</option><option value="muse-s3">Muse Radio · ESP32-S3 · r35</option></select>
         </div>
-        <div class="row"><esp-web-install-button id="installer"><button slot="activate">Install firmware</button></esp-web-install-button></div>
+        <div id="museInstall" hidden>
+          <p>Hold the BOOT button inside the headphone jack while powering on. Select the radio’s bootloader port.</p>
+          <button class="primary" id="museFlash">Install r35</button>
+          <label class="erase"><input type="checkbox" id="eraseAll" autocomplete="off" aria-describedby="museHelp"> Erase all</label>
+          <p id="museHelp" aria-live="polite"></p>
+          <progress id="flashProgress" max="100" aria-label="Firmware progress" hidden></progress>
+          <p id="flashStatus" role="status" hidden></p>
+        </div>
+        <div class="row" id="legacy"><esp-web-install-button id="installer"><button slot="activate">Install firmware</button></esp-web-install-button></div>
         <p id="installHelp">Keep the erase option unchecked to retain existing settings. Close the installer when it finishes.</p>
       </section>
-      <section class="card">
+      <section class="card" id="connectCard">
         <h2>Connect to the radio</h2>
+        <p id="settingsHelp" hidden>Already installed? Start normally with a USB data cable. Choose the radio’s serial port to edit Wi-Fi, presets and sound.</p>
         <div class="row"><button id="connect" class="primary">Open settings over USB</button><button id="disconnect" hidden>Disconnect</button>
           <improv-wifi-serial-launch-button id="wifi"><button slot="activate">Quick Wi-Fi setup</button></improv-wifi-serial-launch-button></div>
-        <p>Choose the radio's serial port. After a flash the port can appear under a new name.</p>
+        <p id="portHelp">Choose the radio's serial port. After a flash the port can appear under a new name.</p>
         <p id="status" role="status" aria-live="polite"></p>
       </section>
     </div>
     <section class="card settings" id="settings" hidden>
       <div class="toolbar"><h2 id="radio">Device settings</h2><button id="system" aria-pressed="true">System</button><button id="setup" aria-pressed="false" hidden>Wi-Fi &amp; presets</button></div>
       <iframe id="panel" sandbox="allow-scripts allow-forms allow-modals" title="Settings served by the connected radio"></iframe>
+    </section>
+    <section id="tour" hidden>
+      <h2>On the radio</h2>
+      <p>Tap ✓ to switch between radio and USB. Hold it for five seconds to set up Wi-Fi.</p>
+      <div class="screens">
+        <figure><img loading="lazy" src="muse/radio.png" alt="Internet radio tuned to FIP"><figcaption>Internet radio</figcaption></figure>
+        <figure><img loading="lazy" src="muse/airplay.png" alt="AirPlay with song and artist"><figcaption>AirPlay 2</figcaption></figure>
+        <figure><img loading="lazy" src="muse/sendspin.png" alt="Sendspin with album art and time"><figcaption>Sendspin</figcaption></figure>
+        <figure><img loading="lazy" src="muse/usb.png" alt="USB audio with spectrum"><figcaption>USB audio</figcaption></figure>
+      </div>
+      <small>Simulated r35 screens with example tracks.</small>
+      <details open><summary>Front panel and shortcuts</summary><img loading="lazy" src="muse/front.svg" alt="Upper dial controls volume, lower dial chooses stations. Tap buttons 1, 2 or 3 for your favorites."></details>
+      <details><summary>More screens · Wi-Fi, station dial and diagnostics</summary><div class="moreScreens"><img loading="lazy" src="muse/portal.png" alt="Example Wi-Fi QR for demonstration only"><img loading="lazy" src="muse/choose.png" alt="Selecting a station using the lower dial"><img loading="lazy" src="muse/info.png" alt="Hold volume for 1.2 seconds and release to show audio diagnostics"></div><small>Scan the QR code on your own radio. Turn and press the lower dial to choose a station. Hold the volume dial for 1.2 seconds and release to see diagnostics.</small></details>
+      <details><summary>Save a Wi-Fi network</summary><p>Open Wi-Fi, choose your network and click Save network. The radio restarts. On a phone, scan the QR code on your own radio.</p><img loading="lazy" src="muse/wifi.png" alt="Wi-Fi settings with an example network"></details>
+      <details><summary>Assign a station to a button</summary><p>Open System → Radio Settings. Choose a preset number, search the catalog, select a station and click Put selected radio in preset. You can also paste a direct stream URL under Manual radio.</p><img loading="lazy" src="muse/presets.png" alt="Assigning FIP Jazz to button 3"></details>
+      <details><summary>Set up AirPlay 2 or Music Assistant</summary><p>Under System → Services, enable a service, save and restart. For Sendspin, use Show pairing token and enter it in Music Assistant. Keep the token private.</p><img loading="lazy" src="muse/services.png" alt="Services and pairing settings"></details>
+      <details><summary>Adjust the sound</summary><p>Under System → Sound, set the ten EQ bands in dB. Try loudness compensation at low volume and save.</p><img loading="lazy" src="muse/sound.png" alt="Equalizer and loudness controls"></details>
+      <footer><a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/radio-and-more#setup-walkthrough">Full guide on GitHub ↗</a><a href="https://raspiaudio.com/product/muse-radio/">Muse Radio product page ↗</a><a href="https://raspiaudio.com/">All RaspiAudio products ↗</a></footer>
     </section>
   </main>
 </body>

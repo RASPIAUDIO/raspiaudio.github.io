@@ -2,7 +2,7 @@ import { SerialSettings } from "./transport.js";
 
 const profiles = {
   "mncast-s31": {title: "MnCast · Squeezelite ESP32-S31", manifest: "./firmware/s31/manifest.json", page: "/"},
-  "muse-s3": {title: "Muse Radio · ESP32-S3", manifest: "./firmware/s3/manifest.json?v=r35", page: "/system"},
+  "muse-s3": {title: "Muse Radio · ESP32-S3", page: "/system"},
 };
 const ui = Object.fromEntries([...document.querySelectorAll("[id]")].map(element => [element.id, element]));
 const radioOrigin = "http://radio.invalid";
@@ -23,18 +23,83 @@ function status(message, error = false) {
   ui.status.toggleAttribute("data-error", error);
 }
 
+const directMuse = new URLSearchParams(location.search).get("device") === "muse-s3";
+let flashing = false;
 function updateInstaller() {
   const muse = ui.device.value === "muse-s3";
-  ui.museInstall.hidden = !muse || Boolean(link);
-  ui.installHelp.hidden = muse;
-  const factory = muse && ui.installMode.value === "factory";
-  ui.museHelp.textContent = factory
-    ? "For a blank device or a different storage layout. This replaces the radio’s saved Wi-Fi networks, stations and local settings with factory defaults."
-    : "For Radio & more or the network preview with a working preset filesystem. Leave Erase unchecked. For a blank board, select First install.";
-  const manifest = factory ? "./firmware/s3/factory.json?v=r35" : profiles[ui.device.value].manifest;
-  ui.installer.manifest = manifest;
-  ui.installer.setAttribute("manifest", manifest);
+  document.body.classList.toggle("muse", muse);
+  document.title = muse ? "Muse Radio S3 · Radio & more r35 | RaspiAudio" : "USB Configurator | RASPIAUDIO";
+  ui.genericHeader.hidden = muse;
+  ui.radioNav.hidden = ui.tour.hidden = !muse;
+  ui.intro.hidden = !muse || Boolean(link);
+  ui.picker.hidden = directMuse && muse;
+  ui.flashCard.hidden = Boolean(link);
+  ui.flashTitle.textContent = muse ? "Install Radio & more" : "Firmware";
+  ui.museInstall.hidden = !muse;
+  ui.legacy.hidden = ui.installHelp.hidden = muse;
+  ui.settingsHelp.hidden = !muse || Boolean(link);
+  ui.portHelp.hidden = muse;
+  ui.museFlash.disabled = !navigator.serial || flashing;
+  if (!muse) {
+    ui.installer.manifest = profiles[ui.device.value].manifest;
+    ui.installer.setAttribute("manifest", ui.installer.manifest);
+  }
+  eraseHelp();
 }
+
+function eraseHelp() {
+  ui.museHelp.classList.toggle("danger", ui.eraseAll.checked);
+  ui.museHelp.textContent = ui.eraseAll.checked
+    ? "Warning: this permanently erases the entire flash, including stations, Wi-Fi networks, pairings and settings. Factory presets will replace yours."
+    : "Automatic setup keeps existing presets and Wi-Fi on compatible radios. Empty storage gets factory presets.";
+}
+
+function report(message, percentage, error = false) {
+  ui.flashStatus.hidden = false;
+  ui.flashStatus.toggleAttribute("data-error", error);
+  ui.flashStatus.textContent = message;
+  ui.flashProgress.hidden = error || !flashing;
+  if (percentage === undefined) ui.flashProgress.removeAttribute("value");
+  else ui.flashProgress.value = percentage;
+}
+
+function preventClose(event) {
+  event.preventDefault();
+  event.returnValue = "";
+}
+
+ui.museFlash.addEventListener("click", async () => {
+  if (flashing || link || ui.device.value !== "muse-s3") return;
+  const erase = ui.eraseAll.checked;
+  flashing = true;
+  ui.device.disabled = ui.eraseAll.disabled = ui.connect.disabled = ui.museFlash.disabled = true;
+  ui.wifi.hidden = true;
+  let selected = false;
+  try {
+    report("Select the Muse Radio S3 bootloader port.");
+    const port = await navigator.serial.requestPort();
+    selected = true;
+    if (erase && !window.confirm("Erase ALL flash on this radio? Saved stations, Wi-Fi networks, pairings and settings will be permanently lost and replaced with factory defaults.")) {
+      report("Cancelled. Nothing was written.");
+      return;
+    }
+    window.addEventListener("beforeunload", preventClose);
+    const {flashPort} = await import("./muse-install.mjs?v=r35-1");
+    const result = await flashPort(port, erase, report);
+    report(result + " Restart the radio if needed, then open settings over USB.", 100);
+  } catch (error) {
+    if (!selected && error.name === "NotFoundError") report("No port selected. Nothing was written.");
+    else report(error.message + " Check the USB data cable and BOOT mode, then try again.", undefined, true);
+  } finally {
+    window.removeEventListener("beforeunload", preventClose);
+    flashing = false;
+    ui.flashProgress.hidden = ui.wifi.hidden = ui.eraseAll.checked = false;
+    ui.device.disabled = ui.eraseAll.disabled = ui.connect.disabled = ui.museFlash.disabled = false;
+    eraseHelp();
+  }
+});
+ui.eraseAll.addEventListener("change", eraseHelp);
+window.addEventListener("pageshow", () => { if (!flashing) { ui.eraseAll.checked = false; eraseHelp(); } });
 
 function devicePath(input, base = currentPage || "/") {
   const url = new URL(input, radioOrigin + base);
@@ -140,7 +205,8 @@ async function disconnect(message = "USB disconnected.") {
   ui.panel.srcdoc = "";
   ui.settings.hidden = ui.disconnect.hidden = true;
   ui.installer.hidden = ui.wifi.hidden = false;
-  ui.installMode.value = "update";
+  ui.eraseAll.checked = false;
+  ui.flashStatus.hidden = true;
   updateInstaller();
   ui.connect.disabled = false;
   await previous?.close();
@@ -148,6 +214,8 @@ async function disconnect(message = "USB disconnected.") {
 }
 
 ui.connect.addEventListener("click", async () => {
+  if (flashing || link) return;
+  ui.flashCard.hidden = true;
   ui.connect.disabled = true;
   status("Select the radio's USB serial port…");
   const serial = new SerialSettings();
@@ -155,7 +223,7 @@ ui.connect.addEventListener("click", async () => {
     const port = await navigator.serial.requestPort();
     link = serial;
     await serial.open(port);
-    ui.installer.hidden = ui.wifi.hidden = true;
+    ui.installer.hidden = ui.wifi.hidden = ui.intro.hidden = ui.settingsHelp.hidden = true;
     ui.disconnect.hidden = false;
     status("Identifying the radio…");
     for (let attempt = 0; attempt < 4 && !profile; attempt++) {
@@ -181,14 +249,15 @@ ui.connect.addEventListener("click", async () => {
 });
 
 ui.disconnect.addEventListener("click", () => disconnect());
-if (new URLSearchParams(location.search).get("device") === "muse-s3") {
+if (directMuse) {
   ui.device.value = "muse-s3";
 }
 ui.device.addEventListener("change", () => {
-  ui.installMode.value = "update";
+  ui.eraseAll.checked = false;
+  ui.flashStatus.hidden = true;
   updateInstaller();
 });
-ui.installMode.addEventListener("change", updateInstaller);
+
 ui.system.addEventListener("click", () => openPage("/system").catch(error => status(error.message, true)));
 ui.setup.addEventListener("click", () => openPage("/setup").catch(error => status(error.message, true)));
 window.addEventListener("message", async event => {
