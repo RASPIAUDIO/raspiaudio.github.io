@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>USB Configurator | RASPIAUDIO</title>
   <script type="module" src="../S31/Squeezelite/web/install-button.js"></script>
-  <script type="module" src="./configurator.js?v=radio-edition-8"></script>
+  <script type="module" src="./configurator.js?v=radio-edition-9"></script>
   <style>
     :root{font:16px/1.5 system-ui,sans-serif;color-scheme:dark;--page:#0d1521;--panel:#172435;--line:#354966;--text:#edf5ff;--muted:#b3c5db;--accent:#89d4ff;background:var(--page);color:var(--text)}
     body{margin:0 auto;max-width:1220px;padding:24px clamp(16px,4vw,48px) 36px}header{margin-bottom:20px}a{color:var(--accent)}
@@ -23,7 +23,7 @@
   <nav id="radioNav" hidden>
     <a class="brand" href="../"><svg width="30" height="28" viewBox="0 0 30 28" aria-hidden="true"><path d="M3 11v6M9 5v18M15 2v24M21 7v14M27 11v6" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>RASPIAUDIO <span>Apps</span></a>
     <div><a href="https://raspiaudio.com/product/muse-radio/" target="_blank" rel="noopener">Muse Radio ↗</a>
-    <a id="guideLink" href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/codex/muse-radio-squeezelite-beta19#readme" target="_blank" rel="noopener">GitHub ↗</a></div>
+    <a id="guideLink" href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/codex/muse-radio-squeezelite-beta21#readme" target="_blank" rel="noopener">GitHub ↗</a></div>
   </nav>
   <main>
     <div id="intro" hidden>
@@ -67,7 +67,7 @@
             </ol>
           </div>
           <p>Click Install and select the ESP32-S3 bootloader port.</p>
-          <p id="museLmsNotice" hidden><strong>New in LMS</strong> · Play MP3 directly. Tested in emulation only. WAV and AIFF may end early. <a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/v2.0-squeezelite-beta19" target="_blank" rel="noopener">Release notes</a></p>
+          <p id="museLmsNotice" hidden><strong>New in Beta 21</strong> · Browse your LMS library with the station dial. Fixed early endings on WAV and AIFF. Tested in emulation. <a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/v2.0-squeezelite-beta21" target="_blank" rel="noopener">Release notes</a></p>
           <button class="primary" id="museFlash" disabled>Install firmware</button>
           <label class="erase"><input type="checkbox" id="eraseAll" autocomplete="off" aria-describedby="museHelp"> Erase all</label>
           <p id="museHelp" aria-live="polite"></p>
@@ -107,7 +107,7 @@
           <thead><tr><th scope="col">On Muse Radio S3</th><th scope="col">Standard Squeezelite</th><th scope="col">Radio Squeezelite Edition</th></tr></thead>
           <tbody>
             <tr><th scope="row">Listen without LMS</th><td><span class="included" role="img" aria-label="Included">✓</span> AirPlay 1</td><td><span class="included" role="img" aria-label="Included">✓</span> Internet radio, USB audio and AirPlay 1 or 2</td></tr>
-            <tr><th scope="row">LMS library and multiroom</th><td><span class="included" role="img" aria-label="Included">✓</span></td><td><span class="included" role="img" aria-label="Included">✓</span> Background discovery over Wi-Fi</td></tr>
+            <tr><th scope="row">LMS library and multiroom</th><td><span class="included" role="img" aria-label="Included">✓</span></td><td><span class="included" role="img" aria-label="Included">✓</span> Wi-Fi discovery and library browsing on the radio</td></tr>
             <tr><th scope="row">Internet radio</th><td>Via LMS</td><td><span class="included" role="img" aria-label="Included">✓</span> Direct MP3 and AAC streams, 99 presets and 3 quick buttons</td></tr>
             <tr><th scope="row">Sendspin</th><td><span class="absent" role="img" aria-label="Unavailable">—</span></td><td><span class="included" role="img" aria-label="Included">✓</span> Music Assistant</td></tr>
             <tr><th scope="row">Audio outputs</th><td><span class="included" role="img" aria-label="Included">✓</span> Speakers and headphone jack</td><td><span class="included" role="img" aria-label="Included">✓</span> Speakers and headphone jack</td></tr>
@@ -124,6 +124,8 @@
       </section>
       <details id="lmsGuide"><summary>Connect Lyrion Music Server</summary>
         <p>In System → Squeezelite / LMS, enable the player. Leave the server blank for discovery or enter its address. Save and restart. In LMS, select the Muse and play a track.</p>
+        <p><strong>Browse on the radio</strong> · When LMS is connected, tap CHECK twice from radio or once from USB. Turn the lower dial to browse and press it to select. In the menu, press 1 for Home, 2 for Now Playing or 3 for Back. Tap CHECK to leave Squeezelite and return to radio.</p>
+        <img loading="lazy" src="muse/lms-browser-beta21.png" alt="Simulated LMS home menu and artist list">
         <img loading="lazy" src="muse/usb-settings.png?v=2" alt="Squeezelite / LMS settings over USB">
         <p>Once the radio joins Wi-Fi, select <strong>Advanced Squeezelite · Wi-Fi</strong> to open the full player settings in your browser. USB provides the simplified controls. LMS runs on your server.</p>
         <img loading="lazy" src="muse/advanced.png" alt="Advanced Squeezelite over Wi-Fi">
@@ -137,7 +139,7 @@
       <details><summary>Assign a station to a button</summary><p>Open System → Radio Settings. Choose a preset number, search the catalog, select a station and click Put selected radio in preset. You can also paste a direct stream URL under Manual radio.</p><img loading="lazy" src="muse/presets.png" alt="Assigning FIP Jazz to button 3"></details>
       <details><summary>Set up AirPlay 2 or Music Assistant</summary><p>Under System → Services, enable a service, save and restart. For Sendspin, use Show pairing token and enter it in Music Assistant. Keep the token private.</p><img loading="lazy" src="muse/services.png" alt="Services and pairing settings"></details>
       <details><summary>Adjust the sound</summary><p>Under System → Sound, set the ten EQ bands in dB. Try loudness compensation at low volume and save.</p><img loading="lazy" id="soundPreview" src="muse/edition-sound.png" alt="Equalizer and loudness controls"></details>
-      <footer><a id="fullGuide" href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/codex/muse-radio-squeezelite-beta19#readme">Full guide on GitHub ↗</a><a href="https://raspiaudio.com/product/muse-radio/">Muse Radio product page ↗</a><a href="https://raspiaudio.com/">All RaspiAudio products ↗</a></footer>
+      <footer><a id="fullGuide" href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/codex/muse-radio-squeezelite-beta21#readme">Full guide on GitHub ↗</a><a href="https://raspiaudio.com/product/muse-radio/">Muse Radio product page ↗</a><a href="https://raspiaudio.com/">All RaspiAudio products ↗</a></footer>
     </section>
   </main>
 </body>

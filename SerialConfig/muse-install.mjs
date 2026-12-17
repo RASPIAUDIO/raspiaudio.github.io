@@ -9,7 +9,7 @@ const littleFS = "2671a569717a06ae982d1cda91484efe";
 
 // SHA-256 checks each download before the first write. MD5 is the ESP stub's readback protocol.
 const editions = {
-  beta19: [app, "squeezelite-beta19.bin", "d90ced3260de770cae299e64d88f51b07ffb584af43367150115377650595e53", "9f9fb731858999028fdddce01743d207"],
+  beta21: [app, "squeezelite-beta21.bin", "0b716d753825525bb02a7d3e92647c7264307c7171d9af9c30ef9dca54e95d68", "ea28152b6bfeea07ba4489afbe3c060e"],
   r35: [app, "firmware.bin", "f75c6dabf51e8e1394e7e079ffc364edc5b7223895f8bd550182f5a4ee8a67f0", "8c76542d0dd5106e5b74b4b1c5a27232"]
 };
 // Both editions use the r35 boot chain, partition layout and default station storage.
@@ -43,8 +43,8 @@ export async function inspect(loader, erase) {
 }
 
 async function download([address, file, sha, md5]) {
-  const url = new URL("./firmware/s3/" + file + (file === editions.beta19[1] ? "?v=beta19" : "?v=r35"), import.meta.url);
-  const label = file === editions.beta19[1] ? "Radio Squeezelite Edition" : file;
+  const url = new URL("./firmware/s3/" + file + (file === editions.beta21[1] ? "?v=beta21" : "?v=r35"), import.meta.url);
+  const label = file === editions.beta21[1] ? "Radio Squeezelite Edition" : file;
   const response = await fetch(url);
   if (!response.ok) throw Error("Download failed for " + label);
   const data = new Uint8Array(await response.arrayBuffer());
@@ -56,7 +56,7 @@ async function download([address, file, sha, md5]) {
 
 export async function install(loader, erase, report, edition = "r35") {
   if (!Object.hasOwn(editions, edition)) throw Error("Unknown Muse Radio firmware. Nothing was written.");
-  const version = edition === "beta19" ? "Radio Squeezelite Edition" : "r35";
+  const version = edition === "beta21" ? "Radio Squeezelite Edition" : "r35";
   const plan = await inspect(loader, erase);
   report(plan.message + " Checking downloads…");
   const images = await Promise.all([editions[edition], ...parts].filter(([address]) => address !== FS || plan.factory).map(download));
