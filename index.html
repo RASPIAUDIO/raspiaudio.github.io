@@ -81,6 +81,14 @@
       justify-content: center;
       flex-direction: column;
     }
+    .application-card .firmware-version {
+      margin-top: 6px;
+      padding: 3px 10px;
+      border-radius: 12px;
+      background: #d7f3ed;
+      color: #075647;
+      font-weight: 700;
+    }
     .legacy-apps {
       flex: 0 0 100%;
       min-width: 0;
@@ -422,6 +430,7 @@
             applications: {
               SqueezeliteEdition: {
                 label: "Radio Squeezelite Edition",
+                version: "Beta 19",
                 hasGuideLink: true,
                 installUrl: "./SerialConfig/?device=muse-s3",
                 html: "./MuseRadio/SqueezeliteEdition/beta19.html",
@@ -566,6 +575,12 @@
             appLabel.textContent = applications[appName].label || appName;
 
             appCard.appendChild(appLabel);
+            if (applications[appName].version) {
+              const badge = document.createElement("small");
+              badge.className = "firmware-version";
+              badge.textContent = applications[appName].version;
+              appCard.appendChild(badge);
+            }
             (applications[appName].legacy ? olderApps : applicationList).appendChild(appCard);
 
             // Event listener for application selection

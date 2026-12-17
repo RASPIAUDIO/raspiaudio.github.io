@@ -26,6 +26,8 @@ function status(message, error = false) {
 const directMuse = new URLSearchParams(location.search).get("device") === "muse-s3";
 const restore = directMuse && new URLSearchParams(location.search).get("v") === "r35-auto";
 const edition = restore ? "r35" : "beta19";
+const versionLabel = edition.replace(/^beta/, "Beta ");
+ui.availableVersion.textContent = versionLabel;
 const editionName = "Radio Squeezelite Edition";
 ui.museFlash.textContent = restore ? "Install r35" : "Install " + editionName;
 if (restore) {
@@ -125,7 +127,7 @@ function updateInstaller() {
   ui.intro.hidden = !muse || Boolean(link);
   ui.picker.hidden = directMuse && muse;
   ui.flashCard.hidden = Boolean(link);
-  ui.flashTitle.textContent = muse ? "Install firmware" : "Firmware";
+  ui.flashTitle.textContent = muse ? "Install firmware · " + versionLabel : "Firmware";
   ui.museInstall.hidden = !muse;
   showBootDemo(muse && !link);
   ui.museLmsNotice.hidden = !muse || restore;
@@ -182,7 +184,7 @@ ui.museFlash.addEventListener("click", async () => {
     window.addEventListener("beforeunload", preventClose);
     const {flashPort} = await import("./muse-install.mjs?v=radio-edition-3");
     const result = await flashPort(port, erase, report, edition);
-    report(result + " Restart the radio if needed, then open settings over USB.", 100);
+    report((restore ? "" : versionLabel + " · ") + result + " Restart the radio if needed, then open settings over USB.", 100);
   } catch (error) {
     if (!selected && error.name === "NotFoundError") report("No port selected. Nothing was written." + portHint(error));
     else report(error.message + " Check the USB data cable and BOOT mode, then try again." + (error.name === "NetworkError" ? portHint(error) : ""), undefined, true);
