@@ -6,7 +6,7 @@
   <title>USB Configurator | RASPIAUDIO</title>
   <script type="module" src="../S31/Squeezelite/web/install-button.js"></script>
   <script type="module" src="https://cdn.jsdelivr.net/npm/@improv-wifi/serial-sdk@3.1.1/+esm"></script>
-  <script type="module" src="./configurator.js?v=auto35-1"></script>
+  <script type="module" src="./configurator.js?v=squeeze18-1"></script>
   <style>
     :root{font:16px/1.5 system-ui,sans-serif;color-scheme:dark;--page:#0d1521;--panel:#172435;--line:#354966;--text:#edf5ff;--muted:#b3c5db;--accent:#89d4ff;background:var(--page);color:var(--text)}
     body{margin:0 auto;max-width:1220px;padding:24px clamp(16px,4vw,48px) 36px}header{margin-bottom:20px}a{color:var(--accent)}
@@ -43,13 +43,14 @@
         <h2 id="flashTitle">Firmware</h2>
         <div id="picker">
           <label for="device">Device to flash</label>
-          <select id="device"><option value="mncast-s31">MnCast · Squeezelite ESP32-S31</option><option value="muse-s3">Muse Radio · ESP32-S3 · r35</option></select>
+          <select id="device"><option value="mncast-s31">MnCast · Squeezelite ESP32-S31</option><option value="muse-s3">Muse Radio · ESP32-S3 · Squeezelite Beta 18</option></select>
         </div>
         <div id="museInstall" hidden>
           <p>Hold the BOOT button inside the headphone jack while powering on. Select the radio’s bootloader port.</p>
-          <button class="primary" id="museFlash">Install r35</button>
+          <button class="primary" id="museFlash" disabled>Install firmware</button>
           <label class="erase"><input type="checkbox" id="eraseAll" autocomplete="off" aria-describedby="museHelp"> Erase all</label>
           <p id="museHelp" aria-live="polite"></p>
+          <a id="otherVersion" href="?device=muse-s3&amp;v=r35-auto">Return to r35</a>
           <progress id="flashProgress" max="100" aria-label="Firmware progress" hidden></progress>
           <p id="flashStatus" role="status" hidden></p>
         </div>
@@ -66,7 +67,7 @@
       </section>
     </div>
     <section class="card settings" id="settings" hidden>
-      <div class="toolbar"><h2 id="radio">Device settings</h2><button id="system" aria-pressed="true">System</button><button id="setup" aria-pressed="false" hidden>Wi-Fi &amp; presets</button></div>
+      <div class="toolbar"><h2 id="radio">Device settings</h2><a id="advancedWifi" hidden target="_blank" rel="noopener noreferrer">Advanced Squeezelite · Wi-Fi ↗</a><button id="system" aria-pressed="true">System</button><button id="setup" aria-pressed="false" hidden>Wi-Fi &amp; presets</button></div>
       <iframe id="panel" sandbox="allow-scripts allow-forms allow-modals" title="Settings served by the connected radio"></iframe>
     </section>
     <section id="tour" hidden>
@@ -79,6 +80,12 @@
         <figure><img loading="lazy" src="muse/usb.png" alt="USB audio with spectrum"><figcaption>USB audio</figcaption></figure>
       </div>
       <small>Simulated r35 screens with example tracks.</small>
+      <details id="lmsGuide" hidden><summary>Connect Lyrion Music Server</summary>
+        <p>In System → Squeezelite / LMS, enable the player. Leave the server blank for discovery or enter its address. Save and restart. In LMS, select the Muse and play a track.</p>
+        <img loading="lazy" src="muse/usb-settings.png" alt="Squeezelite / LMS settings over USB">
+        <p>On the same network, open Advanced Squeezelite over Wi-Fi for player, EQ and diagnostics. The LMS library runs on your server.</p>
+        <img loading="lazy" src="muse/advanced.png" alt="Advanced Squeezelite over Wi-Fi">
+      </details>
       <details open><summary>Front panel and shortcuts</summary><img loading="lazy" src="muse/front.svg" alt="Upper dial controls volume, lower dial chooses stations. Tap buttons 1, 2 or 3 for your favorites."></details>
       <details><summary>More screens · Wi-Fi, station dial and diagnostics</summary><div class="moreScreens"><img loading="lazy" src="muse/portal.png" alt="Example Wi-Fi QR for demonstration only"><img loading="lazy" src="muse/choose.png" alt="Selecting a station using the lower dial"><img loading="lazy" src="muse/info.png" alt="Hold volume for 1.2 seconds and release to show audio diagnostics"></div><small>Scan the QR code on your own radio. Turn and press the lower dial to choose a station. Hold the volume dial for 1.2 seconds and release to see diagnostics.</small></details>
       <details><summary>Save a Wi-Fi network</summary><p>Open Wi-Fi, choose your network and click Save network. The radio restarts. On a phone, scan the QR code on your own radio.</p><img loading="lazy" src="muse/wifi.png" alt="Wi-Fi settings with an example network"></details>

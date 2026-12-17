@@ -24,21 +24,45 @@ function status(message, error = false) {
 }
 
 const directMuse = new URLSearchParams(location.search).get("device") === "muse-s3";
+const restore = directMuse && new URLSearchParams(location.search).get("v") === "r35-auto";
+const edition = restore ? "r35" : "beta18";
+const version = restore ? "r35" : "Beta 18";
+const guide = "https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/v2.0-squeezelite-beta18";
+ui.museFlash.textContent = "Install " + version;
+if (restore) {
+  ui.device.querySelector('[value="muse-s3"]').textContent = "Muse Radio · ESP32-S3 · r35";
+  ui.otherVersion.href = "?device=muse-s3&v=beta18";
+  ui.otherVersion.textContent = "Switch to Squeezelite Edition · Beta 18";
+} else {
+  ui.intro.querySelector(".edition").textContent = "SQUEEZELITE EDITION   /   BETA 18";
+  ui.intro.querySelector("p").textContent = "Listen to Internet radio or USB audio. Stream from AirPlay, Sendspin or your LMS library. Stop streaming to return to the previous source.";
+  ui.radioNav.querySelector('a[href*="github.com"]').href = guide + "#readme";
+  ui.tour.querySelector('a[href*="github.com"]').href = guide + "#which-interface-should-i-open";
+  ui.tour.querySelector("small").textContent = "Emulated playback screens with sample tracks. Setup and control illustrations also show the shared r35 interface.";
+  ui.lmsGuide.hidden = false;
+  const screens = ui.tour.querySelectorAll(".screens figure");
+  for (const [index, file, label] of [[0,"palm-fm","Internet radio"],[1,"night-ferry","Squeezelite / LMS"],[3,"usb-audio","USB audio"]]) {
+    const img = screens[index].querySelector("img");
+    img.src = "muse/" + file + ".png";
+    img.alt = screens[index].querySelector("figcaption").textContent = label;
+  }
+}
 let flashing = false;
 function updateInstaller() {
   const muse = ui.device.value === "muse-s3";
   document.body.classList.toggle("muse", muse);
-  document.title = muse ? "Muse Radio S3 · Radio & more r35 | RaspiAudio" : "USB Configurator | RASPIAUDIO";
+  document.title = muse ? "Muse Radio S3 · " + (restore ? "Radio & more r35" : "Squeezelite Beta 18") + " | RaspiAudio" : "USB Configurator | RASPIAUDIO";
   ui.genericHeader.hidden = muse;
   ui.radioNav.hidden = ui.tour.hidden = !muse;
   ui.intro.hidden = !muse || Boolean(link);
   ui.picker.hidden = directMuse && muse;
   ui.flashCard.hidden = Boolean(link);
-  ui.flashTitle.textContent = muse ? "Install Radio & more" : "Firmware";
+  ui.flashTitle.textContent = muse ? (restore ? "Install Radio & more" : "Install Squeezelite Edition") : "Firmware";
   ui.museInstall.hidden = !muse;
   ui.legacy.hidden = ui.installHelp.hidden = muse;
   ui.settingsHelp.hidden = !muse || Boolean(link);
   ui.portHelp.hidden = muse;
+  ui.otherVersion.hidden = flashing;
   ui.museFlash.disabled = !navigator.serial || flashing;
   if (!muse) {
     ui.installer.manifest = profiles[ui.device.value].manifest;
@@ -73,6 +97,7 @@ ui.museFlash.addEventListener("click", async () => {
   const erase = ui.eraseAll.checked;
   flashing = true;
   ui.device.disabled = ui.eraseAll.disabled = ui.connect.disabled = ui.museFlash.disabled = true;
+  ui.otherVersion.hidden = true;
   ui.wifi.hidden = true;
   let selected = false;
   try {
@@ -84,8 +109,8 @@ ui.museFlash.addEventListener("click", async () => {
       return;
     }
     window.addEventListener("beforeunload", preventClose);
-    const {flashPort} = await import("./muse-install.mjs?v=r35-1");
-    const result = await flashPort(port, erase, report);
+    const {flashPort} = await import("./muse-install.mjs?v=squeeze18-1");
+    const result = await flashPort(port, erase, report, edition);
     report(result + " Restart the radio if needed, then open settings over USB.", 100);
   } catch (error) {
     if (!selected && error.name === "NotFoundError") report("No port selected. Nothing was written.");
@@ -93,6 +118,7 @@ ui.museFlash.addEventListener("click", async () => {
   } finally {
     window.removeEventListener("beforeunload", preventClose);
     flashing = false;
+    ui.otherVersion.hidden = false;
     ui.flashProgress.hidden = ui.wifi.hidden = ui.eraseAll.checked = false;
     ui.device.disabled = ui.eraseAll.disabled = ui.connect.disabled = ui.museFlash.disabled = false;
     eraseHelp();
@@ -173,6 +199,13 @@ async function render(reply, path, generation) {
   if (path === "/system" && !ui.setup.hidden) {
     ui.setup.textContent = settings.querySelector("#radioSettings") ? "Wi-Fi" : "Wi-Fi & presets";
   }
+  ui.advancedWifi.hidden = true;
+  if (settings.querySelector("#playerForm #lmsEnabled")) {
+    ui.radio.textContent = "Muse Radio · Squeezelite Edition";
+    // Device pages are sandboxed. Keep network navigation in the parent toolbar.
+    const advanced = settings.querySelector("#openAdvanced");
+    if (advanced) advanced.style.display = "none";
+  }
   currentPage = path;
   activeChannel = channel;
   // A frame mounted inside a hidden section can retain a zero-sized viewport.
@@ -202,6 +235,7 @@ async function disconnect(message = "USB disconnected.") {
   ++navigation;
   network.clear();
   assets.clear();
+  ui.advancedWifi.hidden = true;
   ui.panel.srcdoc = "";
   ui.settings.hidden = ui.disconnect.hidden = true;
   ui.installer.hidden = ui.wifi.hidden = false;
@@ -268,6 +302,15 @@ window.addEventListener("message", async event => {
     const response = {type:"serial-settings-response", id:msg.id, channel:msg.channel};
     try { response.value = await request(msg.method.toUpperCase(), msg.path, msg.body, msg.contentType); }
     catch (error) { response.error = error.message; }
+    if (msg.channel === activeChannel && msg.path === "/api/system" && currentPage === "/system") {
+      let ip;
+      try { ip = JSON.parse(response.value?.body).lms?.ip; } catch { /* No network status yet. */ }
+      const valid = typeof ip === "string" && ip.split(".").length === 4 &&
+        ip.split(".").every(o => String(Number(o)) === o && Number.isInteger(+o) && +o >= 0 && +o < 256) &&
+        /^(10[.]|192[.]168[.]|172[.](1[6-9]|2[0-9]|3[01])[.])/.test(ip);
+      ui.advancedWifi.hidden = !valid;
+      if (valid) ui.advancedWifi.href = "http://" + ip + "/advanced";
+    }
     if (msg.channel === activeChannel) event.source.postMessage(response, "*");
   } else if (msg?.type === "serial-settings-page") {
     openPage(msg.path).catch(error => status(error.message, true));

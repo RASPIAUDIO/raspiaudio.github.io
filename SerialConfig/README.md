@@ -3,10 +3,18 @@
 Use Chrome or Edge on a desktop computer. Connect the radio with a USB data cable and open the configurator over HTTPS or localhost.
 
 1. Select **MnCast · Squeezelite ESP32-S31** or **Muse Radio · ESP32-S3**.
-2. Choose **Install r35** on Muse Radio, or **Install firmware** on MnCast S31.
+2. Choose **Install Beta 18** on Muse Radio, or **Install firmware** on MnCast S31.
 3. Close the installer, select **Open settings over USB**, then choose the radio's serial port. After reboot, the port may be listed under a different name.
 
-The radio serves its existing settings through USB, so setup works before joining a network. The Muse Radio r35 exposes **System** (including **Radio Settings**) and **Wi-Fi**. Older builds can show **Wi-Fi & presets**. The S31 exposes its Squeezelite settings tabs. Firmware installation uses the installer at the top of the page.
+The radio serves its existing settings through USB, so setup works before joining a network. The Muse Radio exposes **System** (including **Radio Settings**) and **Wi-Fi**. Older builds can show **Wi-Fi & presets**. The S31 exposes its Squeezelite settings tabs. Firmware installation uses the installer at the top of the page.
+
+## Muse Radio S3 · Squeezelite Edition Beta 18
+
+[Install Beta 18](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3&v=beta18) · [Release and sources](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/v2.0-squeezelite-beta18)
+
+The S3 installer uses the same storage checks, bootloader and default filesystem for both versions. Beta 18 uses a separate application at `0x400000`. The radio keeps compatible presets and NVS by default. Back up your radio first.
+
+Open **System → Squeezelite / LMS** to enable the player. When the radio joins your local network, **Advanced Squeezelite · Wi-Fi** opens the player page on the radio. Use your LMS server to select music. USB settings and USB audio work without LMS.
 
 ## Muse Radio S3 · Radio & more r35
 

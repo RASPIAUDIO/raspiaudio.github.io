@@ -8,8 +8,12 @@ const blankChip = "316cad424069d1cae53626baf766affa";
 const littleFS = "2671a569717a06ae982d1cda91484efe";
 
 // SHA-256 checks each download before the first write. MD5 is the ESP stub's readback protocol.
+const editions = {
+  beta18: [app, "squeezelite-beta18.bin", "08f65dfcfcf614e149775bd6d5dcdd58239dc09c0c1994c4c3fcbf2fc03e7486", "edb3ee37d9135ef7dcf1775eead63437"],
+  r35: [app, "firmware.bin", "f75c6dabf51e8e1394e7e079ffc364edc5b7223895f8bd550182f5a4ee8a67f0", "8c76542d0dd5106e5b74b4b1c5a27232"]
+};
+// Both editions use the r35 boot chain, partition layout and default station storage.
 const parts = [
-  [app, "firmware.bin", "f75c6dabf51e8e1394e7e079ffc364edc5b7223895f8bd550182f5a4ee8a67f0", "8c76542d0dd5106e5b74b4b1c5a27232"],
   [FS, "littlefs-r35.bin", "32e4050fddbc3d9ea44af25086aa3dda33007b26051d894a68132aa6db55bf65", "398a455b54c78aa75f00086abbf5a525"],
   [0x0000, "bootloader.bin", "9cc4534606f03d51ae3712302b0d912818a38cfbf4e53c70864e1c8a4e83445c", "38d8bce4e02e438b287d636cb8afb289"],
   [0xe000, "boot_app0.bin", "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0", "e6327541e2dc394ca2c3b3280ac0f39f"],
@@ -39,7 +43,7 @@ export async function inspect(loader, erase) {
 }
 
 async function download([address, file, sha, md5]) {
-  const url = new URL("./firmware/s3/" + file + "?v=r35", import.meta.url);
+  const url = new URL("./firmware/s3/" + file + (file === editions.beta18[1] ? "?v=beta18" : "?v=r35"), import.meta.url);
   const response = await fetch(url);
   if (!response.ok) throw Error("Download failed for " + file);
   const data = new Uint8Array(await response.arrayBuffer());
@@ -49,10 +53,12 @@ async function download([address, file, sha, md5]) {
   return {address, data, md5};
 }
 
-export async function install(loader, erase, report) {
+export async function install(loader, erase, report, edition = "r35") {
+  if (!Object.hasOwn(editions, edition)) throw Error("Unknown Muse Radio firmware. Nothing was written.");
+  const version = edition === "beta18" ? "Squeezelite Beta 18" : "r35";
   const plan = await inspect(loader, erase);
   report(plan.message + " Checking downloads…");
-  const images = await Promise.all(parts.filter(([address]) => address !== FS || plan.factory).map(download));
+  const images = await Promise.all([editions[edition], ...parts].filter(([address]) => address !== FS || plan.factory).map(download));
   if (plan.erase) {
     report("Erasing all flash memory…");
     await loader.eraseFlash();
@@ -75,10 +81,10 @@ export async function install(loader, erase, report) {
   }
   if (plan.storage && await loader.flashMd5sum(FS, FS_SIZE) !== plan.storage)
     throw Error("Station storage changed unexpectedly. Check the radio before continuing.");
-  return plan.factory ? "r35 verified. Factory presets installed." : "r35 verified. Station storage preserved.";
+  return version + (plan.factory ? " verified. Factory presets installed." : " verified. Station storage preserved.");
 }
 
-export async function flashPort(port, erase, report) {
+export async function flashPort(port, erase, report, edition = "r35") {
   const {ESPLoader, Transport} = await import("./vendor/esptool-js-0.7.1.js");
   class RadioLoader extends ESPLoader {
     async runStub() {
@@ -98,7 +104,7 @@ export async function flashPort(port, erase, report) {
     report("Connecting to the bootloader…");
     await loader.main();
     report("Checking the radio and its storage…");
-    const result = await install(loader, erase, report);
+    const result = await install(loader, erase, report, edition);
     try { await loader.after("hard_reset"); } catch { /* Native USB may disconnect during reset. */ }
     return result;
   } finally {

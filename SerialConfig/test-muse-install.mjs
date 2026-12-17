@@ -32,11 +32,13 @@ class Radio {
       reportProgress(0, data.length, data.length);
     }
   }
-  run(erase=false) { return install(this, erase, () => {}); }
+  run(erase=false, edition) { return install(this, erase, () => {}, edition); }
 }
 
+for (const edition of ["beta18", "r35"]) {
+const firmware = part(edition === "beta18" ? "squeezelite-beta18" : "firmware");
 for (const layout of ["Radio Stable", "r35", "r35 with only second superblock"]) {
-  test("preserve custom presets and NVS on " + layout, async () => {
+  test(edition + " preserve custom presets and NVS on " + layout, async () => {
     const r = new Radio();
     old.copy(r.flash);
     if (layout !== "Radio Stable") part("partitions").copy(r.flash,0x8000);
@@ -44,21 +46,22 @@ for (const layout of ["Radio Stable", "r35", "r35 with only second superblock"])
     r.flash.write("custom station", data+0xc0000);
     r.flash.write("NVS marker", 0x9000);
     const before = Buffer.from(r.flash);
-    await r.run();
+    assert.match(await r.run(false, edition), edition === "beta18" ? /Beta 18 verified/ : /r35 verified/);
     assert.equal(r.erased,0);
     assert.deepEqual(r.writes,[app,0,0xe000,0x8000]);
     assert.ok(before.subarray(data,data+size).equals(r.flash.subarray(data,data+size)));
     assert.ok(before.subarray(0x9000,0xe000).equals(r.flash.subarray(0x9000,0xe000)));
-    assert.ok(part("firmware").equals(r.flash.subarray(app,app+part("firmware").length)));
+    assert.ok(firmware.equals(r.flash.subarray(app,app+firmware.length)));
   });
 }
 
 for (const layout of ["blank", "empty filesystem", "explicit reset"]) {
-  test("install defaults on " + layout, async () => {
+  test(edition + " install defaults on " + layout, async () => {
     const r = new Radio();
     if(layout==="empty filesystem") part("partitions").copy(r.flash,0x8000);
     if(layout==="explicit reset") r.flash.fill(23);
-    await r.run(layout==="explicit reset");
+    await r.run(layout==="explicit reset", edition);
+    assert.ok(firmware.equals(r.flash.subarray(app,app+firmware.length)));
     assert.equal(r.erased,layout==="explicit reset" ? 1 : 0);
     assert.ok(part("littlefs-r35").equals(r.flash.subarray(data,data+size)));
     assert.equal(r.flash[0x9000],255);
@@ -67,7 +70,7 @@ for (const layout of ["blank", "empty filesystem", "explicit reset"]) {
 }
 
 for (const issue of ["unknown table","damaged data","false blank","wrong chip","small flash","missing stub","read error","bad download"]) {
-  test("stop before writing on " + issue, async () => {
+  test(edition + " stop before writing on " + issue, async () => {
     const r = new Radio();
     old.copy(r.flash);
     if (issue==="unknown table") r.flash[0x8000]=0;
@@ -80,15 +83,22 @@ for (const issue of ["unknown table","damaged data","false blank","wrong chip","
     const restore=globalThis.fetch;
     if (issue==="bad download") globalThis.fetch=async()=>new Response("bad file");
     try {
-      await assert.rejects(r.run(["wrong chip","small flash","missing stub","bad download"].includes(issue)));
+      await assert.rejects(r.run(["wrong chip","small flash","missing stub","bad download"].includes(issue), edition));
       assert.equal(r.erased,0);
       assert.deepEqual(r.writes,[]);
     } finally { globalThis.fetch=restore; }
   });
 }
-test("stop before changing the boot partition if application readback fails", async()=>{
+test(edition + " stop before changing the boot partition if application readback fails", async()=>{
   const r=new Radio();
   r.writeFlash = function(opts) { Radio.prototype.writeFlash.call(this,opts); this.flash[app]^=1; };
-  await assert.rejects(r.run(),/Verification failed/);
+  await assert.rejects(r.run(false, edition),/Verification failed/);
   assert.deepEqual(r.writes,[app]);
+});
+}
+test("reject an unknown release before erasing or writing", async () => {
+  const r = new Radio();
+  await assert.rejects(r.run(true, "unknown"), /Unknown Muse Radio/);
+  assert.equal(r.erased, 0);
+  assert.deepEqual(r.writes, []);
 });
