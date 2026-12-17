@@ -2,7 +2,7 @@
 
 Use Chrome or Edge on a desktop computer. Connect the radio with a USB data cable and open the configurator over HTTPS or localhost.
 
-1. Select **MnCast · Squeezelite ESP32-S31** or **Radio Squeezelite Edition**.
+1. Open [Muse Radio S3 → Radio Squeezelite Edition](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) or select your board in the [USB configurator](https://apps.raspiaudio.com/SerialConfig/).
 2. Choose **Install Radio Squeezelite Edition** on Muse Radio, or **Install firmware** on MnCast S31.
 3. Close the installer, select **Open settings over USB**, then choose the radio's serial port. After reboot, the port may be listed under a different name.
 
@@ -14,17 +14,19 @@ The installer, USB settings and Quick Wi-Fi setup initially show Espressif USB p
 
 If the list is empty, cancel the picker, tick **Show all serial ports** and try again. Compare `ls -l /dev/ttyACM* /dev/ttyUSB*` with the radio unplugged and plugged in. An external USB serial adapter may appear as `ttyUSB0`. If Chrome lists the port but cannot open it, close serial monitors and check [Linux serial permissions](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/establish-serial-connection.html).
 
-## Muse Radio S3 · Squeezelite Edition Beta 18
+## Radio Squeezelite Edition
 
 [Install Radio Squeezelite Edition](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Release and sources](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/v2.0-squeezelite-beta18)
 
-The S3 installer uses the same storage checks, bootloader and default filesystem for both versions. Beta 18 uses a separate application at `0x400000`. The radio keeps compatible presets and NVS by default. Back up your radio first.
+Internet radio, AirPlay 2 and USB audio work without LMS. Add LMS for your music library and multiroom, or use Sendspin with Music Assistant. See the [illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/codex/muse-radio-squeezelite-beta18#readme).
+
+The installer keeps compatible presets and Wi-Fi settings by default. Back up your radio before flashing. **Erase all** removes all stored settings.
 
 Open **System → Squeezelite / LMS** to enable the player. When the radio joins your local network, **Advanced Squeezelite · Wi-Fi** opens the player page on the radio. Use your LMS server to select music. USB settings and USB audio work without LMS.
 
-## Muse Radio S3 · Radio & more r35
+## Legacy · Radio & more r35
 
-[Open the r35 installer](https://raspiaudio.github.io/SerialConfig/?device=muse-s3&v=r35-auto) or select **MuseRadio → Legacy → Radio & more · r35** in the main loader. See the [firmware guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/radio-and-more) for features and controls.
+[Open the r35 installer](https://raspiaudio.github.io/SerialConfig/?device=muse-s3&v=r35-auto) or select **Muse Radio S3 → Legacy → Radio & more · r35** in the main loader. See the [firmware guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/radio-and-more) for features and controls.
 
 - A single **Install r35** action detects the 8 MB ESP32-S3 and checks the partition table against Radio Stable and the network preview. It checks both LittleFS superblock locations when necessary. Only checksums are read from flash. This identifies the layout, without guaranteeing that individual presets are valid.
 - With compatible storage at `0x310000`, size `0xe0000`, the installer skips LittleFS and verifies its checksum again after writing. NVS is outside the write ranges. A blank chip or an empty filesystem on a recognized layout gets the supplied default filesystem.

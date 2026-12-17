@@ -27,26 +27,28 @@ const directMuse = new URLSearchParams(location.search).get("device") === "muse-
 const restore = directMuse && new URLSearchParams(location.search).get("v") === "r35-auto";
 const edition = restore ? "r35" : "beta18";
 const editionName = "Radio Squeezelite Edition";
-const guide = "https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/codex/muse-radio-squeezelite-beta18";
 ui.museFlash.textContent = restore ? "Install r35" : "Install " + editionName;
 if (restore) {
+  const legacyGuide = "https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/radio-and-more";
   ui.device.querySelector('[value="muse-s3"]').textContent = "Muse Radio · ESP32-S3 · r35";
-  ui.otherVersion.href = "?device=muse-s3";
-  ui.otherVersion.textContent = "Switch to " + editionName;
-} else {
-  ui.intro.querySelector(".edition").textContent = editionName;
-  ui.intro.querySelector("p").textContent = "Play Internet radio, USB audio or AirPlay without a home server. Add LMS for your music library and multiroom, or use Sendspin with Music Assistant.";
-  ui.radioNav.querySelector('a[href*="github.com"]').href = guide + "#readme";
-  ui.tour.querySelector('a[href*="github.com"]').href = guide + "#which-interface-should-i-open";
-  ui.tour.querySelector("small").textContent = "Emulated playback screens with sample tracks. Setup and control illustrations also show the shared r35 interface.";
-  ui.compareLink.hidden = ui.compare.hidden = false;
-  ui.lmsGuide.hidden = false;
-  ui.tour.classList.add("squeezelite-tour");
-  const screens = ui.tour.querySelectorAll(".screens figure");
-  for (const [index, file, label] of [[0,"palm-fm","Internet radio"],[1,"night-ferry","Squeezelite / LMS"],[3,"usb-audio","USB audio"]]) {
-    const img = screens[index].querySelector("img");
+  ui.intro.querySelector("h1").textContent = "Radio & more · r35";
+  ui.intro.querySelector("p").textContent = "Legacy firmware with Internet radio, AirPlay 2, Sendspin and USB audio. Choose Radio Squeezelite Edition for LMS support.";
+  ui.guideLink.href = legacyGuide + "#readme";
+  ui.fullGuide.href = legacyGuide + "#setup-walkthrough";
+  ui.compareLink.hidden = ui.compare.hidden = ui.lmsGuide.hidden = ui.diagnosticsGuide.hidden = true;
+  ui.frontPreview.src = "muse/front.svg";
+  ui.soundPreview.src = "muse/sound.png";
+  ui.tour.classList.remove("squeezelite-tour");
+  ui.tour.querySelector("small").textContent = "Simulated r35 screens with example tracks.";
+  const screens = ui.tour.querySelector(".screens");
+  const template = screens.firstElementChild;
+  screens.replaceChildren();
+  for (const [file, label] of [["radio","Internet radio"],["airplay","AirPlay 2"],["sendspin","Sendspin"],["usb","USB audio"]]) {
+    const figure = template.cloneNode(true);
+    const img = figure.querySelector("img");
     img.src = "muse/" + file + ".png";
-    img.alt = screens[index].querySelector("figcaption").textContent = label;
+    img.alt = figure.querySelector("figcaption").textContent = label;
+    screens.append(figure);
   }
 }
 let flashing = false;
@@ -112,12 +114,12 @@ function updateInstaller() {
   ui.intro.hidden = !muse || Boolean(link);
   ui.picker.hidden = directMuse && muse;
   ui.flashCard.hidden = Boolean(link);
-  ui.flashTitle.textContent = muse && restore ? "Install Radio & more" : "Firmware";
+  ui.flashTitle.textContent = muse ? "Install firmware" : "Firmware";
   ui.museInstall.hidden = !muse;
   ui.legacy.hidden = ui.installHelp.hidden = muse;
   ui.settingsHelp.hidden = !muse || Boolean(link);
   ui.portHelp.hidden = muse;
-  ui.otherVersion.hidden = flashing;
+  ui.otherVersion.hidden = !restore || flashing;
   ui.museFlash.disabled = !navigator.serial || flashing;
   if (!muse) {
     ui.installer.manifest = profiles[ui.device.value].manifest;
@@ -174,7 +176,7 @@ ui.museFlash.addEventListener("click", async () => {
   } finally {
     window.removeEventListener("beforeunload", preventClose);
     flashing = false;
-    ui.otherVersion.hidden = false;
+    ui.otherVersion.hidden = !restore;
     ui.flashProgress.hidden = ui.wifi.hidden = ui.eraseAll.checked = false;
     ui.device.disabled = ui.eraseAll.disabled = ui.connect.disabled = ui.museFlash.disabled = false;
     eraseHelp();

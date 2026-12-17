@@ -105,6 +105,19 @@
       margin-top: 20px;
       overflow-wrap: anywhere;
     }
+    .right-panel > .install-link {
+      margin-top: 14px;
+      box-sizing: border-box;
+      width: 100%;
+      text-align: center;
+    }
+    .right-panel > .install-link:hover { background: #19444b; }
+    .muse-overview a, .muse-edition a { color: inherit; text-underline-offset: 3px; }
+    .muse-edition h1 { font-size: 1.5rem; text-align: left; margin-bottom: 8px; }
+    .muse-edition .preview { display: flex; gap: 12px; }
+    .muse-edition figure { flex: 1; min-width: 0; margin: 0; }
+    .muse-edition img { display: block; width: 100%; aspect-ratio: 320/216; object-fit: cover; object-position: top; border-radius: 10px; }
+    .muse-edition figcaption { margin-top: 4px; font-size: .9rem; font-weight: 600; }
     .product-photo {
       display: block;
       width: 100%;
@@ -214,7 +227,7 @@
     <p class="button-row" align="center">
       <esp-web-install-button class="upload-button"></esp-web-install-button>
       <a id="s31-install-link" href="./S31/Squeezelite/" hidden>Install S31 - Squeezelite (experimental) →</a>
-      <a href="./SerialConfig/">USB configurator for MnCast S31 and Muse Radio S3</a>
+      <a id="usb-config-link" href="./SerialConfig/">USB configurator for MnCast S31 and Muse Radio S3</a>
     </p>
     <!-- ESP Web Tools Script -->
     <script
@@ -403,6 +416,7 @@
             },
           },
           MuseRadio: {
+            label: "Muse Radio S3",
             html: "./MuseRadio/MuseRadio.html",
             image: "./MuseRadio/MuseRadio.png",
             applications: {
@@ -572,7 +586,8 @@
           if (olderApps.childElementCount) applicationList.appendChild(legacy);
 
           // Expand Legacy only when a direct link selects one of its applications.
-          const requestedApp = new URLSearchParams(location.hash.slice(1)).get("application");
+          const route = new URLSearchParams(location.hash.slice(1));
+          const requestedApp = route.get("device") === deviceName ? route.get("application") : null;
           const requestedCard = Array.from(applicationList.querySelectorAll('.application-card'))
             .find(card => card.dataset.application === requestedApp);
           if (requestedCard && olderApps.contains(requestedCard)) legacy.open = true;
@@ -651,13 +666,23 @@
         // Function to update the install button
         function updateInstallButton() {
           const application = devices[selectedDevice]?.applications[selectedApplication];
+          const muse = selectedDevice === "MuseRadio";
+          const usbLink = document.getElementById("usb-config-link");
+          usbLink.hidden = muse;
           externalInstallLink.hidden = !application?.installUrl;
+          if (muse && application?.installUrl) {
+            applicationDescription.before(externalInstallLink);
+          } else {
+            installButton.before(externalInstallLink);
+          }
           if (application?.installUrl) {
             document.getElementById("s31-install-link").hidden = true;
             installButton.style.visibility = "hidden";
             installButton.removeAttribute("manifest");
             externalInstallLink.href = application.installUrl;
-            externalInstallLink.textContent = `Open ${application.label} installer`;
+            externalInstallLink.textContent = muse && !application.legacy
+              ? "Install or configure over USB →"
+              : `Open ${application.label} installer`;
             return;
           }
           const isS31 = selectedDevice === "S31";
@@ -700,8 +725,8 @@
       <a href="https://esphome.github.io/esp-web-tools/" target="_blank">ESP Web Tools</a>
     </p>
     <p>
-      The Bluetooth and Radio applications were created by Raspiaudio.<br />
-      Squeezelite and ESP Home are not created by Raspiaudio.<br />
+      RaspiAudio builds Radio Squeezelite Edition for Muse Radio S3 on the community’s
+      <a href="https://github.com/sle118/squeezelite-esp32">Squeezelite-ESP32</a> project.<br />
       Source code of this site is available
       <a href="https://github.com/RASPIAUDIO/raspiaudio.github.io" target="_blank">here</a>.
     </p>

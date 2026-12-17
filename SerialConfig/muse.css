@@ -8,10 +8,10 @@ body.muse{--accent:#65efd0;--muted:#bbcbe1;--panel:#152338;--line:#304660;max-wi
 .brand span,.brand svg{color:var(--accent)}
 #intro{display:grid;grid-template-columns:55% 45%;border-radius:24px;overflow:hidden;background:linear-gradient(112deg,#183761,#104854 80%);position:relative;isolation:isolate}
 .copy{padding:clamp(22px,3vw,40px);z-index:1}
-.copy h1{font-size:clamp(2rem,5.1vw,4.35rem);letter-spacing:-.05em;margin:.7rem 0}
-.copy em{font-style:normal;color:var(--accent)}
+.copy h1{font-size:clamp(1.7rem,4.5vw,3.8rem);letter-spacing:-.045em;overflow-wrap:anywhere;margin:.7rem 0}
+.copy h1{max-width:16ch;text-wrap:balance}
 .copy p{font-size:1.06rem;color:#deeeff;max-width:470px}
-.copy a{display:inline-block;margin-top:18px;font-weight:650}
+.intro-links{display:flex;gap:12px 20px;flex-wrap:wrap;margin-top:18px;font-weight:650}
 .edition{font-size:.77rem;letter-spacing:.14em;color:#ffdb83}
 .stage{display:grid;place-items:center;position:relative}
 .stage:before{content:"";position:absolute;inset:-14% -4% -24% 0;background:radial-gradient(circle,#ffc969 0 52%,#ffa955 52% 56%,transparent 56% 61%,#f5cb7147 61% 61.5%, transparent 61.5% 66%,#f5cb7138 66% 66.5%,transparent 66.5%);z-index:-1}
@@ -43,10 +43,10 @@ body.muse{--accent:#65efd0;--muted:#bbcbe1;--panel:#152338;--line:#304660;max-wi
 .screens{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 10px}
 figure{margin:0;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:var(--panel)}
 figure img{width:100%;display:block}
+@media(min-width:731px){.squeezelite-tour .screens{grid-template-columns:repeat(3,1fr)}}
 /* Show playback and transport controls above the firmware build footer. */
 .squeezelite-tour figure img{aspect-ratio:320/216;object-fit:cover;object-position:top}
 figcaption{padding:10px;text-align:center;font-weight:600}
-#compareLink{margin-left:14px}
 #compare{scroll-margin-top:16px;margin:28px 0 16px}
 #compare h2{margin-bottom:6px}
 #compare p{margin:0 0 16px;max-width:84ch;color:#deeeff}
@@ -73,5 +73,5 @@ summary{cursor:pointer;font-weight:650;color:#dcecff;list-style-position:inside}
 summary::marker{color:var(--accent)}
 details img{display:block;max-width:100%;border-radius:12px;margin:14px auto 0}
 footer{padding:24px 0;font-size:.95rem}
-@media(max-width:730px){#intro{grid-template-columns:1fr}.stage{grid-row:1;overflow:hidden;padding:10px}.stage img{max-width:245px}.stage:before{inset:-30% 0}.screens{grid-template-columns:repeat(2,1fr);gap:9px}.muse .cards{grid-template-columns:1fr}#radioNav div{font-size:.9rem}.erase{margin-left:8px}.copy p{font-size:.96rem}}
+@media(max-width:730px){#intro{grid-template-columns:1fr}.stage{grid-row:1;overflow:hidden;padding:10px}.stage img{max-width:245px}.stage:before{inset:-30% 0}.screens{grid-template-columns:repeat(2,1fr);gap:9px}.squeezelite-tour .screens figure:last-child{grid-column:1/-1;width:calc((100% - 9px)/2);justify-self:center}.muse .cards{grid-template-columns:1fr}#radioNav div{font-size:.9rem}.erase{margin-left:8px}.copy p{font-size:.96rem}}
 .moreScreens{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}.moreScreens img{width:min(100%,320px);min-width:0}
