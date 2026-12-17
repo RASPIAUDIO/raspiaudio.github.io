@@ -8,6 +8,12 @@ Use Chrome or Edge on a desktop computer. Connect the radio with a USB data cabl
 
 The radio serves its existing settings through USB, so setup works before joining a network. The Muse Radio exposes **System** (including **Radio Settings**) and **Wi-Fi**. Older builds can show **Wi-Fi & presets**. The S31 exposes its Squeezelite settings tabs. Firmware installation uses the installer at the top of the page.
 
+### Enter BOOT mode to install on Muse Radio S3
+
+Switch the radio off and connect a USB data cable. Use a straightened paper clip or the blunt end of a pen refill to gently press the hidden BOOT button inside the headphone jack. Hold it while switching the radio on, then release it. [Watch the 15-second demonstration](https://youtu.be/2K4RMIrQgUA).
+
+Start the radio normally to open settings over USB.
+
 ### Choosing the Muse Radio port on Linux
 
 The installer, USB settings and Quick Wi-Fi setup initially show Espressif USB ports. Select the entry that appears when you connect your radio, usually `ttyACM0`, then click **Connect**. The number can change after flashing. Use BOOT mode for installation and normal startup for settings.

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>USB Configurator | RASPIAUDIO</title>
   <script type="module" src="../S31/Squeezelite/web/install-button.js"></script>
-  <script type="module" src="./configurator.js?v=radio-edition-5"></script>
+  <script type="module" src="./configurator.js?v=radio-edition-6"></script>
   <style>
     :root{font:16px/1.5 system-ui,sans-serif;color-scheme:dark;--page:#0d1521;--panel:#172435;--line:#354966;--text:#edf5ff;--muted:#b3c5db;--accent:#89d4ff;background:var(--page);color:var(--text)}
     body{margin:0 auto;max-width:1220px;padding:24px clamp(16px,4vw,48px) 36px}header{margin-bottom:20px}a{color:var(--accent)}
@@ -16,7 +16,7 @@
     .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.settings{margin-top:16px;overflow:hidden;padding:0}.toolbar{padding:10px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar h2{margin:0 auto 0 0}.toolbar button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
     iframe{width:100%;height:clamp(590px,75vh,900px);border:0;background:#111b2b;display:block}#status{min-height:1.5em;color:var(--accent)}#status[data-error]{color:#ffb8a5}[hidden]{display:none!important}
   </style>
-  <link rel="stylesheet" href="./muse.css?v=5">
+  <link rel="stylesheet" href="./muse.css?v=6">
 </head>
 <body>
   <header id="genericHeader"><a href="../">RASPIAUDIO Apps</a><h1>USB Configurator</h1><p>Install firmware and open the device settings over USB.</p></header>
@@ -54,7 +54,19 @@
           <select id="device"><option value="mncast-s31">MnCast · Squeezelite ESP32-S31</option><option value="muse-s3">Radio Squeezelite Edition</option></select>
         </div>
         <div id="museInstall" hidden>
-          <p>Hold the BOOT button inside the headphone jack while powering on. Select the radio’s bootloader port.</p>
+          <div class="boot-guide">
+            <figure>
+              <img id="bootDemo" loading="lazy" src="muse/muse-radio-boot.jpg" width="384" height="216" alt="The hidden BOOT button is inside the small headphone jack between the USB cable and the power switch.">
+              <figcaption><button type="button" id="toggleBoot" aria-controls="bootDemo">Play demo</button>
+                <a href="https://youtu.be/2K4RMIrQgUA" target="_blank" rel="noopener">Full video ↗</a></figcaption>
+            </figure>
+            <ol>
+              <li>Switch the radio <strong>OFF</strong> and connect a USB data cable.</li>
+              <li>Gently press the hidden <strong>BOOT</strong> button inside the <strong>headphone jack</strong> with a straightened paper clip or the blunt end of a pen refill.</li>
+              <li>Hold it down, switch <strong>ON</strong>, then release it.</li>
+            </ol>
+          </div>
+          <p>Click Install and select the ESP32-S3 bootloader port.</p>
           <button class="primary" id="museFlash" disabled>Install firmware</button>
           <label class="erase"><input type="checkbox" id="eraseAll" autocomplete="off" aria-describedby="museHelp"> Erase all</label>
           <p id="museHelp" aria-live="polite"></p>

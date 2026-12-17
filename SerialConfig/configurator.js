@@ -52,6 +52,17 @@ if (restore) {
   }
 }
 let flashing = false;
+let bootPlaying = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+function showBootDemo(visible) {
+  const play = visible && bootPlaying;
+  const src = play ? "muse/muse-radio-boot.gif" : "muse/muse-radio-boot.jpg";
+  if (ui.bootDemo.getAttribute("src") !== src) ui.bootDemo.src = src;
+  ui.toggleBoot.textContent = play ? "Stop demo" : "Play demo";
+}
+ui.toggleBoot.addEventListener("click", () => {
+  bootPlaying = !bootPlaying;
+  showBootDemo(true);
+});
 const linux = (navigator.userAgentData?.platform || navigator.platform || "").startsWith("Linux");
 const linuxMuse = () => linux && ui.device.value === "muse-s3" && Boolean(navigator.serial);
 
@@ -116,6 +127,7 @@ function updateInstaller() {
   ui.flashCard.hidden = Boolean(link);
   ui.flashTitle.textContent = muse ? "Install firmware" : "Firmware";
   ui.museInstall.hidden = !muse;
+  showBootDemo(muse && !link);
   ui.legacy.hidden = ui.installHelp.hidden = muse;
   ui.settingsHelp.hidden = !muse || Boolean(link);
   ui.portHelp.hidden = muse;

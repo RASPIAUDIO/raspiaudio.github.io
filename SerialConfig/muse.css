@@ -26,6 +26,15 @@ body.muse{--accent:#65efd0;--muted:#bbcbe1;--panel:#152338;--line:#304660;max-wi
 .muse .card:not(.settings){padding:clamp(16px,2.4vw,27px);border-radius:18px}
 .muse .card h2{font-size:1.3rem}
 .muse .cards p{font-size:.95rem}
+#museInstall{container-type:inline-size}
+.boot-guide{display:grid;grid-template-columns:42% 1fr;gap:14px;align-items:start;font-size:.9rem}
+.boot-guide img{height:auto;aspect-ratio:16/9}
+.boot-guide figcaption{display:flex;flex-wrap:wrap;justify-content:space-around;gap:6px;padding:8px 4px;align-items:center;font-size:.8rem}
+#toggleBoot{font-size:inherit;padding:5px 8px;border-radius:6px}
+.boot-guide ol{margin:0;padding-left:1.35em;color:var(--muted)}
+.boot-guide li+li{margin-top:5px}
+.boot-guide li::marker,.boot-guide strong{color:var(--accent);font-weight:700}
+@container (max-width:430px){.boot-guide{grid-template-columns:1fr}.boot-guide figure{max-width:384px;justify-self:center}}
 .muse button{border-radius:10px;padding:12px 16px}
 .muse button:hover:enabled{filter:brightness(1.13)}
 .muse #connect{background:#96caff}
