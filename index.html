@@ -81,6 +81,21 @@
       justify-content: center;
       flex-direction: column;
     }
+    .legacy-apps {
+      flex: 0 0 100%;
+      min-width: 0;
+    }
+    .legacy-apps summary {
+      cursor: pointer;
+      padding: 8px 0;
+      font-weight: 600;
+    }
+    .legacy-apps summary::marker {
+      color: #699ca2;
+    }
+    .legacy-apps[open] .selection-grid {
+      margin-top: 6px;
+    }
     .selection-card.selected {
       border-color: #89B4BA;
       box-shadow: 0 0 10px rgba(137, 180, 186, 0.5);
@@ -392,21 +407,25 @@
             image: "./MuseRadio/MuseRadio.png",
             applications: {
               SqueezeliteEdition: {
-                label: "Squeezelite Edition · Beta 18",
+                label: "Radio Squeezelite Edition",
+                hasGuideLink: true,
                 installUrl: "./SerialConfig/?device=muse-s3&v=beta18",
                 html: "./MuseRadio/SqueezeliteEdition/beta18.html",
                 github: "https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/v2.0-squeezelite-beta18",
               },
               Radio: {
+                legacy: true,
                 html: "./MuseRadio/Radio/Radio.html",
                 github: "https://github.com/RASPIAUDIO/MuseRadio-DEMO",
               },
               RadioStable: {
+                legacy: true,
                 label: "Radio stable",
                 html: "./MuseRadio/RadioStable/RadioStable.html",
                 github: "https://github.com/RASPIAUDIO/MuseRadio-DEMO",
               },
               RadioMore: {
+                legacy: true,
                 label: "Radio & more · r35",
                 installUrl: "./SerialConfig/?device=muse-s3&v=r35-auto",
                 html: "./MuseRadio/RadioMore/RadioMore.html",
@@ -417,6 +436,7 @@
                 github: "https://github.com/RASPIAUDIO/ChatG-PET-Muse/tree/6e12768acb52c26c598f5d358b726659a7cbc5de",
               },
               Squeezelite: {
+                legacy: true,
                 label: "Squeezelite (legacy)",
                 html: "./MuseRadio/Squeezelite/Squeezelite.html",
                 github: "https://github.com/RASPIAUDIO/squeezelite-esp32/",
@@ -515,7 +535,14 @@
         // Function to generate the application list
         function generateApplicationList(deviceName) {
           applicationList.innerHTML = "";
-          let applications = devices[deviceName].applications;
+          const applications = devices[deviceName].applications;
+          const legacy = document.createElement("details");
+          legacy.className = "legacy-apps";
+          const summary = document.createElement("summary");
+          summary.textContent = "Legacy";
+          const olderApps = document.createElement("div");
+          olderApps.className = "selection-grid";
+          legacy.append(summary, olderApps);
           for (let appName in applications) {
             let appCard = document.createElement("div");
             appCard.className = "selection-card application-card";
@@ -525,7 +552,7 @@
             appLabel.textContent = applications[appName].label || appName;
 
             appCard.appendChild(appLabel);
-            applicationList.appendChild(appCard);
+            (applications[appName].legacy ? olderApps : applicationList).appendChild(appCard);
 
             // Event listener for application selection
             appCard.addEventListener("click", () => {
@@ -542,10 +569,13 @@
             });
           }
 
-          // Automatically select the first application
+          if (olderApps.childElementCount) applicationList.appendChild(legacy);
+
+          // Expand Legacy only when a direct link selects one of its applications.
           const requestedApp = new URLSearchParams(location.hash.slice(1)).get("application");
           const requestedCard = Array.from(applicationList.querySelectorAll('.application-card'))
             .find(card => card.dataset.application === requestedApp);
+          if (requestedCard && olderApps.contains(requestedCard)) legacy.open = true;
           const firstAppCard = requestedCard || applicationList.querySelector('.application-card');
           if (firstAppCard) {
             firstAppCard.click();
@@ -570,7 +600,7 @@
             applicationDescription.innerHTML = doc.body.innerHTML;
 
             // Add GitHub repository link if available
-            if (application.github) {
+            if (application.github && !application.hasGuideLink) {
               applicationDescription.innerHTML += `<p>Repository: <a href="${application.github}" target="_blank" rel="noopener">${application.github}</a></p>`;
             }
           } catch (error) {
