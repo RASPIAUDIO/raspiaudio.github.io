@@ -44,18 +44,19 @@ export async function inspect(loader, erase) {
 
 async function download([address, file, sha, md5]) {
   const url = new URL("./firmware/s3/" + file + (file === editions.beta18[1] ? "?v=beta18" : "?v=r35"), import.meta.url);
+  const label = file === editions.beta18[1] ? "Radio Squeezelite Edition" : file;
   const response = await fetch(url);
-  if (!response.ok) throw Error("Download failed for " + file);
+  if (!response.ok) throw Error("Download failed for " + label);
   const data = new Uint8Array(await response.arrayBuffer());
   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", data));
   if (Array.from(digest, b => b.toString(16).padStart(2, "0")).join("") !== sha)
-    throw Error("Download verification failed for " + file + ". Nothing was written.");
+    throw Error("Download verification failed for " + label + ". Nothing was written.");
   return {address, data, md5};
 }
 
 export async function install(loader, erase, report, edition = "r35") {
   if (!Object.hasOwn(editions, edition)) throw Error("Unknown Muse Radio firmware. Nothing was written.");
-  const version = edition === "beta18" ? "Squeezelite Beta 18" : "r35";
+  const version = edition === "beta18" ? "Radio Squeezelite Edition" : "r35";
   const plan = await inspect(loader, erase);
   report(plan.message + " Checking downloads…");
   const images = await Promise.all([editions[edition], ...parts].filter(([address]) => address !== FS || plan.factory).map(download));

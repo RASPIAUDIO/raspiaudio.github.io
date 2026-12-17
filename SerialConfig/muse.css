@@ -37,6 +37,8 @@ body.muse{--accent:#65efd0;--muted:#bbcbe1;--panel:#152338;--line:#304660;max-wi
 .screens{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 10px}
 figure{margin:0;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:var(--panel)}
 figure img{width:100%;display:block}
+/* Show playback and transport controls above the firmware build footer. */
+.squeezelite-tour figure img{aspect-ratio:320/216;object-fit:cover;object-position:top}
 figcaption{padding:10px;text-align:center;font-weight:600}
 details{border-bottom:1px solid var(--line);padding:16px 0}
 summary{cursor:pointer;font-weight:650;color:#dcecff;list-style-position:inside}

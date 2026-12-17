@@ -6,7 +6,7 @@
   <title>USB Configurator | RASPIAUDIO</title>
   <script type="module" src="../S31/Squeezelite/web/install-button.js"></script>
   <script type="module" src="https://cdn.jsdelivr.net/npm/@improv-wifi/serial-sdk@3.1.1/+esm"></script>
-  <script type="module" src="./configurator.js?v=squeeze18-1"></script>
+  <script type="module" src="./configurator.js?v=radio-edition-2"></script>
   <style>
     :root{font:16px/1.5 system-ui,sans-serif;color-scheme:dark;--page:#0d1521;--panel:#172435;--line:#354966;--text:#edf5ff;--muted:#b3c5db;--accent:#89d4ff;background:var(--page);color:var(--text)}
     body{margin:0 auto;max-width:1220px;padding:24px clamp(16px,4vw,48px) 36px}header{margin-bottom:20px}a{color:var(--accent)}
@@ -17,7 +17,7 @@
     .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.settings{margin-top:16px;overflow:hidden;padding:0}.toolbar{padding:10px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar h2{margin:0 auto 0 0}.toolbar button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
     iframe{width:100%;height:clamp(590px,75vh,900px);border:0;background:#111b2b;display:block}#status{min-height:1.5em;color:var(--accent)}#status[data-error]{color:#ffb8a5}[hidden]{display:none!important}
   </style>
-  <link rel="stylesheet" href="./muse.css?v=1">
+  <link rel="stylesheet" href="./muse.css?v=2">
 </head>
 <body>
   <header id="genericHeader"><a href="../">RASPIAUDIO Apps</a><h1>USB Configurator</h1><p>Install firmware and open the device settings over USB.</p></header>
@@ -43,7 +43,7 @@
         <h2 id="flashTitle">Firmware</h2>
         <div id="picker">
           <label for="device">Device to flash</label>
-          <select id="device"><option value="mncast-s31">MnCast · Squeezelite ESP32-S31</option><option value="muse-s3">Muse Radio · ESP32-S3 · Squeezelite Beta 18</option></select>
+          <select id="device"><option value="mncast-s31">MnCast · Squeezelite ESP32-S31</option><option value="muse-s3">Radio Squeezelite Edition</option></select>
         </div>
         <div id="museInstall" hidden>
           <p>Hold the BOOT button inside the headphone jack while powering on. Select the radio’s bootloader port.</p>
@@ -82,7 +82,7 @@
       <small>Simulated r35 screens with example tracks.</small>
       <details id="lmsGuide" hidden><summary>Connect Lyrion Music Server</summary>
         <p>In System → Squeezelite / LMS, enable the player. Leave the server blank for discovery or enter its address. Save and restart. In LMS, select the Muse and play a track.</p>
-        <img loading="lazy" src="muse/usb-settings.png" alt="Squeezelite / LMS settings over USB">
+        <img loading="lazy" src="muse/usb-settings.png?v=2" alt="Squeezelite / LMS settings over USB">
         <p>On the same network, open Advanced Squeezelite over Wi-Fi for player, EQ and diagnostics. The LMS library runs on your server.</p>
         <img loading="lazy" src="muse/advanced.png" alt="Advanced Squeezelite over Wi-Fi">
       </details>

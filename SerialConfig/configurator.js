@@ -26,20 +26,21 @@ function status(message, error = false) {
 const directMuse = new URLSearchParams(location.search).get("device") === "muse-s3";
 const restore = directMuse && new URLSearchParams(location.search).get("v") === "r35-auto";
 const edition = restore ? "r35" : "beta18";
-const version = restore ? "r35" : "Beta 18";
+const editionName = "Radio Squeezelite Edition";
 const guide = "https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/v2.0-squeezelite-beta18";
-ui.museFlash.textContent = "Install " + version;
+ui.museFlash.textContent = restore ? "Install r35" : "Install " + editionName;
 if (restore) {
   ui.device.querySelector('[value="muse-s3"]').textContent = "Muse Radio · ESP32-S3 · r35";
-  ui.otherVersion.href = "?device=muse-s3&v=beta18";
-  ui.otherVersion.textContent = "Switch to Squeezelite Edition · Beta 18";
+  ui.otherVersion.href = "?device=muse-s3";
+  ui.otherVersion.textContent = "Switch to " + editionName;
 } else {
-  ui.intro.querySelector(".edition").textContent = "SQUEEZELITE EDITION   /   BETA 18";
+  ui.intro.querySelector(".edition").textContent = editionName;
   ui.intro.querySelector("p").textContent = "Listen to Internet radio or USB audio. Stream from AirPlay, Sendspin or your LMS library. Stop streaming to return to the previous source.";
   ui.radioNav.querySelector('a[href*="github.com"]').href = guide + "#readme";
   ui.tour.querySelector('a[href*="github.com"]').href = guide + "#which-interface-should-i-open";
   ui.tour.querySelector("small").textContent = "Emulated playback screens with sample tracks. Setup and control illustrations also show the shared r35 interface.";
   ui.lmsGuide.hidden = false;
+  ui.tour.classList.add("squeezelite-tour");
   const screens = ui.tour.querySelectorAll(".screens figure");
   for (const [index, file, label] of [[0,"palm-fm","Internet radio"],[1,"night-ferry","Squeezelite / LMS"],[3,"usb-audio","USB audio"]]) {
     const img = screens[index].querySelector("img");
@@ -51,13 +52,13 @@ let flashing = false;
 function updateInstaller() {
   const muse = ui.device.value === "muse-s3";
   document.body.classList.toggle("muse", muse);
-  document.title = muse ? "Muse Radio S3 · " + (restore ? "Radio & more r35" : "Squeezelite Beta 18") + " | RaspiAudio" : "USB Configurator | RASPIAUDIO";
+  document.title = muse ? (restore ? "Muse Radio S3 · Radio & more r35" : editionName) + " | RaspiAudio" : "USB Configurator | RASPIAUDIO";
   ui.genericHeader.hidden = muse;
   ui.radioNav.hidden = ui.tour.hidden = !muse;
   ui.intro.hidden = !muse || Boolean(link);
   ui.picker.hidden = directMuse && muse;
   ui.flashCard.hidden = Boolean(link);
-  ui.flashTitle.textContent = muse ? (restore ? "Install Radio & more" : "Install Squeezelite Edition") : "Firmware";
+  ui.flashTitle.textContent = muse && restore ? "Install Radio & more" : "Firmware";
   ui.museInstall.hidden = !muse;
   ui.legacy.hidden = ui.installHelp.hidden = muse;
   ui.settingsHelp.hidden = !muse || Boolean(link);
@@ -109,7 +110,7 @@ ui.museFlash.addEventListener("click", async () => {
       return;
     }
     window.addEventListener("beforeunload", preventClose);
-    const {flashPort} = await import("./muse-install.mjs?v=squeeze18-1");
+    const {flashPort} = await import("./muse-install.mjs?v=radio-edition-2");
     const result = await flashPort(port, erase, report, edition);
     report(result + " Restart the radio if needed, then open settings over USB.", 100);
   } catch (error) {
@@ -201,7 +202,7 @@ async function render(reply, path, generation) {
   }
   ui.advancedWifi.hidden = true;
   if (settings.querySelector("#playerForm #lmsEnabled")) {
-    ui.radio.textContent = "Muse Radio · Squeezelite Edition";
+    ui.radio.textContent = editionName;
     // Device pages are sandboxed. Keep network navigation in the parent toolbar.
     const advanced = settings.querySelector("#openAdvanced");
     if (advanced) advanced.style.display = "none";
