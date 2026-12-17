@@ -25,7 +25,7 @@ function status(message, error = false) {
 
 const directMuse = new URLSearchParams(location.search).get("device") === "muse-s3";
 const restore = directMuse && new URLSearchParams(location.search).get("v") === "r35-auto";
-const edition = restore ? "r35" : "beta18";
+const edition = restore ? "r35" : "beta19";
 const editionName = "Radio Squeezelite Edition";
 ui.museFlash.textContent = restore ? "Install r35" : "Install " + editionName;
 if (restore) {
@@ -128,6 +128,7 @@ function updateInstaller() {
   ui.flashTitle.textContent = muse ? "Install firmware" : "Firmware";
   ui.museInstall.hidden = !muse;
   showBootDemo(muse && !link);
+  ui.museLmsNotice.hidden = !muse || restore;
   ui.legacy.hidden = ui.installHelp.hidden = muse;
   ui.settingsHelp.hidden = !muse || Boolean(link);
   ui.portHelp.hidden = muse;
@@ -179,7 +180,7 @@ ui.museFlash.addEventListener("click", async () => {
       return;
     }
     window.addEventListener("beforeunload", preventClose);
-    const {flashPort} = await import("./muse-install.mjs?v=radio-edition-2");
+    const {flashPort} = await import("./muse-install.mjs?v=radio-edition-3");
     const result = await flashPort(port, erase, report, edition);
     report(result + " Restart the radio if needed, then open settings over USB.", 100);
   } catch (error) {
