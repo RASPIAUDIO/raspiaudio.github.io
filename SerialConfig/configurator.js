@@ -27,7 +27,7 @@ const directMuse = new URLSearchParams(location.search).get("device") === "muse-
 const restore = directMuse && new URLSearchParams(location.search).get("v") === "r35-auto";
 const edition = restore ? "r35" : "beta18";
 const editionName = "Radio Squeezelite Edition";
-const guide = "https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/v2.0-squeezelite-beta18";
+const guide = "https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/codex/muse-radio-squeezelite-beta18";
 ui.museFlash.textContent = restore ? "Install r35" : "Install " + editionName;
 if (restore) {
   ui.device.querySelector('[value="muse-s3"]').textContent = "Muse Radio · ESP32-S3 · r35";
@@ -35,10 +35,11 @@ if (restore) {
   ui.otherVersion.textContent = "Switch to " + editionName;
 } else {
   ui.intro.querySelector(".edition").textContent = editionName;
-  ui.intro.querySelector("p").textContent = "Listen to Internet radio or USB audio. Stream from AirPlay, Sendspin or your LMS library. Stop streaming to return to the previous source.";
+  ui.intro.querySelector("p").textContent = "Play Internet radio, USB audio or AirPlay without a home server. Add LMS for your music library and multiroom, or use Sendspin with Music Assistant.";
   ui.radioNav.querySelector('a[href*="github.com"]').href = guide + "#readme";
   ui.tour.querySelector('a[href*="github.com"]').href = guide + "#which-interface-should-i-open";
   ui.tour.querySelector("small").textContent = "Emulated playback screens with sample tracks. Setup and control illustrations also show the shared r35 interface.";
+  ui.compareLink.hidden = ui.compare.hidden = false;
   ui.lmsGuide.hidden = false;
   ui.tour.classList.add("squeezelite-tour");
   const screens = ui.tour.querySelectorAll(".screens figure");

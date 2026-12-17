@@ -40,6 +40,28 @@ figure img{width:100%;display:block}
 /* Show playback and transport controls above the firmware build footer. */
 .squeezelite-tour figure img{aspect-ratio:320/216;object-fit:cover;object-position:top}
 figcaption{padding:10px;text-align:center;font-weight:600}
+#compareLink{margin-left:14px}
+#compare{scroll-margin-top:16px;margin:28px 0 16px}
+#compare h2{margin-bottom:6px}
+#compare p{margin:0 0 16px;max-width:84ch;color:#deeeff}
+#compare table{width:100%;border:1px solid var(--line);border-radius:14px;border-spacing:0;overflow:hidden;table-layout:fixed;font-size:.94rem;text-align:left;background:var(--panel)}
+#compare th,#compare td{padding:10px 14px;vertical-align:middle;overflow-wrap:anywhere}
+#compare tr>:first-child{width:27%}
+#compare tr>:nth-child(2){width:27%;color:#c3d2e6}
+#compare tr>:last-child{background-color:#113337}
+#compare thead{background:#20324a}
+#compare thead tr>:last-child{color:var(--accent);background:#164448}
+#compare tbody tr>*{border-top:1px solid var(--line)}
+#compare tbody th{font-weight:550}
+#compare .included{color:var(--accent);font-weight:750}
+#compare .absent{color:var(--muted)}
+#compare small{margin-top:10px}
+@media(max-width:630px){
+  #compare table{font-size:.82rem;line-height:1.4}
+  #compare th,#compare td{padding:9px 6px}
+  #compare tr>:first-child{width:26%}
+  #compare tr>:nth-child(2){width:29%}
+}
 details{border-bottom:1px solid var(--line);padding:16px 0}
 summary{cursor:pointer;font-weight:650;color:#dcecff;list-style-position:inside}
 summary::marker{color:var(--accent)}
