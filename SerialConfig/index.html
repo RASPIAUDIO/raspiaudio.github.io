@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>USB Configurator | RASPIAUDIO</title>
   <script type="module" src="../S31/Squeezelite/web/install-button.js"></script>
-  <script type="module" src="https://cdn.jsdelivr.net/npm/@improv-wifi/serial-sdk@3.1.1/+esm"></script>
-  <script type="module" src="./configurator.js?v=radio-edition-3"></script>
+  <script type="module" src="./configurator.js?v=radio-edition-4"></script>
   <style>
     :root{font:16px/1.5 system-ui,sans-serif;color-scheme:dark;--page:#0d1521;--panel:#172435;--line:#354966;--text:#edf5ff;--muted:#b3c5db;--accent:#89d4ff;background:var(--page);color:var(--text)}
     body{margin:0 auto;max-width:1220px;padding:24px clamp(16px,4vw,48px) 36px}header{margin-bottom:20px}a{color:var(--accent)}
@@ -17,7 +16,7 @@
     .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.settings{margin-top:16px;overflow:hidden;padding:0}.toolbar{padding:10px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar h2{margin:0 auto 0 0}.toolbar button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
     iframe{width:100%;height:clamp(590px,75vh,900px);border:0;background:#111b2b;display:block}#status{min-height:1.5em;color:var(--accent)}#status[data-error]{color:#ffb8a5}[hidden]{display:none!important}
   </style>
-  <link rel="stylesheet" href="./muse.css?v=3">
+  <link rel="stylesheet" href="./muse.css?v=4">
 </head>
 <body>
   <header id="genericHeader"><a href="../">RASPIAUDIO Apps</a><h1>USB Configurator</h1><p>Install firmware and open the device settings over USB.</p></header>
@@ -39,6 +38,15 @@
         <img loading="lazy" src="../MuseRadio/MuseRadio.png" alt="Muse Radio with two dials, three preset buttons and a color display">
       </div>
     </div>
+    <aside id="linuxPorts" hidden>
+      <div><strong>Linux USB</strong> Select the port that appears when you plug in the radio, usually <code>ttyACM0</code>. Skip <code>ttyS…</code> entries.</div>
+      <label><input id="allPorts" type="checkbox" autocomplete="off"> Show all serial ports</label>
+      <details id="linuxHelp"><summary>Can’t find or open the port?</summary>
+        <p>Use a USB data cable. Start in BOOT mode to install, or start normally for settings. The port number can change after a restart.</p>
+        <p>Run <code>ls -l /dev/ttyACM* /dev/ttyUSB*</code> before and after plugging in. If the new port is missing in Chrome, select “Show all serial ports” and try again. USB adapters often use <code>ttyUSB0</code>.</p>
+        <p>If the port won’t open, close other serial apps and check your account’s <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/establish-serial-connection.html#adding-user-to-dialout-or-uucp-on-linux" target="_blank" rel="noopener">serial port permissions</a>.</p>
+      </details>
+    </aside>
     <div class="cards">
       <section class="card" id="flashCard">
         <h2 id="flashTitle">Firmware</h2>
@@ -62,7 +70,7 @@
         <h2>Connect to the radio</h2>
         <p id="settingsHelp" hidden>Already installed? Start normally with a USB data cable. Choose the radio’s serial port to edit Wi-Fi, presets and sound.</p>
         <div class="row"><button id="connect" class="primary">Open settings over USB</button><button id="disconnect" hidden>Disconnect</button>
-          <improv-wifi-serial-launch-button id="wifi"><button slot="activate">Quick Wi-Fi setup</button></improv-wifi-serial-launch-button></div>
+          <button id="wifi" disabled>Quick Wi-Fi setup</button></div>
         <p id="portHelp">Choose the radio's serial port. After a flash the port can appear under a new name.</p>
         <p id="status" role="status" aria-live="polite"></p>
       </section>

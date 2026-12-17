@@ -8,6 +8,12 @@ Use Chrome or Edge on a desktop computer. Connect the radio with a USB data cabl
 
 The radio serves its existing settings through USB, so setup works before joining a network. The Muse Radio exposes **System** (including **Radio Settings**) and **Wi-Fi**. Older builds can show **Wi-Fi & presets**. The S31 exposes its Squeezelite settings tabs. Firmware installation uses the installer at the top of the page.
 
+### Choosing the Muse Radio port on Linux
+
+The installer, USB settings and Quick Wi-Fi setup initially show Espressif USB ports. Select the entry that appears when you connect your radio, usually `ttyACM0`, then click **Connect**. The number can change after flashing. Use BOOT mode for installation and normal startup for settings.
+
+If the list is empty, cancel the picker, tick **Show all serial ports** and try again. Compare `ls -l /dev/ttyACM* /dev/ttyUSB*` with the radio unplugged and plugged in. An external USB serial adapter may appear as `ttyUSB0`. If Chrome lists the port but cannot open it, close serial monitors and check [Linux serial permissions](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/establish-serial-connection.html).
+
 ## Muse Radio S3 · Squeezelite Edition Beta 18
 
 [Install Radio Squeezelite Edition](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Release and sources](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/v2.0-squeezelite-beta18)

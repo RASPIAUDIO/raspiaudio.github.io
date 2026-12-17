@@ -50,8 +50,61 @@ if (restore) {
   }
 }
 let flashing = false;
+const linux = (navigator.userAgentData?.platform || navigator.platform || "").startsWith("Linux");
+const linuxMuse = () => linux && ui.device.value === "muse-s3" && Boolean(navigator.serial);
+
+function choosePort() {
+  // Both the ESP32-S3 bootloader and the radio's composite USB firmware
+  // use Espressif's VID. Their PIDs differ. Allow other adapters on request.
+  if (linuxMuse() && !ui.allPorts.checked)
+    return navigator.serial.requestPort({filters: [{usbVendorId: 0x303a}]});
+  return navigator.serial.requestPort();
+}
+
+function portHint(error) {
+  if (!linuxMuse()) return "";
+  ui.linuxHelp.open = true;
+  if (error.name === "NotFoundError")
+    return ui.allPorts.checked ? " Check which port appears when you connect the radio." : " Try “Show all serial ports” if the radio is missing.";
+  return " Close other serial apps and check Linux serial port permissions.";
+}
+
+// Share the picker and load Improv as one bundle so Material elements
+// (e.g. md-focus-ring) aren't registered twice by separate CDN modules.
+ui.wifi.addEventListener("click", async () => {
+  if (flashing || link) return;
+  let port;
+  let opening = false, opened = false;
+  ui.wifi.disabled = ui.connect.disabled = ui.museFlash.disabled = ui.device.disabled = true;
+  ui.legacy.hidden = true;
+  try {
+    port = await choosePort();
+    status("Opening Wi-Fi setup…");
+    await import("https://esm.sh/@improv-wifi/serial-sdk@3.1.1/es2022/dist/serial-provision-dialog.bundle.mjs");
+    opening = true;
+    await port.open({baudRate: 115200});
+    opening = false;
+    opened = true;
+    const dialog = document.createElement("improv-wifi-serial-provision-dialog");
+    dialog.port = port;
+    const closed = new Promise(resolve => dialog.addEventListener("closed", resolve, {once:true}));
+    document.body.append(dialog);
+    status("");
+    await closed;
+  } catch (error) {
+    const cancelled = !port && error.name === "NotFoundError";
+    status((cancelled ? "No port selected." : error.message) + (cancelled || opening ? portHint(error) : ""), !cancelled);
+  } finally {
+    if (opened) await port.close().catch(() => {});
+    ui.wifi.disabled = ui.connect.disabled = ui.museFlash.disabled = ui.device.disabled = false;
+    ui.legacy.hidden = ui.device.value === "muse-s3";
+  }
+});
+
 function updateInstaller() {
   const muse = ui.device.value === "muse-s3";
+  ui.linuxPorts.hidden = !linuxMuse() || Boolean(link);
+  ui.wifi.disabled = !navigator.serial;
   document.body.classList.toggle("muse", muse);
   document.title = muse ? (restore ? "Muse Radio S3 · Radio & more r35" : editionName) + " | RaspiAudio" : "USB Configurator | RASPIAUDIO";
   ui.genericHeader.hidden = muse;
@@ -104,7 +157,8 @@ ui.museFlash.addEventListener("click", async () => {
   let selected = false;
   try {
     report("Select the Muse Radio S3 bootloader port.");
-    const port = await navigator.serial.requestPort();
+    ui.flashProgress.hidden = true;
+    const port = await choosePort();
     selected = true;
     if (erase && !window.confirm("Erase ALL flash on this radio? Saved stations, Wi-Fi networks, pairings and settings will be permanently lost and replaced with factory defaults.")) {
       report("Cancelled. Nothing was written.");
@@ -115,8 +169,8 @@ ui.museFlash.addEventListener("click", async () => {
     const result = await flashPort(port, erase, report, edition);
     report(result + " Restart the radio if needed, then open settings over USB.", 100);
   } catch (error) {
-    if (!selected && error.name === "NotFoundError") report("No port selected. Nothing was written.");
-    else report(error.message + " Check the USB data cable and BOOT mode, then try again.", undefined, true);
+    if (!selected && error.name === "NotFoundError") report("No port selected. Nothing was written." + portHint(error));
+    else report(error.message + " Check the USB data cable and BOOT mode, then try again." + (error.name === "NetworkError" ? portHint(error) : ""), undefined, true);
   } finally {
     window.removeEventListener("beforeunload", preventClose);
     flashing = false;
@@ -255,10 +309,12 @@ ui.connect.addEventListener("click", async () => {
   ui.connect.disabled = true;
   status("Select the radio's USB serial port…");
   const serial = new SerialSettings();
+  let opened = false;
   try {
-    const port = await navigator.serial.requestPort();
+    const port = await choosePort();
     link = serial;
     await serial.open(port);
+    opened = true;
     ui.installer.hidden = ui.wifi.hidden = ui.intro.hidden = ui.settingsHelp.hidden = true;
     ui.disconnect.hidden = false;
     status("Identifying the radio…");
@@ -280,7 +336,8 @@ ui.connect.addEventListener("click", async () => {
     await openPage(profiles[profile].page);
   } catch (error) {
     await disconnect("");
-    if (error.name !== "NotFoundError") status(error.message, true);
+    if (error.name !== "NotFoundError") status(error.message + (opened ? "" : portHint(error)), true);
+    else if (linuxMuse()) status("No port selected." + portHint(error));
   }
 });
 
@@ -323,7 +380,8 @@ window.addEventListener("message", async event => {
 
 if (navigator.serial) {
   navigator.serial.addEventListener("disconnect", event => {
-    if (event.target === link?.port || event.port === link?.port) disconnect("The serial port changed. Reconnect to continue.");
+    const port = link?.port;
+    if (port && (event.target === port || event.port === port)) disconnect("The serial port changed. Reconnect to continue.");
   });
 } else {
   ui.connect.disabled = true;
