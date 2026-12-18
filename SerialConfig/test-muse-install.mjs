@@ -35,8 +35,8 @@ class Radio {
   run(erase=false, edition) { return install(this, erase, () => {}, edition); }
 }
 
-for (const edition of ["beta21", "r35"]) {
-const firmware = part(edition === "beta21" ? "squeezelite-beta21" : "firmware");
+for (const edition of ["beta22", "r35"]) {
+const firmware = part(edition === "beta22" ? "squeezelite-beta22" : "firmware");
 for (const layout of ["Radio Stable", "r35", "r35 with only second superblock"]) {
   test(edition + " preserve custom presets and NVS on " + layout, async () => {
     const r = new Radio();
@@ -46,7 +46,7 @@ for (const layout of ["Radio Stable", "r35", "r35 with only second superblock"])
     r.flash.write("custom station", data+0xc0000);
     r.flash.write("NVS marker", 0x9000);
     const before = Buffer.from(r.flash);
-    assert.match(await r.run(false, edition), edition === "beta21" ? /Radio Squeezelite Edition verified/ : /r35 verified/);
+    assert.match(await r.run(false, edition), edition === "beta22" ? /Radio Squeezelite Edition verified/ : /r35 verified/);
     assert.equal(r.erased,0);
     assert.deepEqual(r.writes,[app,0,0xe000,0x8000]);
     assert.ok(before.subarray(data,data+size).equals(r.flash.subarray(data,data+size)));

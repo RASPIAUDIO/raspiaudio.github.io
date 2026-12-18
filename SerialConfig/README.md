@@ -22,9 +22,11 @@ If the list is empty, cancel the picker, tick **Show all serial ports** and try 
 
 ## Radio Squeezelite Edition
 
-[Install Radio Squeezelite Edition](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Release and sources](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/v2.0-squeezelite-beta21)
+[Install Radio Squeezelite Edition](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Release and sources](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/v2.0-squeezelite-beta22)
 
-Internet radio, AirPlay 2 and USB audio work without LMS. Add LMS for your music library and multiroom, or use Sendspin with Music Assistant. See the [illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/codex/muse-radio-squeezelite-beta21#readme).
+Internet radio, AirPlay 2 and USB audio work without LMS. Add LMS for your music library and multiroom, or use Sendspin with Music Assistant. See the [illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/codex/muse-radio-squeezelite-beta22#readme).
+
+Beta 22 keeps station names above the scrolling track details, retries missing artwork and updates the retired RFI stream in existing presets and the catalog.
 
 The installer keeps compatible presets and Wi-Fi settings by default. Back up your radio before flashing. **Erase all** removes all stored settings.
 
