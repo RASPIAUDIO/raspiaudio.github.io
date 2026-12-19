@@ -22,11 +22,11 @@ If the list is empty, cancel the picker, tick **Show all serial ports** and try 
 
 ## Radio Squeezelite Edition
 
-[Install Radio Squeezelite Edition](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Release and sources](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/muse-b-28)
+[Install Radio Squeezelite Edition](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Release and sources](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/muse-b-30)
 
-Internet radio, AirPlay 2 and USB audio work without LMS. Add LMS for your music library and multiroom, or use Sendspin with Music Assistant. See the [illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-28#readme).
+Internet radio, AirPlay 2 and USB audio work without LMS. Add LMS for your music library and multiroom, or use Sendspin with Music Assistant. See the [illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-30#readme).
 
-B28 adds [voice commands](https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/muse-b-28/edition/recovery/VOICE.md) · [Guide français](https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/muse-b-28/edition/recovery/VOIX.md) and opt-in Sendspin input sharing. It retains infrared controls for playback, station selection, the LMS browser and future update approvals. B24–B26 users can install over Wi-Fi using the station dial.
+B30 adds local wake words (Okay Nabu, Hey Mycroft or Hey Jarvis). Choose one in **System → Services → Hands-free voice**, save and hold VOL for three seconds on the playback screen. See [voice commands](https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/muse-b-30/edition/recovery/VOICE.md) · [Guide français](https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/muse-b-30/edition/recovery/VOIX.md) and opt-in Sendspin input sharing. It retains infrared controls for playback, station selection, the LMS browser and future update approvals. B24–B28 users can install over Wi-Fi using the station dial.
 
 The USB installer verifies the player, matching Recovery image and partition table before writing. Recovery starts at 0x10000, LittleFS at 0x210000 and the player at 0x300000. On recognized legacy radios, LittleFS passes through browser memory only. Its new copy must match the source digest before the old location can be reused. NVS stays at 0x9000. The boot selector points to the player only after verification. A legacy downgrade from layout B requires a backup and explicit full erase. Keep power connected. If interrupted, retry in BOOT mode. An unrecognized layout stops the normal installation.
 
