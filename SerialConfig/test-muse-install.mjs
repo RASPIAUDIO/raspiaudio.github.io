@@ -102,3 +102,92 @@ test("reject an unknown release before erasing or writing", async () => {
   assert.equal(r.erased, 0);
   assert.deepEqual(r.writes, []);
 });
+
+const bFS = 0x210000, bApp = 0x300000;
+function previous(layout) {
+  const r = new Radio();
+  old.copy(r.flash);
+  if (layout !== "stable") {
+    part("bootloader").copy(r.flash);
+    part("partitions").copy(r.flash,0x8000);
+    part(layout === "r35" ? "firmware" : "squeezelite-beta22").copy(r.flash,app);
+  }
+  r.flash.write("station list",data+0xc0000);
+  r.flash.write("private NVS",0x9000);
+  r.readFlash = (start,len) => {
+    assert.equal(start,data);
+    assert.equal(len,size);
+    return Buffer.from(r.flash.subarray(start,start+len));
+  };
+  return r;
+}
+function verifyB(r) {
+  for (const [pos,file] of [[0,"bootloader"],[0x8000,"partitions-b"],[0xe000,"boot_app0"],
+    [0x10000,"rescue-b26"],[bApp,"squeezelite-b26"]]) {
+    const expected = part(file);
+    assert.ok(expected.equals(r.flash.subarray(pos,pos+expected.length)),file);
+  }
+}
+for (const layout of ["stable","r35","beta22"]) {
+  test("B26 migrates " + layout + " and preserves NVS and LittleFS on reinstall",async()=>{
+    const r=previous(layout);
+    const before=Buffer.from(r.flash);
+    await r.run(false,"b26");
+    assert.deepEqual(r.writes,[0x10000,bFS,...(layout==="stable"?[0]:[]),0xe000,0x8000,bApp,0xe000]);
+    verifyB(r);
+    r.readFlash=()=>assert.fail("no migration on B");
+    r.writes=[];
+    await r.run(false,"b26");
+    assert.deepEqual(r.writes,[0x10000,0xe000,bApp,0xe000]);
+    verifyB(r);
+    assert.ok(r.flash.subarray(bFS,bFS+size).equals(before.subarray(data,data+size)));
+    assert.ok(r.flash.subarray(0x9000,0xe000).equals(before.subarray(0x9000,0xe000)));
+    assert.equal(r.erased,0);
+    for(const legacy of ["r35","beta22"])
+      await assert.rejects(r.run(false,legacy),/Recovery B/);
+  });
+}
+test("B26 blank and explicit erase install defaults",async()=>{
+  for (const erase of [false,true]) {
+    const r=erase?previous("stable"):new Radio();
+    await r.run(erase,"b26");
+    verifyB(r);
+    assert.equal(r.erased,Number(erase));
+    assert.ok(part("littlefs-r35").equals(r.flash.subarray(bFS,bFS+size)));
+    assert.equal(r.flash[0x9000],255);
+  }
+});
+test("B26 stops on damaged copy while original presets remain intact",async()=>{
+  const r=previous("r35"), original=Buffer.from(r.flash.subarray(data,data+size));
+  const read=r.readFlash;
+  r.readFlash=(...args)=>{const copy=read(...args);copy[120]^=1;return copy;};
+  await assert.rejects(r.run(false,"b26"),/Verification failed/);
+  assert.deepEqual(r.writes,[0x10000,bFS]);
+  assert.ok(original.equals(r.flash.subarray(data,data+size)));
+});
+test("B26 after interrupted player write leaves Recovery selected and can retry",async()=>{
+  const r=previous("beta22");
+  r.writeFlash=function(options){
+    Radio.prototype.writeFlash.call(this,options);
+    if (options.fileArray[0].address===bApp) this.flash[bApp]^=1;
+  };
+  await assert.rejects(r.run(false,"b26"),/Verification failed/);
+  assert.ok(r.flash.subarray(0xe000,0x10000).every(b=>b===255));
+  delete r.writeFlash;
+  await r.run(false,"b26");
+  verifyB(r);
+  assert.equal(r.flash.toString("utf8",bFS+0xc0000,bFS+0xc0000+12),"station list");
+});
+test("B26 rejects bad recovery download before erase, short reads and unknown storage",async()=>{
+  const r=previous("stable"), saved=globalThis.fetch;
+  try {
+    globalThis.fetch=url=>url.pathname.endsWith("rescue-b26.bin")?new Response("bad"):saved(url);
+    await assert.rejects(r.run(true,"b26"),/verification failed/);
+  } finally {globalThis.fetch=saved;}
+  r.readFlash=()=>new Uint8Array(8);
+  await assert.rejects(r.run(false,"b26"),/Incomplete/);
+  r.flash[0x8001]^=1;
+  await assert.rejects(r.run(false,"b26"),/Unrecognized/);
+  assert.equal(r.erased,0);
+  assert.deepEqual(r.writes,[]);
+});

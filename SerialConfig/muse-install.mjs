@@ -1,4 +1,8 @@
-// The ESP stub computes checksums on-device. No Wi-Fi credentials or preset files leave the radio.
+// A layout migration copies only LittleFS through volatile browser memory.
+// Keep credentials and presets out of requests, persistent storage and logs.
+const B_FS = 0x210000;
+const bTable = [0x8000, "partitions-b.bin", "72939a5b7e10eaffda4d6696090afdd161999256f465556107cdbc30e400d1ff", "59c9d015547a234fbc6e503eab6787c5"];
+const rescue = [0x10000, "rescue-b26.bin", "c89eb36f44aaf99ace00517f19f42db41012fdc5e6f0404480afc742e5a39beb", "e7c5d5116e69e0dcb925a88ac73aa3e4"];
 const FS = 0x310000, FS_SIZE = 0xe0000;
 const table = 0x8000, app = 0x400000;
 const legacyTable = "70007348574201233bc0cb17155e9d12";
@@ -9,10 +13,11 @@ const littleFS = "2671a569717a06ae982d1cda91484efe";
 
 // SHA-256 checks each download before the first write. MD5 is the ESP stub's readback protocol.
 const editions = {
+  b26: [0x300000, "squeezelite-b26.bin", "3e65d742e4235ee305c3379aa00a5e154e4bb0d8a5d8222c643053ab5fb0b45f", "57ce4d814f311e6e591140a67cdad03f"],
   beta22: [app, "squeezelite-beta22.bin", "fcd6f280eafb9f99d3f7162c644f5cc1b7f2e223d2699dbb6d67c10c37a1303a", "b1e257ded0e8d5ae5a74872a5c0d6474"],
   r35: [app, "firmware.bin", "f75c6dabf51e8e1394e7e079ffc364edc5b7223895f8bd550182f5a4ee8a67f0", "8c76542d0dd5106e5b74b4b1c5a27232"]
 };
-// Both editions use the r35 boot chain, partition layout and default station storage.
+// Legacy releases share the r35 layout. B26 reuses only the defaults, bootloader and selector.
 const parts = [
   [FS, "littlefs-r35.bin", "32e4050fddbc3d9ea44af25086aa3dda33007b26051d894a68132aa6db55bf65", "398a455b54c78aa75f00086abbf5a525"],
   [0x0000, "bootloader.bin", "9cc4534606f03d51ae3712302b0d912818a38cfbf4e53c70864e1c8a4e83445c", "38d8bce4e02e438b287d636cb8afb289"],
@@ -21,29 +26,33 @@ const parts = [
   [table, "partitions.bin", "6ed3f374362892d679d9fb124348e0713a77996a612ca14b17c61bb902129446", "75bd2d50f78630bcf03ad8296b9bef82"]
 ];
 
-export async function inspect(loader, erase) {
+export async function inspect(loader, erase, edition = "r35") {
   if (loader.chip.CHIP_NAME !== "ESP32-S3" || !loader.IS_STUB || await loader.detectFlashSize() !== "8MB") {
     throw Error("Select the bootloader port of an 8 MB Muse Radio S3. Nothing was written.");
   }
   if (erase === true) return {erase:true, factory:true, message:"Erase all selected. Factory presets will be installed."};
   const layout = await loader.flashMd5sum(table, 3072);
-  if (layout !== legacyTable && layout !== parts.at(-1)[3]) {
+  const isB = layout === bTable[3];
+  if (isB && edition !== "b26")
+    throw Error("This radio uses Recovery B. A legacy install requires Erase all. Back up your settings first.");
+  if (!isB && layout !== legacyTable && layout !== parts.at(-1)[3]) {
     if (await loader.flashMd5sum(0, 0x800000) === blankChip)
       return {factory:true, message:"Blank radio detected. Installing factory presets."};
     throw Error("Unrecognized storage layout. Nothing was written. Back up your data before using Erase all.");
   }
-  const storage = await loader.flashMd5sum(FS, FS_SIZE);
-  if (storage === blankStorage) return {factory:true, message:"Empty station storage. Installing factory presets."};
-  for (const offset of [FS, FS + 4096]) {
+  const source = isB ? B_FS : FS;
+  const storage = await loader.flashMd5sum(source, FS_SIZE);
+  if (storage === blankStorage) return {isB, factory:true, message:"Empty station storage. Installing factory presets."};
+  for (const offset of [source, source + 4096]) {
     if (await loader.flashMd5sum(offset + 8, 20) === littleFS) {
-      return {storage, message:"Existing radio detected. Keeping stations and Wi-Fi settings."};
+      return {isB, storage, message:"Existing radio detected. Keeping stations and Wi-Fi settings."};
     }
   }
   throw Error("Station storage contains unrecognized data. Nothing was written. Back up your data before using Erase all.");
 }
 
 async function download([address, file, sha, md5]) {
-  const url = new URL("./firmware/s3/" + file + (file === editions.beta22[1] ? "?v=beta22" : "?v=r35"), import.meta.url);
+  const url = new URL("./firmware/s3/" + file + "?v=b26", import.meta.url);
   const label = file === editions.beta22[1] ? "Radio Squeezelite Edition" : file;
   const response = await fetch(url);
   if (!response.ok) throw Error("Download failed for " + label);
@@ -56,10 +65,46 @@ async function download([address, file, sha, md5]) {
 
 export async function install(loader, erase, report, edition = "r35") {
   if (!Object.hasOwn(editions, edition)) throw Error("Unknown Muse Radio firmware. Nothing was written.");
-  const version = edition === "beta22" ? "Radio Squeezelite Edition" : "r35";
-  const plan = await inspect(loader, erase);
+  const isB26 = edition === "b26";
+  const version = isB26 ? "B26" : edition === "beta22" ? "Radio Squeezelite Edition" : "r35";
+  const plan = await inspect(loader, erase, edition);
   report(plan.message + " Checking downloads…");
-  const images = await Promise.all([editions[edition], ...parts].filter(([address]) => address !== FS || plan.factory).map(download));
+  let images, copy;
+  if (isB26) {
+    const [defaults, boot, selector] = parts;
+    const [player, recovery, layout, start, select, factory] = await Promise.all(
+      [editions.b26, rescue, bTable, boot, selector, ...(plan.factory ? [defaults] : [])].map(download));
+    const needBoot = plan.erase || await loader.flashMd5sum(0, start.data.length) !== start.md5;
+    const clear = {address:0xe000, data:new Uint8Array(8192).fill(255), md5:"84d04c9d6cc8ef35bf825d51a5277699"};
+    images = [recovery];
+    if (factory) images.push({...factory, address:B_FS});
+    else if (!plan.isB) {
+      report("Moving presets and Wi-Fi settings locally. Keep USB connected…");
+      copy = await loader.readFlash(FS, FS_SIZE);
+      if (!(copy instanceof Uint8Array) || copy.length !== FS_SIZE)
+        throw Error("Incomplete settings read. Nothing was written.");
+      images.push({address:B_FS, data:copy, md5:plan.storage});
+    }
+    // Before overwriting the old storage, check its new copy against the
+    // original device digest. Keep Recovery selected until the player verifies.
+    if (needBoot) images.push(start);
+    images.push(clear);
+    if (!plan.isB) images.push(layout);
+    images.push(player, select);
+  } else {
+    images = await Promise.all([editions[edition], ...parts].filter(([address]) => address !== FS || plan.factory).map(download));
+  }
+  try {
+    await writeAndCheck(loader, images, plan, report);
+  } finally {
+    copy?.fill(0);
+  }
+  if (plan.storage && await loader.flashMd5sum(isB26 ? B_FS : FS, FS_SIZE) !== plan.storage)
+    throw Error("Station storage changed unexpectedly. Check the radio before continuing.");
+  return version + (plan.factory ? " verified. Factory presets installed." : " verified. Station storage preserved.");
+}
+
+async function writeAndCheck(loader, images, plan, report) {
   if (plan.erase) {
     report("Erasing all flash memory…");
     await loader.eraseFlash();
@@ -80,9 +125,6 @@ export async function install(loader, erase, report, edition = "r35") {
       throw Error("Verification failed at 0x" + address.toString(16) + ". Retry in BOOT mode.");
     done += data.length;
   }
-  if (plan.storage && await loader.flashMd5sum(FS, FS_SIZE) !== plan.storage)
-    throw Error("Station storage changed unexpectedly. Check the radio before continuing.");
-  return version + (plan.factory ? " verified. Factory presets installed." : " verified. Station storage preserved.");
 }
 
 export async function flashPort(port, erase, report, edition = "r35") {
