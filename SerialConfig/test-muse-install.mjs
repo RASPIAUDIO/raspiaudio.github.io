@@ -28,6 +28,8 @@ class Radio {
     assert.equal(eraseAll, false);
     for (const {address,data} of fileArray) {
       this.writes.push(address);
+      // A stub write erases all touched 4 KiB sectors, including the last partial one.
+      this.flash.fill(0xff,address,address+Math.ceil(data.length/4096)*4096);
       this.flash.set(data, address);
       reportProgress(0, data.length, data.length);
     }
@@ -190,4 +192,22 @@ test("B26 rejects bad recovery download before erase, short reads and unknown st
   await assert.rejects(r.run(false,"b26"),/Unrecognized/);
   assert.equal(r.erased,0);
   assert.deepEqual(r.writes,[]);
+});
+
+test("B26 accepts the LittleFS 2.0 header and checks the actual block count",async()=>{
+  for (const blocks of [224,225]) {
+    const r=previous("r35");
+    for (const offset of [data,data+4096]) {
+      r.flash.writeUInt32LE(0x20000,offset+20);
+      r.flash.writeUInt32LE(blocks,offset+28);
+    }
+    if (blocks===224) {
+      await r.run(false,"b26");
+      verifyB(r);
+      assert.equal(r.flash.readUInt32LE(bFS+20),0x20000);
+    } else {
+      await assert.rejects(r.run(false,"b26"),/unrecognized data/);
+      assert.equal(r.writes.length,0);
+    }
+  }
 });

@@ -8,8 +8,9 @@ const table = 0x8000, app = 0x400000;
 const legacyTable = "70007348574201233bc0cb17155e9d12";
 const blankStorage = "76e581e76c804d6a4362a79bc4c91d81";
 const blankChip = "316cad424069d1cae53626baf766affa";
-// LittleFS magic, version, 4096-byte block size and 224 blocks (superblock bytes 8..27).
-const littleFS = "2671a569717a06ae982d1cda91484efe";
+// LittleFS magic, version, 4096-byte block size and 224 blocks (superblock bytes 8..31).
+const littleFS21 = "e4a2b26db2996ab8da208167fb979a6d";
+const littleFS20 = "e19c6ae7153e001a9a2dded0e0c4f94b";
 
 // SHA-256 checks each download before the first write. MD5 is the ESP stub's readback protocol.
 const editions = {
@@ -44,7 +45,8 @@ export async function inspect(loader, erase, edition = "r35") {
   const storage = await loader.flashMd5sum(source, FS_SIZE);
   if (storage === blankStorage) return {isB, factory:true, message:"Empty station storage. Installing factory presets."};
   for (const offset of [source, source + 4096]) {
-    if (await loader.flashMd5sum(offset + 8, 20) === littleFS) {
+    const header = await loader.flashMd5sum(offset + 8, 24);
+    if (header === littleFS21 || (edition === "b26" && header === littleFS20)) {
       return {isB, storage, message:"Existing radio detected. Keeping stations and Wi-Fi settings."};
     }
   }
