@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>USB Configurator | RASPIAUDIO</title>
   <script type="module" src="../S31/Squeezelite/web/install-button.js"></script>
-  <script type="module" src="./configurator.js?v=radio-b30-1"></script>
+  <script type="module" src="./configurator.js?v=radio-b31-1"></script>
   <style>
     :root{font:16px/1.5 system-ui,sans-serif;color-scheme:dark;--page:#0d1521;--panel:#172435;--line:#354966;--text:#edf5ff;--muted:#b3c5db;--accent:#89d4ff;background:var(--page);color:var(--text)}
     body{margin:0 auto;max-width:1220px;padding:24px clamp(16px,4vw,48px) 36px}header{margin-bottom:20px}a{color:var(--accent)}
@@ -23,7 +23,7 @@
   <nav id="radioNav" hidden>
     <a class="brand" href="../"><svg width="30" height="28" viewBox="0 0 30 28" aria-hidden="true"><path d="M3 11v6M9 5v18M15 2v24M21 7v14M27 11v6" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>RASPIAUDIO <span>Apps</span></a>
     <div><a href="https://raspiaudio.com/product/muse-radio/" target="_blank" rel="noopener">Muse Radio ↗</a>
-    <a id="guideLink" href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-30#readme" target="_blank" rel="noopener">GitHub ↗</a></div>
+    <a id="guideLink" href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-31#readme" target="_blank" rel="noopener">GitHub ↗</a></div>
   </nav>
   <main>
     <div id="intro" hidden>
@@ -67,7 +67,7 @@
             </ol>
           </div>
           <p>Click Install and select the ESP32-S3 bootloader port.</p>
-          <p id="museLmsNotice" hidden><strong>New in B30</strong> · Choose Okay Nabu, Hey Mycroft or Hey Jarvis. Start a preset hands-free, control playback or ask Home Assistant. The Muse listens for one wake word locally. <a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/muse-b-30/edition/recovery/VOICE.md" target="_blank" rel="noopener">Voice setup ↗</a> · <a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/muse-b-30/edition/recovery/VOIX.md" target="_blank" rel="noopener">Guide français ↗</a> · <a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/muse-b-30" target="_blank" rel="noopener">Release notes</a></p>
+          <p id="museLmsNotice" hidden><strong>New in B31</strong> · Shape the sound with a 10-band graphic EQ and choose from three wake sensitivity levels. With Home Assistant, see timers and messages, hear announcements over music and optionally verify wake words. <a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/muse-b-31/edition/recovery/B31.md" target="_blank" rel="noopener">Screens and setup ↗</a> · <a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/muse-b-31" target="_blank" rel="noopener">Release notes ↗</a></p>
           <button class="primary" id="museFlash" disabled>Install firmware</button>
           <label class="erase"><input type="checkbox" id="eraseAll" autocomplete="off" aria-describedby="museHelp"> Erase all</label>
           <p id="museHelp" aria-live="polite"></p>
@@ -137,24 +137,34 @@
       </details>
       <details><summary>Save a Wi-Fi network</summary><p>Start the radio normally and choose <strong>Open settings over USB</strong>. Under Wi-Fi, choose your network and click Save network. The radio restarts. For setup from a phone, hold ✓ for five seconds and scan the QR code on the radio.</p><img loading="lazy" src="muse/wifi.png" alt="Wi-Fi settings with an example network"></details>
       <details><summary>Assign a station to a button</summary><p>Open System → Radio Settings. Choose a preset number, search the catalog, select a station and click Put selected radio in preset. You can also paste a direct stream URL under Manual radio.</p><img loading="lazy" src="muse/presets.png" alt="Assigning FIP Jazz to button 3"></details>
-      <details><summary>Set up a wake word</summary>
+      <details class="only-b31"><summary>Set up a wake word</summary>
         <p>Connect a microphone. Start the radio normally. Open settings over USB or visit its IP address over Wi-Fi. Go to <strong>System → Services → Hands-free voice</strong>.</p>
         <ol>
           <li>Choose <strong>Okay Nabu</strong>, <strong>Hey Mycroft</strong> or <strong>Hey Jarvis</strong>. Only one can be active.</li>
+          <li>Start with <strong>Standard</strong> sensitivity. If the Muse misses your voice, try <strong>More sensitive</strong> or <strong>Most sensitive</strong>. Check for false triggers with music playing.</li>
           <li>Under <strong>When heard</strong>, choose a preset or playback control for local use. Choose <strong>Ask Home Assistant</strong> if paired. Set <strong>Say “Stop”</strong> to <strong>Off</strong> for a single trigger.</li>
           <li>Click <strong>Save voice settings</strong>. On the playback screen, hold the upper volume dial for 3 seconds and release. Repeat to turn listening off.</li>
         </ol>
-        <p>Say the selected phrase. For Assist, wait for MIC ON before speaking. Saving or restarting turns listening off. If music masks your voice, turn it down or hold the lower dial for push-to-talk.</p>
+        <p>Say the selected phrase. For Assist, wait for MIC ON unless wake verification is ready. Saving or restarting turns listening off. If music masks your voice, turn it down or hold the lower dial for push-to-talk.</p>
+        <img loading="lazy" src="muse/b31/sensitivity.png" alt="The three sensitivity options in the B31 settings">
+      </details>
+      <details class="only-b31"><summary>Use Home Assistant timers, announcements and wake verification</summary>
+        <p>Pair the Muse with ESPHome. Set a timer in Assist or send a timer from a Home Assistant automation. The blue strip shows the next deadline. +1 means another timer is pending. II means paused. The chime needs an active connection and audible volume.</p>
+        <div class="screens"><img loading="lazy" src="muse/b31/timer-multiple.png" alt="Tea has 02:59 left with another timer pending"><img loading="lazy" src="muse/b31/timer-done.png" alt="Time up for Pasta"></div>
+        <p>Use <strong>Display message</strong> for on-screen text or <strong>assist_satellite.announce</strong> for a spoken message. Music fades down and returns to its previous level.</p>
+        <p>Optional wake verification lets you speak in one go. Enable <strong>Next-generation voice</strong> in Home Assistant Labs. Choose <strong>Ask Home Assistant</strong> and <strong>Verify wake word with Home Assistant</strong> on the Muse. Save, check for the ready message and hold VOL for 3 seconds. A local trigger sends up to 1.5 seconds of preceding audio along with your request.</p>
+        <img loading="lazy" src="muse/b31/verify.png" alt="B31 example with Home Assistant verification ready">
+        <p><a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/muse-b-31/edition/recovery/B31.md#examples-for-home-assistant">Copy automation examples ↗</a></p>
       </details>
       <details><summary>Ask Home Assistant to play a station</summary>
         <p>Connect a microphone. Start normally, choose Open settings over USB and go to System → Services → Home Assistant → Enable / show key. Pair ESPHome in Home Assistant. Pair Sendspin separately in Music Assistant.</p>
         <p>Hold the lower dial until MIC ON, speak and release. Try “What time is it?” first. Use the guide to set up a station shortcut.</p>
-        <p><a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/muse-b-30/edition/recovery/VOICE.md" target="_blank" rel="noopener">Illustrated setup</a> · <a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/muse-b-30/edition/recovery/VOIX.md" target="_blank" rel="noopener">Guide illustré en français</a></p>
+        <p><a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/muse-b-31/edition/recovery/VOICE.md" target="_blank" rel="noopener">Illustrated setup</a></p>
         <img loading="lazy" src="muse/voice-dial.svg" alt="Hold the lower station dial to speak, release to send and tap CHECK to cancel">
       </details>
       <details><summary>Set up AirPlay 2 or Music Assistant</summary><p>Under System → Services, enable a service, save and restart. For Sendspin, use Show pairing token and enter it in Music Assistant. Keep the token private.</p><img loading="lazy" src="muse/services.png" alt="Services and pairing settings"></details>
-      <details><summary>Adjust the sound</summary><p>Under System → Sound, set the ten EQ bands in dB. Try loudness compensation at low volume and save.</p><img loading="lazy" id="soundPreview" src="muse/edition-sound.png" alt="Equalizer and loudness controls"></details>
-      <footer><a id="fullGuide" href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-30#readme">Full guide on GitHub ↗</a><a href="https://raspiaudio.com/product/muse-radio/">Muse Radio product page ↗</a><a href="https://raspiaudio.com/">All RaspiAudio products ↗</a></footer>
+      <details><summary>Adjust the sound</summary><p>Under System → Sound, adjust the ten EQ bands in dB. <span class="only-b31">Drag a point or use the ± controls for 1 dB steps.</span> Try loudness compensation at low volume and save.</p><img loading="lazy" id="soundPreview" src="muse/b31/sound.png" alt="Equalizer and loudness controls"></details>
+      <footer><a id="fullGuide" href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-31#readme">Full guide on GitHub ↗</a><a href="https://raspiaudio.com/product/muse-radio/">Muse Radio product page ↗</a><a href="https://raspiaudio.com/">All RaspiAudio products ↗</a></footer>
     </section>
   </main>
 </body>
