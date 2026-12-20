@@ -2,7 +2,7 @@
 // Keep credentials and presets out of requests, persistent storage and logs.
 const B_FS = 0x210000;
 const bTable = [0x8000, "partitions-b.bin", "72939a5b7e10eaffda4d6696090afdd161999256f465556107cdbc30e400d1ff", "59c9d015547a234fbc6e503eab6787c5"];
-const rescue = [0x10000, "rescue-b36.bin", "1669ac9857b37d23f05b87ad7fcee15de24e387b99b8316a78bf93bac7e6ebef", "f4e77a3d5fd8d6c04213816544af4926"];
+const rescue = [0x10000, "rescue-b36-usb2.bin", "5171d39670424e87b891eeb5a275c3b9ebf5b144b28022575d920e90b0669c69", "b53957b96f4e760a040120d2be17867e"];
 const FS = 0x310000, FS_SIZE = 0xe0000;
 const table = 0x8000, app = 0x400000;
 const legacyTable = "70007348574201233bc0cb17155e9d12";
@@ -14,7 +14,7 @@ const littleFS20 = "e19c6ae7153e001a9a2dded0e0c4f94b";
 
 // SHA-256 checks each download before the first write. MD5 is the ESP stub's readback protocol.
 const editions = {
-  b36: [0x300000, "squeezelite-b36.bin", "0d463c5a75dad5ee94fb513579fa5f7bf806c82d7f33e04badd35f5653743a21", "974c5ab920901a6ec2d19da6ebc4f3a7"],
+  b36: [0x300000, "squeezelite-b36-usb2.bin", "692ed63145bcbb215014e2aea7cc90505bee904699cc2b70c0c8e53e94186d2f", "9b282558db2173b6e7507bb1b5691f07"],
   beta22: [app, "squeezelite-beta22.bin", "fcd6f280eafb9f99d3f7162c644f5cc1b7f2e223d2699dbb6d67c10c37a1303a", "b1e257ded0e8d5ae5a74872a5c0d6474"],
   r35: [app, "firmware.bin", "f75c6dabf51e8e1394e7e079ffc364edc5b7223895f8bd550182f5a4ee8a67f0", "8c76542d0dd5106e5b74b4b1c5a27232"]
 };
@@ -54,7 +54,7 @@ export async function inspect(loader, erase, edition = "r35") {
 }
 
 async function download([address, file, sha, md5]) {
-  const url = new URL("./firmware/s3/" + file + "?v=b36", import.meta.url);
+  const url = new URL("./firmware/s3/" + file + "?v=b36-usb2", import.meta.url);
   const label = file === editions.beta22[1] ? "Radio Squeezelite Edition" : file;
   const response = await fetch(url);
   if (!response.ok) throw Error("Download failed for " + label);
@@ -68,7 +68,7 @@ async function download([address, file, sha, md5]) {
 export async function install(loader, erase, report, edition = "r35") {
   if (!Object.hasOwn(editions, edition)) throw Error("Unknown Muse Radio firmware. Nothing was written.");
   const useRecoveryB = edition === "b36";
-  const version = useRecoveryB ? "B36" : edition === "beta22" ? "Radio Squeezelite Edition" : "r35";
+  const version = useRecoveryB ? "B36 USB 2" : edition === "beta22" ? "Radio Squeezelite Edition" : "r35";
   const plan = await inspect(loader, erase, edition);
   report(plan.message + " Checking downloads…");
   let images, copy;

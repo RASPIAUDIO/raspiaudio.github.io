@@ -26,7 +26,7 @@ function status(message, error = false) {
 const directMuse = new URLSearchParams(location.search).get("device") === "muse-s3";
 const restore = directMuse && new URLSearchParams(location.search).get("v") === "r35-auto";
 const edition = restore ? "r35" : "b36";
-const versionLabel = restore ? "r35" : "B36";
+const versionLabel = restore ? "r35" : "B36 USB 2";
 ui.availableVersion.textContent = versionLabel;
 const editionName = "Radio Squeezelite Edition";
 ui.museFlash.textContent = restore ? "Install r35" : "Install " + editionName;
@@ -184,7 +184,7 @@ ui.museFlash.addEventListener("click", async () => {
       return;
     }
     window.addEventListener("beforeunload", preventClose);
-    const {flashPort} = await import("./muse-install.mjs?v=radio-b36-1");
+    const {flashPort} = await import("./muse-install.mjs?v=radio-b36-2");
     const result = await flashPort(port, erase, report, edition);
     report(result + " Restart the radio if needed, then open settings over USB.", 100);
   } catch (error) {

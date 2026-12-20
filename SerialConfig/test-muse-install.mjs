@@ -125,7 +125,7 @@ function previous(layout) {
 }
 function verifyB(r) {
   for (const [pos,file] of [[0,"bootloader"],[0x8000,"partitions-b"],[0xe000,"boot_app0"],
-    [0x10000,"rescue-b36"],[bApp,"squeezelite-b36"]]) {
+    [0x10000,"rescue-b36-usb2"],[bApp,"squeezelite-b36-usb2"]]) {
     const expected = part(file);
     assert.ok(expected.equals(r.flash.subarray(pos,pos+expected.length)),file);
   }
@@ -183,7 +183,7 @@ test("B36 after interrupted player write leaves Recovery selected and can retry"
 test("B36 rejects bad recovery download before erase, short reads and unknown storage",async()=>{
   const r=previous("stable"), saved=globalThis.fetch;
   try {
-    globalThis.fetch=url=>url.pathname.endsWith("rescue-b36.bin")?new Response("bad"):saved(url);
+    globalThis.fetch=url=>url.pathname.endsWith("rescue-b36-usb2.bin")?new Response("bad"):saved(url);
     await assert.rejects(r.run(true,"b36"),/verification failed/);
   } finally {globalThis.fetch=saved;}
   r.readFlash=()=>new Uint8Array(8);
@@ -212,7 +212,7 @@ test("B36 accepts the LittleFS 2.0 header and checks the actual block count",asy
   }
 });
 
-for (const from of ["b34", "b35"]) test(from + " to B36 preserves both settings stores and verifies Recovery",async()=>{
+for (const from of ["b34", "b35", "b36"]) test(from + " to B36 preserves both settings stores and verifies Recovery",async()=>{
   const r=previous("r35");
   await r.run(false,"b36");
   part("rescue-"+from).copy(r.flash,0x10000);
