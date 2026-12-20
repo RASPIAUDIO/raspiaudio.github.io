@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse Radio · B38 guide | RaspiAudio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:32px 20px 56px;max-width:980px;background:#0a101d;color:#eef6ff;font:17px/1.55 system-ui,sans-serif}
+header,section,footer{padding:24px 0;border-bottom:1px solid #293951}
+h1,h2,p,figure{margin:0 0 14px}h1{font-size:clamp(34px,6vw,52px);line-height:1.07;letter-spacing:-.04em}h2{font-size:26px;line-height:1.2}
+p{max-width:76ch}a{color:#7ed9ff;text-underline-offset:3px}a:focus-visible{outline:3px solid #f7bc50;outline-offset:4px}
+small{display:block;color:#62e8bf;font-weight:650;letter-spacing:.11em;margin-bottom:12px}
+.install{display:inline-block;background:#66ebc6;color:#081324;border-radius:8px;font-weight:700;padding:11px 18px;text-decoration:none;margin:6px 12px 8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,248px),1fr));gap:18px;margin-top:20px}
+figcaption{font-size:16px;color:#c5d6eb;margin-top:10px}b{color:#fff}img{display:block;max-width:100%;height:auto;border-radius:8px;border:1px solid #2f4665}
+.grid img{width:100%;max-width:320px}aside{margin-top:22px;border-left:3px solid #f7bc50;background:#191e2a;padding:14px 18px}footer{display:flex;flex-wrap:wrap;gap:12px 20px}
+</style>
+</head>
+<body>
+<header>
+<small>Muse Radio unified firmware &nbsp; / &nbsp; B38</small>
+<h1>Set up your radio with the dial</h1>
+<p>Choose Wi-Fi on the radio, scan the QR code with a phone or use USB. Once connected, you can listen to internet radio and set an alarm without a home server.</p>
+<a class="install" href="/SerialConfig/?device=muse-s3">Install B38</a> <a href="#notes">Release notes</a>
+<p>Use desktop Chrome and a USB data cable. Back up your Muse and leave <b>Erase all</b> unchecked to keep compatible settings. Already using signed Recovery B? Check <b>Settings → System</b> for the Wi-Fi update. The radio waits for your approval.</p>
+</header>
+<main>
+<section>
+<h2>Install B38 from B24 through B37</h2>
+<p>On the blue update offer, hold the lower station dial for 1.5 seconds, then release. Click it again within 12 seconds to approve. Keep power connected. Older layouts need the USB installer.</p>
+</section>
+<section>
+<h2>Approve an update once B38 is installed</h2>
+<p><b>Blue offer</b> · Click the lower dial or press OK to review the update.</p>
+<p><b>Orange prompt</b> · Check the version, then click the lower dial or press OK again within 45 seconds. Wait for orange before pressing again.</p>
+<p>Press the upper volume dial or Back to postpone. The update also waits if you leave the prompt alone.</p>
+</section>
+<section>
+<h2>Use a wake word during USB playback</h2>
+<p>Connect a microphone and hold <b>CHECK for five seconds</b>. Open <b>Voice → Wake word</b>. Press the lower dial, turn to a phrase, then press again to confirm. Exit with CHECK. Confirm a word saved before B37 once. Use <b>VOL for three seconds</b> to toggle listening. Both choices survive a restart.</p>
+<img src="b37-microphone.png" style="max-width:100%;height:auto" alt="Turquoise arrows mark local detection. A red microphone indicates active microphone use.">
+<p>Choose a preset or Home Assistant under <b>System → Services → Hands-free voice</b>. Saving voice settings over Wi-Fi or USB requires local confirmation again. USB speaker playback alone does not turn the microphone red.</p>
+</section>
+<section>
+<h2>Join a Wi-Fi network</h2>
+<p>New radio? Start at the QR screen. To reopen it, hold <b>CHECK for five seconds</b> and choose <b>Connections → Wi-Fi portal</b>. Scan the code on your own radio. The images here show a fictional network.</p>
+<div class="grid">
+<figure><img src="b36-wifi-start.gif" width="320" height="240" alt="The lower dial pulses next to a sample QR code"><figcaption><b>1 · Press the lower dial</b> to enter setup directly on the radio.</figcaption></figure>
+<figure><img src="b36-wifi-choose.gif" width="320" height="240" alt="The selection moves through example networks"><figcaption><b>2 · Choose a 2.4 GHz network.</b> Turn and press the dial. Press 2 to scan again or 3 for a hidden network.</figcaption></figure>
+<figure><img src="b36-wifi-type.gif" width="320" height="240" alt="The character wheel cycles through letters, digits and symbols"><figcaption><b>3 · Enter your password.</b> Turn to choose a character, press to add it. Press CHECK to connect and restart.</figcaption></figure>
+</div>
+<p>Press <b>1</b> to go back, <b>2</b> to delete or <b>3</b> to switch character groups. Hold the upper dial to reveal the password. For accented characters use USB or your phone.</p>
+</section>
+<section>
+<h2>Wake up to a station</h2>
+<p>Hold <b>CHECK for five seconds</b>. Check <b>Screen → Time zone</b>, then select <b>Alarm clock</b>. For USB or Wi-Fi settings, close the on-device menu and open <b>System → Display &amp; sources</b>.</p>
+<div class="grid">
+<figure><img src="b36-alarm.png" alt="Alarm clock controls on the Muse"><figcaption><b>Schedule and snooze.</b> Pick a preset, repeat days, volume and fade-in. Press 1 to snooze or 3 to stop.</figcaption></figure>
+<figure><img src="b36-favorite.png" alt="A station saved to preset 2"><figcaption><b>Save a favorite.</b> While listening to internet radio, hold 1, 2 or 3 for two seconds to replace that preset. Tap to recall it.</figcaption></figure>
+<figure><img src="b36-vu.png" alt="One analog VU needle on the playback screen"><figcaption><b>Watch the level.</b> Select Screen → Meters → Analog VU. Playback stays stereo. Sources → Source fade softens transitions.</figcaption></figure>
+</div>
+<p>Leave the Muse powered. After a cold start, it must get network time. Once the clock is set, a local chime can take over if the station is unavailable.</p>
+</section>
+<section>
+<h2>Find stations by country, genre or language</h2>
+<p>Open <b>System → Radio Settings</b> over USB or Wi-Fi. Search Radio Browser, pick a result and choose <b>Use this stream</b>. Check the preset number and click <b>Save manual radio</b> to replace it.</p>
+<img src="b36-station-search.png" alt="Radio Browser station search using country, genre and language filters">
+</section>
+<aside id="notes"><b>B38 voice changes.</b> The radio filters the speaker reference and microphone together for echo cancellation. Quiet speech can still be missed over music. Wait for MIC ON before asking a question. <a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/muse-b-38">Release notes and test limits</a></aside>
+</main>
+<footer><a href="/SerialConfig/?device=muse-s3">Open USB setup</a><a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/codex/muse-radio-recovery-b/README.md">Full guide and source</a><a href="b35-guide.html">B35 controls</a></footer>
+</body></html>

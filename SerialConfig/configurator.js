@@ -25,17 +25,17 @@ function status(message, error = false) {
 
 const directMuse = new URLSearchParams(location.search).get("device") === "muse-s3";
 const restore = directMuse && new URLSearchParams(location.search).get("v") === "r35-auto";
-const edition = restore ? "r35" : "b37";
-const versionLabel = restore ? "r35" : "B37";
+const edition = restore ? "r35" : "b38";
+const versionLabel = restore ? "r35" : "B38";
 ui.availableVersion.textContent = versionLabel;
-const editionName = "Radio Squeezelite Edition";
+const editionName = "Muse Radio unified firmware";
 ui.museFlash.textContent = restore ? "Install r35" : "Install " + editionName;
 if (restore) {
-  document.querySelectorAll(".only-b37").forEach(el => el.remove());
+  document.querySelectorAll(".only-b38").forEach(el => el.remove());
   const legacyGuide = "https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/radio-and-more";
   ui.device.querySelector('[value="muse-s3"]').textContent = "Muse Radio · ESP32-S3 · r35";
   ui.intro.querySelector("h1").textContent = "Radio & more · r35";
-  ui.intro.querySelector("p").textContent = "Legacy firmware with Internet radio, AirPlay 2, Sendspin and USB audio. Choose Radio Squeezelite Edition for LMS support.";
+  ui.intro.querySelector("p").textContent = "Legacy firmware with Internet radio, AirPlay 2, Sendspin and USB audio. Choose Muse Radio unified firmware for LMS support.";
   ui.guideLink.href = legacyGuide + "#readme";
   ui.fullGuide.href = legacyGuide + "#setup-walkthrough";
   ui.compareLink.hidden = ui.compare.hidden = ui.lmsGuide.hidden = ui.diagnosticsGuide.hidden = true;
@@ -184,7 +184,7 @@ ui.museFlash.addEventListener("click", async () => {
       return;
     }
     window.addEventListener("beforeunload", preventClose);
-    const {flashPort} = await import("./muse-install.mjs?v=radio-b37-1");
+    const {flashPort} = await import("./muse-install.mjs?v=radio-b38-1");
     const result = await flashPort(port, erase, report, edition);
     report(result + " Restart the radio if needed, then open settings over USB.", 100);
   } catch (error) {

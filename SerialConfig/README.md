@@ -2,8 +2,8 @@
 
 Use Chrome or Edge on a desktop computer. Connect the radio with a USB data cable and open the configurator over HTTPS or localhost.
 
-1. Open [Muse Radio S3 → Radio Squeezelite Edition](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) or select your board in the [USB configurator](https://apps.raspiaudio.com/SerialConfig/).
-2. Choose **Install Radio Squeezelite Edition** on Muse Radio, or **Install firmware** on MnCast S31.
+1. Open [Muse Radio S3 → Muse Radio unified firmware](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) or select your board in the [USB configurator](https://apps.raspiaudio.com/SerialConfig/).
+2. Choose **Install Muse Radio unified firmware** on Muse Radio, or **Install firmware** on MnCast S31.
 3. Close the installer, select **Open settings over USB**, then choose the radio's serial port. After reboot, the port may be listed under a different name.
 
 The radio serves its existing settings through USB, so setup works before joining a network. The Muse Radio exposes **System** (including **Radio Settings**) and **Wi-Fi**. Older builds can show **Wi-Fi & presets**. The S31 exposes its Squeezelite settings tabs. Firmware installation uses the installer at the top of the page.
@@ -20,15 +20,17 @@ The installer, USB settings and Quick Wi-Fi setup initially show Espressif USB p
 
 If the list is empty, cancel the picker, tick **Show all serial ports** and try again. Compare `ls -l /dev/ttyACM* /dev/ttyUSB*` with the radio unplugged and plugged in. An external USB serial adapter may appear as `ttyUSB0`. If Chrome lists the port but cannot open it, close serial monitors and check [Linux serial permissions](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/establish-serial-connection.html).
 
-## Radio Squeezelite Edition
+## Muse Radio unified firmware
 
-[Install Radio Squeezelite Edition](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Release and sources](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/muse-b-34)
+[Install Muse Radio unified firmware](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Release and sources](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/muse-b-38)
 
-Internet radio, AirPlay 2 and USB audio work without LMS. Add LMS for your music library and multiroom, or use Sendspin with Music Assistant. See the [illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-37#readme).
+Internet radio, AirPlay 2 and USB audio work without LMS. Add LMS for your music library and multiroom, or use Sendspin with Music Assistant. See the [illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-38#readme).
+
+[B38](../MuseRadio/SqueezeliteEdition/b38-guide.html) simplifies future updates. Click the station dial once to review, then again on orange within 45 seconds. The volume dial postpones. B38 also updates the microphone and speaker filters for local wake detection.
 
 [B37](../MuseRadio/SqueezeliteEdition/b37-guide.html) enables local wake detection when you confirm a word on the radio. Listening works during USB playback and the choice survives restarts. Voice settings saved over USB or Wi-Fi require confirmation on the radio. The player also retries stalled stations automatically.
 
-The [USB installer](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) verifies the B37 player and matching Recovery. Leave **Erase all** off to keep compatible settings. Signed Recovery B users on B24–B36 can also approve the [B37 update over Wi-Fi](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/muse-b-37).
+The [USB installer](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) verifies the B38 player and matching Recovery. Leave **Erase all** off to keep compatible settings. Signed Recovery B users on B24–B37 can also approve the [B38 update over Wi-Fi](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/muse-b-38). Hold the lower dial for 1.5 seconds, release and tap again within 12 seconds.
 
 [B36](../MuseRadio/SqueezeliteEdition/b36-guide.html) introduced manual Wi-Fi entry, the local alarm clock, long-press favorites, Radio Browser search, a single analog VU meter and source fades.
 
