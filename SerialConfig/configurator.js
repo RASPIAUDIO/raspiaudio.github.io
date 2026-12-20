@@ -25,13 +25,13 @@ function status(message, error = false) {
 
 const directMuse = new URLSearchParams(location.search).get("device") === "muse-s3";
 const restore = directMuse && new URLSearchParams(location.search).get("v") === "r35-auto";
-const edition = restore ? "r35" : "b33";
-const versionLabel = restore ? "r35" : "B33";
+const edition = restore ? "r35" : "b34";
+const versionLabel = restore ? "r35" : "B34";
 ui.availableVersion.textContent = versionLabel;
 const editionName = "Radio Squeezelite Edition";
 ui.museFlash.textContent = restore ? "Install r35" : "Install " + editionName;
 if (restore) {
-  document.querySelectorAll(".only-b33").forEach(el => el.remove());
+  document.querySelectorAll(".only-b34").forEach(el => el.remove());
   const legacyGuide = "https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/radio-and-more";
   ui.device.querySelector('[value="muse-s3"]').textContent = "Muse Radio · ESP32-S3 · r35";
   ui.intro.querySelector("h1").textContent = "Radio & more · r35";
@@ -184,7 +184,7 @@ ui.museFlash.addEventListener("click", async () => {
       return;
     }
     window.addEventListener("beforeunload", preventClose);
-    const {flashPort} = await import("./muse-install.mjs?v=radio-b33-1");
+    const {flashPort} = await import("./muse-install.mjs?v=radio-b34-1");
     const result = await flashPort(port, erase, report, edition);
     report(result + " Restart the radio if needed, then open settings over USB.", 100);
   } catch (error) {

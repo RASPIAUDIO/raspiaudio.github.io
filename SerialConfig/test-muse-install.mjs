@@ -125,21 +125,21 @@ function previous(layout) {
 }
 function verifyB(r) {
   for (const [pos,file] of [[0,"bootloader"],[0x8000,"partitions-b"],[0xe000,"boot_app0"],
-    [0x10000,"rescue-b33"],[bApp,"squeezelite-b33"]]) {
+    [0x10000,"rescue-b34"],[bApp,"squeezelite-b34"]]) {
     const expected = part(file);
     assert.ok(expected.equals(r.flash.subarray(pos,pos+expected.length)),file);
   }
 }
 for (const layout of ["stable","r35","beta22"]) {
-  test("B33 migrates " + layout + " and preserves NVS and LittleFS on reinstall",async()=>{
+  test("B34 migrates " + layout + " and preserves NVS and LittleFS on reinstall",async()=>{
     const r=previous(layout);
     const before=Buffer.from(r.flash);
-    await r.run(false,"b33");
+    await r.run(false,"b34");
     assert.deepEqual(r.writes,[0x10000,bFS,...(layout==="stable"?[0]:[]),0xe000,0x8000,bApp,0xe000]);
     verifyB(r);
     r.readFlash=()=>assert.fail("no migration on B");
     r.writes=[];
-    await r.run(false,"b33");
+    await r.run(false,"b34");
     assert.deepEqual(r.writes,[0x10000,0xe000,bApp,0xe000]);
     verifyB(r);
     assert.ok(r.flash.subarray(bFS,bFS+size).equals(before.subarray(data,data+size)));
@@ -149,52 +149,52 @@ for (const layout of ["stable","r35","beta22"]) {
       await assert.rejects(r.run(false,legacy),/Recovery B/);
   });
 }
-test("B33 blank and explicit erase install defaults",async()=>{
+test("B34 blank and explicit erase install defaults",async()=>{
   for (const erase of [false,true]) {
     const r=erase?previous("stable"):new Radio();
-    await r.run(erase,"b33");
+    await r.run(erase,"b34");
     verifyB(r);
     assert.equal(r.erased,Number(erase));
     assert.ok(part("littlefs-r35").equals(r.flash.subarray(bFS,bFS+size)));
     assert.equal(r.flash[0x9000],255);
   }
 });
-test("B33 stops on damaged copy while original presets remain intact",async()=>{
+test("B34 stops on damaged copy while original presets remain intact",async()=>{
   const r=previous("r35"), original=Buffer.from(r.flash.subarray(data,data+size));
   const read=r.readFlash;
   r.readFlash=(...args)=>{const copy=read(...args);copy[120]^=1;return copy;};
-  await assert.rejects(r.run(false,"b33"),/Verification failed/);
+  await assert.rejects(r.run(false,"b34"),/Verification failed/);
   assert.deepEqual(r.writes,[0x10000,bFS]);
   assert.ok(original.equals(r.flash.subarray(data,data+size)));
 });
-test("B33 after interrupted player write leaves Recovery selected and can retry",async()=>{
+test("B34 after interrupted player write leaves Recovery selected and can retry",async()=>{
   const r=previous("beta22");
   r.writeFlash=function(options){
     Radio.prototype.writeFlash.call(this,options);
     if (options.fileArray[0].address===bApp) this.flash[bApp]^=1;
   };
-  await assert.rejects(r.run(false,"b33"),/Verification failed/);
+  await assert.rejects(r.run(false,"b34"),/Verification failed/);
   assert.ok(r.flash.subarray(0xe000,0x10000).every(b=>b===255));
   delete r.writeFlash;
-  await r.run(false,"b33");
+  await r.run(false,"b34");
   verifyB(r);
   assert.equal(r.flash.toString("utf8",bFS+0xc0000,bFS+0xc0000+12),"station list");
 });
-test("B33 rejects bad recovery download before erase, short reads and unknown storage",async()=>{
+test("B34 rejects bad recovery download before erase, short reads and unknown storage",async()=>{
   const r=previous("stable"), saved=globalThis.fetch;
   try {
-    globalThis.fetch=url=>url.pathname.endsWith("rescue-b33.bin")?new Response("bad"):saved(url);
-    await assert.rejects(r.run(true,"b33"),/verification failed/);
+    globalThis.fetch=url=>url.pathname.endsWith("rescue-b34.bin")?new Response("bad"):saved(url);
+    await assert.rejects(r.run(true,"b34"),/verification failed/);
   } finally {globalThis.fetch=saved;}
   r.readFlash=()=>new Uint8Array(8);
-  await assert.rejects(r.run(false,"b33"),/Incomplete/);
+  await assert.rejects(r.run(false,"b34"),/Incomplete/);
   r.flash[0x8001]^=1;
-  await assert.rejects(r.run(false,"b33"),/Unrecognized/);
+  await assert.rejects(r.run(false,"b34"),/Unrecognized/);
   assert.equal(r.erased,0);
   assert.deepEqual(r.writes,[]);
 });
 
-test("B33 accepts the LittleFS 2.0 header and checks the actual block count",async()=>{
+test("B34 accepts the LittleFS 2.0 header and checks the actual block count",async()=>{
   for (const blocks of [224,225]) {
     const r=previous("r35");
     for (const offset of [data,data+4096]) {
@@ -202,11 +202,11 @@ test("B33 accepts the LittleFS 2.0 header and checks the actual block count",asy
       r.flash.writeUInt32LE(blocks,offset+28);
     }
     if (blocks===224) {
-      await r.run(false,"b33");
+      await r.run(false,"b34");
       verifyB(r);
       assert.equal(r.flash.readUInt32LE(bFS+20),0x20000);
     } else {
-      await assert.rejects(r.run(false,"b33"),/unrecognized data/);
+      await assert.rejects(r.run(false,"b34"),/unrecognized data/);
       assert.equal(r.writes.length,0);
     }
   }
