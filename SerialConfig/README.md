@@ -26,6 +26,8 @@ If the list is empty, cancel the picker, tick **Show all serial ports** and try 
 
 Internet radio, AirPlay 2 and USB audio work without LMS. Add LMS for your music library and multiroom, or use Sendspin with Music Assistant. See the [illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-34#readme).
 
+[B35](../MuseRadio/SqueezeliteEdition/b35-guide.html) adds the on-device settings menu. Hold CHECK for five seconds. Display, source and sleep choices are also available on System over USB and Wi-Fi. Staging this version does not publish an OTA offer.
+
 [B34](https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/muse-b-34/edition/recovery/B34.md) improves hands-free recognition of short, quiet answers and pauses within a sentence. Wait for **MIC ON** before speaking. Push-to-talk still sends your request on release.
 
 B33 added Assist captions, optional follow-up questions and eleven configurable NEC remote actions. B32 added a timer progress bar for Home Assistant. [Send a display message](https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/muse-b-34/edition/recovery/MESSAGES.md) while the countdown continues. B31 introduced a graphic equalizer, three wake sensitivity levels and optional Home Assistant wake verification. Timers, display messages and spoken announcements work with a paired Home Assistant. The Muse can still play a local preset hands-free without a server. Select a wake word, save and hold VOL for three seconds. [Voice setup](https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/muse-b-34/edition/recovery/VOICE.md) · [Conversation screens and setup](https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/muse-b-34/edition/recovery/B33.md). Signed Recovery B users on B24–B33 can also approve the update over Wi-Fi.
