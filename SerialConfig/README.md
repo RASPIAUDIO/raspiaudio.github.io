@@ -26,7 +26,7 @@ If the list is empty, cancel the picker, tick **Show all serial ports** and try 
 
 Internet radio, AirPlay 2 and USB audio work without LMS. Add LMS for your music library and multiroom, or use Sendspin with Music Assistant. See the [illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-34#readme).
 
-[B35](../MuseRadio/SqueezeliteEdition/b35-guide.html) adds the on-device settings menu. Hold CHECK for five seconds. Display, source and sleep choices are also available on System over USB and Wi-Fi. Staging this version does not publish an OTA offer.
+[B35](../MuseRadio/SqueezeliteEdition/b35-guide.html) adds the on-device settings menu. Hold CHECK for five seconds. Display, source and sleep choices are also available on System over USB and Wi-Fi. This USB update leaves the OTA feed unchanged.
 
 [B34](https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/muse-b-34/edition/recovery/B34.md) improves hands-free recognition of short, quiet answers and pauses within a sentence. Wait for **MIC ON** before speaking. Push-to-talk still sends your request on release.
 
