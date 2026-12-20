@@ -372,13 +372,39 @@ ui.device.addEventListener("change", () => {
 
 ui.system.addEventListener("click", () => openPage("/system").catch(error => status(error.message, true)));
 ui.setup.addEventListener("click", () => openPage("/setup").catch(error => status(error.message, true)));
+// Never grant device-supplied scripts general network access. Only the
+// three displayed filters leave the PC, after a trusted user confirmation.
+async function directory(path) {
+  const params = new URL(path, radioOrigin).searchParams;
+  const query = new URLSearchParams({order:"votes", reverse:"true", limit:40, hidebroken:"true"});
+  const filters = [];
+  for (const field of ["countrycode","tag","language"]) {
+    const term = params.get(field);
+    if (!term) continue;
+    if (!/^[\p{L}\p{M}0-9 .&'()+-]{1,36}$/u.test(term)) throw Error("Invalid filter");
+    query.set(field,term);
+    filters.push(field+" = "+term);
+  }
+  if (!confirm("Search Radio Browser?\\n"+(filters.join("\\n")||"Top stations"))) throw Error("Cancelled");
+  for (const node of ["de1","fi1","de2"]) {
+    try {
+      const result = await fetch("https://"+node+".api.radio-browser.info/json/stations/search?"+query,
+        {credentials:"omit",referrerPolicy:"no-referrer",redirect:"error",signal:AbortSignal.timeout(6000)});
+      if (result.ok) return {status:200,contentType:"application/json",body:await result.text()};
+    } catch { /* try another mirror */ }
+  }
+  throw Error("Directory unavailable");
+}
 window.addEventListener("message", async event => {
   if (!link || event.source !== ui.panel.contentWindow) return;
   const msg = event.data;
   if (!msg || msg.channel !== activeChannel || !activeChannel) return;
   if (msg?.type === "serial-settings-request") {
     const response = {type:"serial-settings-response", id:msg.id, channel:msg.channel};
-    try { response.value = await request(msg.method.toUpperCase(), msg.path, msg.body, msg.contentType); }
+    try {
+      response.value = currentPage === "/system" && profile === "muse-s3" && msg.method === "GET" && msg.path.startsWith("/directory?")
+        ? await directory(msg.path) : await request(msg.method.toUpperCase(), msg.path, msg.body, msg.contentType);
+    }
     catch (error) { response.error = error.message; }
     if (msg.channel === activeChannel && msg.path === "/api/system" && currentPage === "/system") {
       let ip;
