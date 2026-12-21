@@ -2,11 +2,11 @@
 
 Source for the [RaspiAudio Open Source App Store](https://apps.raspiaudio.com/).
 
-## Muse Radio unified firmware · B41
+## Muse Radio unified firmware · B42
 
-[Install or configure over USB](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Compare editions](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3#compare) · [Illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-41#readme)
+[Install or configure over USB](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Compare editions](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3#compare) · [Illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-42#readme)
 
-[B41 controls and diagnostics](MuseRadio/SqueezeliteEdition/b41-guide.html) · Hold **OK** on the remote to stop or resume Internet Radio, or use the Home Assistant buttons. LMS now loads titles first and retries missing artwork.
+[B42 guide and diagnostics](MuseRadio/SqueezeliteEdition/b42-guide.html) · More memory for playback. Hey Jarvis stays active when LMS starts, and stopping USB audio no longer triggers a false buffer warning.
 
 [Customize the startup image](MuseRadio/SqueezeliteEdition/b40-guide.html) in **System → Startup image** over USB or Wi-Fi. Crop, zoom and preview a photo or logo before saving. Compression is automatic.
 
