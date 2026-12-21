@@ -2,9 +2,11 @@
 
 Source for the [RaspiAudio Open Source App Store](https://apps.raspiaudio.com/).
 
-## Muse Radio unified firmware · B40
+## Muse Radio unified firmware · B41
 
-[Install or configure over USB](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Compare editions](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3#compare) · [Illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-40#readme)
+[Install or configure over USB](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Compare editions](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3#compare) · [Illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-41#readme)
+
+[B41 controls and diagnostics](MuseRadio/SqueezeliteEdition/b41-guide.html) · Hold **OK** on the remote to stop or resume Internet Radio, or use the Home Assistant buttons. LMS now loads titles first and retries missing artwork.
 
 [Customize the startup image](MuseRadio/SqueezeliteEdition/b40-guide.html) in **System → Startup image** over USB or Wi-Fi. Crop, zoom and preview a photo or logo before saving. Compression is automatic.
 
