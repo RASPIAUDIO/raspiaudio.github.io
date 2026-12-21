@@ -2,11 +2,11 @@
 
 Source for the [RaspiAudio Open Source App Store](https://apps.raspiaudio.com/).
 
-## Muse Radio unified firmware · B42
+## Muse Radio unified firmware · B43
 
-[Install or configure over USB](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Compare editions](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3#compare) · [Illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-42#readme)
+[Install or configure over USB](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Compare editions](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3#compare) · [Illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-43#readme)
 
-[B42 guide and diagnostics](MuseRadio/SqueezeliteEdition/b42-guide.html) · More memory for playback. Hey Jarvis stays active when LMS starts, and stopping USB audio no longer triggers a false buffer warning.
+[B43 guide and diagnostics](MuseRadio/SqueezeliteEdition/b43-guide.html) · More reliable AirPlay 2 connections and fewer gaps in the audio Hey Jarvis hears when you switch sources.
 
 [Customize the startup image](MuseRadio/SqueezeliteEdition/b40-guide.html) in **System → Startup image** over USB or Wi-Fi. Crop, zoom and preview a photo or logo before saving. Compression is automatic.
 
