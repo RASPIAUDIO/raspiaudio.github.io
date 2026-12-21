@@ -26,15 +26,17 @@ If the list is empty, cancel the picker, tick **Show all serial ports** and try 
 
 Internet radio, AirPlay 2 and USB audio work without LMS. Add LMS for your music library and multiroom, or use Sendspin with Music Assistant. See the [illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-38#readme).
 
+[B39](../MuseRadio/SqueezeliteEdition/b39-guide.html) retries saved networks and explains Wi-Fi failures. Hold ✓ CHECK for 1.2 seconds to open Settings. Select Actions for Sendspin sharing and Home Assistant shortcuts.
+
 [B38](../MuseRadio/SqueezeliteEdition/b38-guide.html) simplifies future updates. Click the station dial once to review, then again on orange within 45 seconds. The volume dial postpones. B38 also updates the microphone and speaker filters for local wake detection.
 
 [B37](../MuseRadio/SqueezeliteEdition/b37-guide.html) enables local wake detection when you confirm a word on the radio. Listening works during USB playback and the choice survives restarts. Voice settings saved over USB or Wi-Fi require confirmation on the radio. The player also retries stalled stations automatically.
 
-The [USB installer](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) verifies the B38 player and matching Recovery. Leave **Erase all** off to keep compatible settings. Signed Recovery B users on B24–B37 can also approve the [B38 update over Wi-Fi](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/muse-b-38). Hold the lower dial for 1.5 seconds, release and tap again within 12 seconds.
+The [USB installer](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) verifies the B39 player and matching Recovery. Leave **Erase all** off to keep compatible settings. Signed Recovery B users can also approve the [B39 update over Wi-Fi](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/muse-b-39). On B38, click the lower dial once on blue and again on orange within 45 seconds. On B24–B37, hold the lower dial for 1.5 seconds, release and tap again within 12 seconds.
 
 [B36](../MuseRadio/SqueezeliteEdition/b36-guide.html) introduced manual Wi-Fi entry, the local alarm clock, long-press favorites, Radio Browser search, a single analog VU meter and source fades.
 
-[B35](../MuseRadio/SqueezeliteEdition/b35-guide.html) adds the on-device settings menu. Hold CHECK for five seconds. Display, source and sleep choices are also available on System over USB and Wi-Fi.
+[B35](../MuseRadio/SqueezeliteEdition/b35-guide.html) adds the on-device settings menu. On B35, hold CHECK for five seconds. Display, source and sleep choices are also available on System over USB and Wi-Fi.
 
 [B34](https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/muse-b-34/edition/recovery/B34.md) improves hands-free recognition of short, quiet answers and pauses within a sentence. Wait for **MIC ON** before speaking. Push-to-talk still sends your request on release.
 

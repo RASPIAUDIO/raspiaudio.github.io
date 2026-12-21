@@ -41,9 +41,9 @@
 <g font-size="20" fill="#e1ebfa">
 <text x="793" y="182">Turn to adjust the level.</text>
 <text x="793" y="210">Press to mute or unmute.</text>
-<text x="793" y="238">Hold 1.2 s, release for info.</text>
+<text x="793" y="238">Hold 3 s for wake mic.</text>
 <text x="793" y="363">Turn to browse presets.</text>
 <text x="793" y="391">Press to play the station.</text>
-<text x="38" y="517">Tap to switch sources. Hold 5 s for Wi-Fi setup.</text>
-<text x="590" y="517">Tap to play a saved station, even during USB audio.</text>
+<text x="38" y="517">Tap to switch sources. Hold 1.2 s for Settings.</text>
+<text x="590" y="517">Tap to play. Hold 2 s on radio to save.</text>
 </g></g></svg>
