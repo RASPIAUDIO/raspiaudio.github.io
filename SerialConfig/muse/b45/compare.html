@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse Radio · Desktop listening profiles</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f7;color:#12243a;font:16px/1.45 'Segoe UI',system-ui,sans-serif;--accent:#005ebf}main{max-width:1070px;margin:auto;padding:28px 20px 34px}
+header,.row,.pair,nav,.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header,.row{justify-content:space-between}
+header{margin-bottom:18px}b.brand{font-size:15px;letter-spacing:.045em;font-weight:800} .mark{display:inline-flex;gap:3px;align-items:center;height:24px;vertical-align:middle;margin-right:8px}.mark i{width:4px;height:12px;border-radius:4px;background:#066bdb}.mark i:nth-child(2){height:22px}.mark i:nth-child(3){height:16px}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,41px);letter-spacing:-.043em;font-weight:680;line-height:1.16}h2{font-size:20px;letter-spacing:-.025em}p,small,footer,header span,.legend{color:#4d6279}header span,small,footer,.legend{font-size:14px}p{margin-top:7px}.panel{background:white;border:1px solid #d8e1eb;border-radius:18px;padding:22px 26px;margin-top:18px;box-shadow:0 3px 4px #264c7405}
+nav{gap:7px}button{border:1px solid #c6d3e2;border-radius:9px;color:#314862;background:#fff;padding:9px 18px;font:600 15px 'Segoe UI',sans-serif;cursor:pointer}button[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}button:focus-visible,svg:focus-visible{outline:3px solid #ffbc45}label{cursor:pointer;color:#344a61;font-size:14px}input{accent-color:var(--accent);width:16px;height:16px;vertical-align:-3px}
+#caption{margin:14px 0 17px;color:#223850}.legend{gap:16px;font-weight:600}.swatch{display:inline-block;width:25px;border-top:3px solid var(--accent);vertical-align:4px;margin-right:7px}.gray{border-color:#63768d;border-top-style:dashed}
+#stat{font-variant-numeric:tabular-nums;color:#304961;font-size:14px}svg{display:block;width:100%;margin:5px 0;touch-action:pan-y;cursor:crosshair;overflow:visible}
+#gain{color:var(--accent);font-weight:700}#sliders{display:grid;grid-template-columns:repeat(10,1fr);margin:18px 0 14px;gap:5px;text-align:center}.band{display:grid;align-items:center;justify-items:center;gap:5px;font-size:14px}.track{background:#e2ebf5;width:5px;height:51px;position:relative;border-radius:5px}.track:before{content:'';position:absolute;top:25px;left:-9px;width:23px;border-top:1px solid #93a6bc}.dot{position:absolute;height:13px;width:13px;border:2px solid white;box-shadow:0 0 0 1px var(--accent);background:var(--accent);border-radius:100%;left:-4px}.band b{color:var(--accent);font-size:18px}.band span{color:#455c76}
+footer{padding:16px 3px} #info{border-top:1px solid #e1e9f1;padding-top:12px;font-size:14px}#readout{min-height:22px}.meta{font-weight:600;color:#0058aa}
+@media(max-width:650px){main{padding:14px 10px}.panel{padding:16px 12px}.row,header{gap:9px}#sliders{grid-template-columns:repeat(5,1fr);row-gap:14px}nav{width:100%}button{padding:9px 5px;flex:1;font-size:14px}.legend,#stat,small{font-size:13px}.legend{gap:10px}p{font-size:15px}.meta{font-size:12px}}
+@media print{body{background:white}main{max-width:none;padding:0}.panel{break-inside:avoid}*{print-color-adjust:exact}footer{font-size:12px}}
+</style>
+<main><header><b class="brand"><span class="mark"><i></i><i></i><i></i><i></i></span>RASPIAUDIO</b><span class="meta">MUSE RADIO &nbsp; / &nbsp; B44 &nbsp; / &nbsp; 22 DEC 2026</span></header>
+<h1>Desktop listening profiles</h1>
+<p>One Muse Radio on a desk, measured on axis at 30 cm with a calibrated UMIK-1. These B44 measurements predate the B45 speaker level correction.</p>
+<section class="panel" id="chart">
+<div class="row"><nav aria-label="Profile"><button>Balanced</button><button>Warm</button><button>Speech</button></nav>
+<label><input id="match" type="checkbox" checked> Match midrange levels</label></div>
+<p id="caption"></p>
+<div class="row"><div class="legend"><span><i class="swatch gray"></i>EQ off</span><span><i class="swatch"></i><span id="chosen"></span></span></div><span id="stat"></span></div>
+<svg id="plot" role="img" tabindex="0" aria-label="Measured frequency response in relative dB. Use the left and right arrow keys to inspect frequencies."></svg>
+<div class="row" id="readout"><small>Frequency in Hz · Relative dB · ⅓-octave smoothing</small><small id="gain"></small></div>
+<p id="info"></p>
+<p id="estimate"><b>Balanced on B45</b> · At volume 36/100 the built-in speakers receive 4 dB of level compensation. Adding that to the measured −3.77 dB gives an estimated +0.23 dB relative to EQ off. The chart and exports keep the original B44 data.</p>
+</section>
+<section class="panel"><div class="row"><h2 id="subtitle"></h2><small>10 bands · Gain in dB · Loudness off</small></div>
+<div id="sliders"></div><p>Open <b>System → Sound</b> on the Muse. On B45 choose the profile above and click <b>Save sound settings</b>. On B44 enable EQ, enter the ten gains and save with loudness off. To undo, restore your previous settings and save.</p>
+</section>
+<footer>These are measurements from one fixed position, including desk and room reflections. The main chart starts near 180 Hz. Deep bass is excluded because repeatability fell at low frequencies. No absolute SPL calibration. This offline viewer does not change your radio.</footer>
+</main>
+<script>
+const data={"hz":[181.957,187.288,192.776,198.425,204.239,210.224,216.384,222.725,229.251,235.969,242.883,250.0,257.326,264.866,272.627,280.616,288.838,297.302,306.013,314.98,324.21,333.71,343.488,353.553,363.913,374.577,385.553,396.85,408.479,420.448,432.768,445.449,458.502,471.937,485.766,500.0,514.651,529.732,545.254,561.231,577.676,594.604,612.027,629.961,648.42,667.42,686.977,707.107,727.827,749.154,771.105,793.701,816.958,840.896,865.537,890.899,917.004,943.874,971.532,1000.0,1029.302,1059.463,1090.508,1122.462,1155.353,1189.207,1224.054,1259.921,1296.84,1334.84,1373.954,1414.214,1455.653,1498.307,1542.211,1587.401,1633.915,1681.793,1731.073,1781.797,1834.008,1887.749,1943.064,2000.0,2058.604,2118.926,2181.015,2244.924,2310.705,2378.414,2448.107,2519.842,2593.679,2669.68,2747.907,2828.427,2911.306,2996.614,3084.422,3174.802,3267.831,3363.586,3462.146,3563.595,3668.016,3775.497,3886.128,4000.0,4117.209,4237.852,4362.031,4489.848,4621.411,4756.828,4896.214,5039.684,5187.358,5339.359,5495.815,5656.854,5822.613,5993.228,6168.843,6349.604,6535.662,6727.171,6924.292,7127.19,7336.032,7550.995,7772.256,8000.0,8234.418,8475.705,8724.062,8979.696,9242.822,9513.657,9792.428,10079.368,10374.716,10678.719,10991.629,11313.708,11645.225,11986.457,12337.687,12699.208,13071.324,13454.343,13848.585,14254.379,14672.065,15101.989,15544.511,16000.0],"curves":{"Bypass":[-1.138,-0.895,-0.631,-0.369,-0.134,0.051,0.184,0.277,0.361,0.463,0.599,0.763,0.939,1.103,1.239,1.344,1.423,1.49,1.554,1.619,1.685,1.747,1.801,1.841,1.86,1.846,1.775,1.616,1.338,0.919,0.354,-0.335,-1.099,-1.868,-2.562,-3.111,-3.475,-3.646,-3.651,-3.534,-3.333,-3.075,-2.776,-2.445,-2.103,-1.776,-1.497,-1.289,-1.161,-1.106,-1.103,-1.122,-1.135,-1.119,-1.058,-0.944,-0.775,-0.556,-0.298,-0.019,0.249,0.472,0.614,0.654,0.591,0.446,0.262,0.088,-0.03,-0.064,-0.008,0.117,0.269,0.402,0.475,0.469,0.39,0.269,0.153,0.086,0.1,0.203,0.376,0.586,0.794,0.968,1.088,1.145,1.143,1.097,1.03,0.969,0.938,0.948,0.995,1.054,1.092,1.081,1.007,0.873,0.702,0.519,0.346,0.187,0.03,-0.162,-0.439,-0.86,-1.472,-2.292,-3.289,-4.377,-5.436,-6.336,-6.98,-7.327,-7.401,-7.277,-7.056,-6.826,-6.654,-6.575,-6.605,-6.753,-7.034,-7.462,-8.035,-8.719,-9.444,-10.109,-10.608,-10.853,-10.793,-10.421,-9.769,-8.893,-7.864,-6.758,-5.66,-4.669,-3.895,-3.456,-3.454,-3.941,-4.893,-6.191,-7.641,-9.008,-10.078,-10.713,-10.873,-10.616,-10.062,-9.344,-8.58,-7.855],"Balanced":[-4.878,-4.658,-4.421,-4.189,-3.984,-3.825,-3.71,-3.623,-3.535,-3.418,-3.261,-3.07,-2.865,-2.668,-2.494,-2.344,-2.21,-2.083,-1.952,-1.816,-1.677,-1.543,-1.418,-1.306,-1.216,-1.159,-1.16,-1.25,-1.459,-1.811,-2.307,-2.929,-3.629,-4.338,-4.983,-5.499,-5.849,-6.029,-6.064,-5.995,-5.854,-5.662,-5.429,-5.16,-4.874,-4.598,-4.364,-4.2,-4.115,-4.103,-4.145,-4.211,-4.274,-4.309,-4.3,-4.237,-4.121,-3.954,-3.749,-3.525,-3.313,-3.151,-3.072,-3.1,-3.235,-3.456,-3.722,-3.984,-4.199,-4.34,-4.402,-4.406,-4.39,-4.398,-4.468,-4.616,-4.832,-5.083,-5.32,-5.492,-5.565,-5.528,-5.393,-5.193,-4.964,-4.739,-4.542,-4.384,-4.266,-4.178,-4.103,-4.017,-3.899,-3.741,-3.548,-3.347,-3.17,-3.047,-2.994,-3.006,-3.064,-3.14,-3.213,-3.278,-3.346,-3.453,-3.648,-3.99,-4.524,-5.267,-6.185,-7.192,-8.165,-8.974,-9.519,-9.759,-9.719,-9.473,-9.121,-8.753,-8.434,-8.2,-8.067,-8.048,-8.161,-8.425,-8.844,-9.391,-10.002,-10.581,-11.026,-11.253,-11.211,-10.893,-10.327,-9.565,-8.672,-7.718,-6.781,-5.951,-5.337,-5.05,-5.189,-5.804,-6.87,-8.268,-9.803,-11.245,-12.381,-13.074,-13.287,-13.078,-12.565,-11.884,-11.153,-10.454],"Warm":[-1.753,-1.506,-1.23,-0.947,-0.682,-0.458,-0.28,-0.136,-0.002,0.148,0.324,0.518,0.709,0.875,1.003,1.091,1.15,1.195,1.238,1.285,1.335,1.383,1.423,1.451,1.461,1.44,1.367,1.211,0.942,0.535,-0.015,-0.688,-1.438,-2.194,-2.88,-3.43,-3.806,-4.005,-4.053,-3.992,-3.859,-3.675,-3.45,-3.192,-2.918,-2.654,-2.434,-2.282,-2.209,-2.209,-2.261,-2.337,-2.41,-2.454,-2.454,-2.401,-2.294,-2.136,-1.94,-1.726,-1.523,-1.37,-1.301,-1.339,-1.486,-1.72,-1.998,-2.272,-2.497,-2.644,-2.71,-2.717,-2.703,-2.715,-2.79,-2.945,-3.172,-3.435,-3.687,-3.876,-3.967,-3.949,-3.836,-3.657,-3.452,-3.251,-3.079,-2.947,-2.856,-2.798,-2.754,-2.703,-2.624,-2.507,-2.362,-2.211,-2.09,-2.026,-2.034,-2.109,-2.229,-2.366,-2.497,-2.616,-2.734,-2.884,-3.115,-3.485,-4.039,-4.793,-5.714,-6.719,-7.687,-8.49,-9.031,-9.272,-9.239,-9.009,-8.682,-8.35,-8.078,-7.901,-7.835,-7.889,-8.08,-8.421,-8.914,-9.525,-10.188,-10.802,-11.264,-11.485,-11.415,-11.046,-10.407,-9.554,-8.554,-7.484,-6.425,-5.473,-4.738,-4.337,-4.37,-4.889,-5.869,-7.193,-8.665,-10.052,-11.142,-11.794,-11.97,-11.726,-11.182,-10.473,-9.716,-8.995],"Speech":[-5.329,-5.148,-4.953,-4.764,-4.602,-4.484,-4.409,-4.357,-4.296,-4.196,-4.04,-3.833,-3.593,-3.346,-3.108,-2.885,-2.676,-2.471,-2.264,-2.055,-1.847,-1.647,-1.459,-1.289,-1.142,-1.031,-0.982,-1.025,-1.192,-1.503,-1.962,-2.545,-3.204,-3.869,-4.463,-4.921,-5.205,-5.312,-5.267,-5.11,-4.877,-4.587,-4.25,-3.875,-3.48,-3.094,-2.751,-2.478,-2.285,-2.165,-2.095,-2.049,-1.996,-1.914,-1.79,-1.617,-1.394,-1.128,-0.829,-0.519,-0.228,0.008,0.157,0.197,0.13,-0.021,-0.211,-0.39,-0.511,-0.544,-0.484,-0.352,-0.186,-0.036,0.06,0.08,0.029,-0.062,-0.15,-0.191,-0.156,-0.038,0.145,0.357,0.563,0.73,0.837,0.879,0.858,0.791,0.702,0.619,0.57,0.567,0.605,0.662,0.705,0.705,0.646,0.532,0.383,0.223,0.071,-0.067,-0.209,-0.389,-0.661,-1.084,-1.704,-2.54,-3.559,-4.675,-5.765,-6.7,-7.378,-7.757,-7.858,-7.758,-7.552,-7.333,-7.165,-7.083,-7.104,-7.239,-7.504,-7.913,-8.468,-9.137,-9.851,-10.514,-11.019,-11.279,-11.245,-10.909,-10.302,-9.478,-8.506,-7.461,-6.425,-5.494,-4.778,-4.393,-4.44,-4.972,-5.965,-7.302,-8.789,-10.193,-11.299,-11.967,-12.157,-11.926,-11.394,-10.694,-9.945,-9.232]},"bands":{"Balanced":[0,0,0,-1,1,0,-3,0,3,0],"Warm":[0,0,0,1,1,0,-3,-1,1,0],"Speech":[0,0,-2,-3,0,1,1,1,1,0]},"levels":{"Bypass":0.0,"Balanced":-3.774,"Warm":-1.899,"Speech":-1.274}};
+const $=id=>document.getElementById(id);
+const notes={
+ Balanced:['#0563c8','Start here for music. A gentler upper midrange and more treble bring out detail without boosting deep bass.'],
+ Warm:['#ad4c00','For a fuller sound, this profile gives more weight to the lower mids and softens the presence region.'],
+ Speech:['#007866','For podcasts and news, this profile reduces the lower mids and brings speech forward.']};
+let profile='Balanced',index=59;
+const fmt=v=>Math.abs(v)<.05?'0.0':(v>0?'+':'')+v.toFixed(1).replace('-','−');
+const hz=f=>f>=1000?+(f/1000).toFixed(2)+'k':String(Math.round(f));
+const svg=$('plot');
+function update(){
+ document.body.style.setProperty('--accent',notes[profile][0]);
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===profile)));
+ $('caption').textContent=notes[profile][1];$('chosen').textContent=profile;
+ $('subtitle').textContent=profile+' EQ settings';
+ $('sliders').innerHTML=data.bands[profile].map((v,i)=>'<div class="band"><b>'+(v>0?'+':'')+String(v).replace('-','−')+'</b><div class="track"><i class="dot" style="top:'+(19-v*6)+'px"></i></div><span>'+['31','62','125','250','500','1k','2k','4k','8k','16k'][i]+'</span></div>').join('');
+ $('estimate').hidden = profile !== 'Balanced';
+ $('info').textContent='At the same B44 volume setting, '+profile+' measures '+Math.abs(data.levels[profile]).toFixed(1)+' dB lower on average from 250 Hz to 4 kHz. '+($('match').checked?'The chart offsets that difference so you can compare tone.':'Both curves use the same reference. The firmware reserves headroom for EQ boosts.');
+ draw();
+}
+function draw(){
+ const w=Math.max(270,svg.clientWidth),m=w<610,h=m?232:285,l=m?30:37,r=w-12,top=14,b=h-30;
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ const f=data.hz,x=v=>l+Math.log(v/f[0])/Math.log(16000/f[0])*(r-l),y=v=>b-(v+15)*(b-top)/21;
+ const a=data.curves.Bypass,v=data.curves[profile].map(d=>d-($('match').checked?data.levels[profile]:0));
+ let str='';
+ const line=(x,y,j,k,c='#dce5ef',extra='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+j+'" y2="'+k+'" stroke="'+c+'" '+extra+'/>';
+ const label=(x,y,s,align)=>'<text x="'+x+'" y="'+y+'" fill="#526984" font-size="'+(m?11:13)+'" text-anchor="'+align+'">'+s+'</text>';
+ for(let n=-15;n<=6;n+=3)str+=line(l,y(n),r,y(n),n===0?'#99abc1':'#e2e9f1')+label(l-6,y(n)+4,n,'end');
+ for(let n of (m?[250,500,1000,2000,4000,8000,16000]:[200,250,500,1000,2000,4000,8000,16000]))str+=line(x(n),top,x(n),b)+label(x(n),b+20,hz(n),n===16000?'end':'middle');
+ function path(ys,c,style){return '<path d="M'+ys.map((val,i)=>x(f[i]).toFixed(2)+' '+y(val).toFixed(2)).join(' L')+'" fill="none" stroke="'+c+'" stroke-linejoin="round" '+style+'/>'}
+ str+=path(a,'#63768d','stroke-dasharray="6,4" stroke-width="2.1"')+path(v,notes[profile][0],'stroke-width="3.1"');
+ let j=index;
+ str+=line(x(f[j]),top,x(f[j]),b,'#8195a8','stroke-dasharray="2,3"');
+ for(let [d,c] of [[a,'#63768d'],[v,notes[profile][0]]])str+='<circle cx="'+x(f[j])+'" cy="'+y(d[j])+'" r="4.6" fill="'+c+'" stroke="white" stroke-width="1.5"/>';
+ svg.innerHTML=str;
+ $('stat').textContent=hz(f[j])+' Hz  ·  EQ off '+fmt(a[j])+'  /  '+profile+' '+fmt(v[j])+' dB';
+ $('gain').textContent='Change at '+hz(f[j])+' Hz   '+fmt(v[j]-a[j])+' dB';
+ svg.onpointermove=e=>{let k=Math.round((e.clientX-svg.getBoundingClientRect().left-l)/(r-l)*(f.length-1));index=Math.max(0,Math.min(f.length-1,k));draw()};
+}
+svg.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();index=Math.max(0,Math.min(data.hz.length-1,index+(e.key==='ArrowRight'?1:-1)));draw()}};
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{profile=b.textContent;update()});
+$('match').onchange=update;window.addEventListener('resize',draw);update();
+</script></html>

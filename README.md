@@ -2,11 +2,11 @@
 
 Source for the [RaspiAudio Open Source App Store](https://apps.raspiaudio.com/).
 
-## Muse Radio unified firmware · B44
+## Muse Radio unified firmware · B45
 
-[Install or configure over USB](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Compare editions](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3#compare) · [Illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-44#readme)
+[Install or configure over USB](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Compare editions](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3#compare) · [Illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-45#readme)
 
-[B44 guide and diagnostics](MuseRadio/SqueezeliteEdition/b44-guide.html) · Smoother Sendspin playback with Music Assistant, even with Hey Jarvis enabled.
+[B45 guide and diagnostics](MuseRadio/SqueezeliteEdition/b45-guide.html) · Balanced speaker tuning with automatic level compensation. Choose Warm or Speech in System → Sound.
 
 [Customize the startup image](MuseRadio/SqueezeliteEdition/b40-guide.html) in **System → Startup image** over USB or Wi-Fi. Crop, zoom and preview a photo or logo before saving. Compression is automatic.
 
@@ -24,4 +24,3 @@ updates need only the XMOS USB port. See the [guide and limits](ZeroCoreS3/USBRe
 [S31 - Squeezelite (experimental)](https://raspiaudio.github.io/S31/Squeezelite/)
 includes USB Wi-Fi setup with Improv Serial after flashing. See
 [release notes and test status](S31/Squeezelite/README.md).
-

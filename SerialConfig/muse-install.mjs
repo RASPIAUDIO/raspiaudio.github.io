@@ -2,7 +2,7 @@
 // Keep credentials and presets out of requests, persistent storage and logs.
 const B_FS = 0x210000;
 const bTable = [0x8000, "partitions-b.bin", "72939a5b7e10eaffda4d6696090afdd161999256f465556107cdbc30e400d1ff", "59c9d015547a234fbc6e503eab6787c5"];
-const rescue = [0x10000, "rescue-b44.bin", "84d83368363f986bd5451b844858ab0f27125f43b6450ce7169e641a3b76979a", "cc467df3dfbbacdfaed49385f3c7bf5d"];
+const rescue = [0x10000, "rescue-b45.bin", "6ed1f13bd4f22318f4d6a0465eb8f2e04dd260da67a5b3eee49a6d586513b18b", "0951c5cda9c952ad2da4e850ad6d25fd"];
 const FS = 0x310000, FS_SIZE = 0xe0000;
 const table = 0x8000, app = 0x400000;
 const legacyTable = "70007348574201233bc0cb17155e9d12";
@@ -14,11 +14,11 @@ const littleFS20 = "e19c6ae7153e001a9a2dded0e0c4f94b";
 
 // SHA-256 checks each download before the first write. MD5 is the ESP stub's readback protocol.
 const editions = {
-  b44: [0x300000, "squeezelite-b44.bin", "9a2a87938bf0d9b4f4ff9d8b933e01a603be6952befb28fdc8ee2abcfea81cd4", "08309c87f2b4870c50c56b93045a2b57"],
+  b45: [0x300000, "squeezelite-b45.bin", "0af3d8cdb6a637705efc93658f708c3c03020a0ed4e86033af7acbe7abbfcebb", "0df1620098e9b407c388e30a8404769a"],
   beta22: [app, "squeezelite-beta22.bin", "fcd6f280eafb9f99d3f7162c644f5cc1b7f2e223d2699dbb6d67c10c37a1303a", "b1e257ded0e8d5ae5a74872a5c0d6474"],
   r35: [app, "firmware.bin", "f75c6dabf51e8e1394e7e079ffc364edc5b7223895f8bd550182f5a4ee8a67f0", "8c76542d0dd5106e5b74b4b1c5a27232"]
 };
-// Legacy releases share the r35 layout. B44 reuses only the defaults, bootloader and selector.
+// Legacy releases share the r35 layout. B45 reuses only the defaults, bootloader and selector.
 const parts = [
   [FS, "littlefs-r35.bin", "32e4050fddbc3d9ea44af25086aa3dda33007b26051d894a68132aa6db55bf65", "398a455b54c78aa75f00086abbf5a525"],
   [0x0000, "bootloader.bin", "9cc4534606f03d51ae3712302b0d912818a38cfbf4e53c70864e1c8a4e83445c", "38d8bce4e02e438b287d636cb8afb289"],
@@ -34,7 +34,7 @@ export async function inspect(loader, erase, edition = "r35") {
   if (erase === true) return {erase:true, factory:true, message:"Erase all selected. Factory presets will be installed."};
   const layout = await loader.flashMd5sum(table, 3072);
   const isB = layout === bTable[3];
-  if (isB && edition !== "b44")
+  if (isB && edition !== "b45")
     throw Error("This radio uses Recovery B. A legacy install requires Erase all. Back up your settings first.");
   if (!isB && layout !== legacyTable && layout !== parts.at(-1)[3]) {
     if (await loader.flashMd5sum(0, 0x800000) === blankChip)
@@ -46,7 +46,7 @@ export async function inspect(loader, erase, edition = "r35") {
   if (storage === blankStorage) return {isB, factory:true, message:"Empty station storage. Installing factory presets."};
   for (const offset of [source, source + 4096]) {
     const header = await loader.flashMd5sum(offset + 8, 24);
-    if (header === littleFS21 || (edition === "b44" && header === littleFS20)) {
+    if (header === littleFS21 || (edition === "b45" && header === littleFS20)) {
       return {isB, storage, message:"Existing radio detected. Keeping stations and Wi-Fi settings."};
     }
   }
@@ -54,7 +54,7 @@ export async function inspect(loader, erase, edition = "r35") {
 }
 
 async function download([address, file, sha, md5]) {
-  const url = new URL("./firmware/s3/" + file + "?v=b44", import.meta.url);
+  const url = new URL("./firmware/s3/" + file + "?v=b45", import.meta.url);
   const label = file === editions.beta22[1] ? "Muse Radio unified firmware" : file;
   const response = await fetch(url);
   if (!response.ok) throw Error("Download failed for " + label);
@@ -67,15 +67,15 @@ async function download([address, file, sha, md5]) {
 
 export async function install(loader, erase, report, edition = "r35") {
   if (!Object.hasOwn(editions, edition)) throw Error("Unknown Muse Radio firmware. Nothing was written.");
-  const useRecoveryB = edition === "b44";
-  const version = useRecoveryB ? "B44" : edition === "beta22" ? "Muse Radio unified firmware" : "r35";
+  const useRecoveryB = edition === "b45";
+  const version = useRecoveryB ? "B45" : edition === "beta22" ? "Muse Radio unified firmware" : "r35";
   const plan = await inspect(loader, erase, edition);
   report(plan.message + " Checking downloads…");
   let images, copy;
   if (useRecoveryB) {
     const [defaults, boot, selector] = parts;
     const [player, recovery, layout, start, select, factory] = await Promise.all(
-      [editions.b44, rescue, bTable, boot, selector, ...(plan.factory ? [defaults] : [])].map(download));
+      [editions.b45, rescue, bTable, boot, selector, ...(plan.factory ? [defaults] : [])].map(download));
     const needBoot = plan.erase || await loader.flashMd5sum(0, start.data.length) !== start.md5;
     const clear = {address:0xe000, data:new Uint8Array(8192).fill(255), md5:"84d04c9d6cc8ef35bf825d51a5277699"};
     images = [recovery];
