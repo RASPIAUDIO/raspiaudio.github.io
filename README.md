@@ -2,11 +2,11 @@
 
 Source for the [RaspiAudio Open Source App Store](https://apps.raspiaudio.com/).
 
-## Muse Radio unified firmware · B48
+## Muse Radio unified firmware · B49
 
-[Install or configure over USB](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Compare editions](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3#compare) · [Illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-48#readme)
+[Install or configure over USB](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Compare editions](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3#compare) · [Illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-49#readme)
 
-[B48 guide and diagnostics](MuseRadio/SqueezeliteEdition/b48-guide.html) · Try optional speaker calibration with both front microphones in Settings → Audio → Acoustic calibration. Compare it with Balanced or your own EQ before saving.
+[B49 guide and diagnostics](MuseRadio/SqueezeliteEdition/b49-guide.html) · Better artwork on FIP and France Musique. Updated links for 24 stations, including 10 presets. Your stations stay in order.
 
 [Customize the startup image](MuseRadio/SqueezeliteEdition/b40-guide.html) in **System → Startup image** over USB or Wi-Fi. Crop, zoom and preview a photo or logo before saving. Compression is automatic.
 
