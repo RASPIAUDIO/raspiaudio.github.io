@@ -24,11 +24,11 @@ Open **Can’t open the port?** on Linux. If the device group is `dialout` and `
 
 ## Muse Radio unified firmware
 
-[Install Muse Radio unified firmware](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Release and sources](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/muse-b-47)
+[Install Muse Radio unified firmware](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Release and sources](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/muse-b-48)
 
-Internet radio, AirPlay 2 and USB audio work without LMS. Add LMS for your music library and multiroom, or use Sendspin with Music Assistant. See the [illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-47#readme).
+Internet radio, AirPlay 2 and USB audio work without LMS. Add LMS for your music library and multiroom, or use Sendspin with Music Assistant. See the [illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-48#readme).
 
-[B47](../MuseRadio/SqueezeliteEdition/b47-guide.html) includes speaker-only mono EQ processing and profile recall. Turn the lower dial to compare Balanced, Warm, Speech and Flat in Settings → Audio → Sound profile. Recall your own curve with Custom. Open **System → Sound** to select Balanced, Warm or Speech and save. [Compare measurements](muse/b45/compare.html).
+[B48](../MuseRadio/SqueezeliteEdition/b48-guide.html) includes speaker-only mono EQ processing and profile recall. Try optional speaker calibration with both front microphones in Settings → Audio → Acoustic calibration. Compare it with Balanced or your own EQ before saving. Open **System → Sound** to select Balanced, Warm or Speech and save. [Compare measurements](muse/b45/compare.html).
 
 [B40](../MuseRadio/SqueezeliteEdition/b40-guide.html) adds **System → Startup image** over USB and local Wi-Fi. Choose a photo or logo, drag and zoom, then save. The browser automatically fits the JPEG into 48 KiB. Restart to see it, or use **Restore original logo** to undo the change.
 
@@ -38,7 +38,7 @@ Internet radio, AirPlay 2 and USB audio work without LMS. Add LMS for your music
 
 [B37](../MuseRadio/SqueezeliteEdition/b37-guide.html) enables local wake detection when you confirm a word on the radio. Listening works during USB playback and the choice survives restarts. Voice settings saved over USB or Wi-Fi require confirmation on the radio. The player also retries stalled stations automatically.
 
-The [USB installer](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) verifies the B47 player and matching Recovery. Leave **Erase all** off to keep compatible settings. Signed Recovery B users can also approve the [B47 update over Wi-Fi](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/muse-b-47). On B38 or later, click the lower dial once on blue and again on orange within 45 seconds. On B24–B37, hold the lower dial for 1.5 seconds, release and tap again within 12 seconds.
+The [USB installer](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) verifies the B48 player and matching Recovery. Leave **Erase all** off to keep compatible settings. Signed Recovery B users can also approve the [B48 update over Wi-Fi](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/muse-b-48). On B38 or later, click the lower dial once on blue and again on orange within 45 seconds. On B24–B37, hold the lower dial for 1.5 seconds, release and tap again within 12 seconds.
 
 [B36](../MuseRadio/SqueezeliteEdition/b36-guide.html) introduced manual Wi-Fi entry, the local alarm clock, long-press favorites, Radio Browser search, a single analog VU meter and source fades.
 
