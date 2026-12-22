@@ -2,11 +2,11 @@
 
 Source for the [RaspiAudio Open Source App Store](https://apps.raspiaudio.com/).
 
-## Muse Radio unified firmware · B45
+## Muse Radio unified firmware · B47
 
-[Install or configure over USB](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Compare editions](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3#compare) · [Illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-45#readme)
+[Install or configure over USB](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Compare editions](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3#compare) · [Illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-47#readme)
 
-[B45 guide and diagnostics](MuseRadio/SqueezeliteEdition/b45-guide.html) · Balanced speaker tuning with automatic level compensation. Choose Warm or Speech in System → Sound.
+[B47 guide and diagnostics](MuseRadio/SqueezeliteEdition/b47-guide.html) · Turn the lower dial to compare Balanced, Warm, Speech and Flat in Settings → Audio → Sound profile. Recall your own curve with Custom.
 
 [Customize the startup image](MuseRadio/SqueezeliteEdition/b40-guide.html) in **System → Startup image** over USB or Wi-Fi. Crop, zoom and preview a photo or logo before saving. Compression is automatic.
 

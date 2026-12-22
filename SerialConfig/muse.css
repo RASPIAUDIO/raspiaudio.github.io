@@ -22,7 +22,9 @@ body.muse{--accent:#65efd0;--muted:#bbcbe1;--panel:#152338;--line:#304660;max-wi
 #linuxPorts strong{margin-right:8px}
 #linuxPorts label{margin:0 0 0 auto;cursor:pointer}
 #linuxPorts input{accent-color:var(--accent);vertical-align:middle}
-#linuxHelp{width:100%;border:0;padding:0}
+#linuxHelp{width:100%;border:0;padding:0;overflow-wrap:anywhere}
+#dialoutCommand{padding:9px 12px;border-radius:7px;background:var(--page);user-select:all;white-space:pre-wrap}
+#copyResult{color:var(--accent)}
 .muse .card:not(.settings){padding:clamp(16px,2.4vw,27px);border-radius:18px}
 .muse .card h2{font-size:1.3rem}
 .muse .cards p{font-size:.95rem}

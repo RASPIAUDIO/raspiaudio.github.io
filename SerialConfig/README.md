@@ -20,13 +20,15 @@ The installer, USB settings and Quick Wi-Fi setup initially show Espressif USB p
 
 If the list is empty, cancel the picker, tick **Show all serial ports** and try again. Compare `ls -l /dev/ttyACM* /dev/ttyUSB*` with the radio unplugged and plugged in. An external USB serial adapter may appear as `ttyUSB0`. If Chrome lists the port but cannot open it, close serial monitors and check [Linux serial permissions](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/establish-serial-connection.html).
 
+Open **Can’t open the port?** on Linux. If the device group is `dialout` and `id -nG` does not include it, **Copy command** copies `sudo usermod -aG dialout "$USER"`. Run it locally, fully log out and back in, then reopen Chrome. For devices in `uucp`, substitute that group name. The browser never runs the command.
+
 ## Muse Radio unified firmware
 
-[Install Muse Radio unified firmware](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Release and sources](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/muse-b-38)
+[Install Muse Radio unified firmware](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Release and sources](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/muse-b-47)
 
-Internet radio, AirPlay 2 and USB audio work without LMS. Add LMS for your music library and multiroom, or use Sendspin with Music Assistant. See the [illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-38#readme).
+Internet radio, AirPlay 2 and USB audio work without LMS. Add LMS for your music library and multiroom, or use Sendspin with Music Assistant. See the [illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-47#readme).
 
-[B45](../MuseRadio/SqueezeliteEdition/b45-guide.html) defaults to Balanced speaker EQ. Open **System → Sound** to select Balanced, Warm or Speech and save. [Compare measurements](muse/b45/compare.html).
+[B47](../MuseRadio/SqueezeliteEdition/b47-guide.html) includes speaker-only mono EQ processing and profile recall. Turn the lower dial to compare Balanced, Warm, Speech and Flat in Settings → Audio → Sound profile. Recall your own curve with Custom. Open **System → Sound** to select Balanced, Warm or Speech and save. [Compare measurements](muse/b45/compare.html).
 
 [B40](../MuseRadio/SqueezeliteEdition/b40-guide.html) adds **System → Startup image** over USB and local Wi-Fi. Choose a photo or logo, drag and zoom, then save. The browser automatically fits the JPEG into 48 KiB. Restart to see it, or use **Restore original logo** to undo the change.
 
@@ -36,7 +38,7 @@ Internet radio, AirPlay 2 and USB audio work without LMS. Add LMS for your music
 
 [B37](../MuseRadio/SqueezeliteEdition/b37-guide.html) enables local wake detection when you confirm a word on the radio. Listening works during USB playback and the choice survives restarts. Voice settings saved over USB or Wi-Fi require confirmation on the radio. The player also retries stalled stations automatically.
 
-The [USB installer](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) verifies the B45 player and matching Recovery. Leave **Erase all** off to keep compatible settings. Signed Recovery B users can also approve the [B45 update over Wi-Fi](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/muse-b-45). On B38 or later, click the lower dial once on blue and again on orange within 45 seconds. On B24–B37, hold the lower dial for 1.5 seconds, release and tap again within 12 seconds.
+The [USB installer](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) verifies the B47 player and matching Recovery. Leave **Erase all** off to keep compatible settings. Signed Recovery B users can also approve the [B47 update over Wi-Fi](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/muse-b-47). On B38 or later, click the lower dial once on blue and again on orange within 45 seconds. On B24–B37, hold the lower dial for 1.5 seconds, release and tap again within 12 seconds.
 
 [B36](../MuseRadio/SqueezeliteEdition/b36-guide.html) introduced manual Wi-Fi entry, the local alarm clock, long-press favorites, Radio Browser search, a single analog VU meter and source fades.
 
