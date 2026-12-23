@@ -2,11 +2,11 @@
 
 Source for the [RaspiAudio Open Source App Store](https://apps.raspiaudio.com/).
 
-## Muse Radio unified firmware · B49
+## Muse Radio unified firmware · B50
 
-[Install or configure over USB](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Compare editions](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3#compare) · [Illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-49#readme)
+[Install or configure over USB](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Compare editions](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3#compare) · [Illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-50#readme)
 
-[B49 guide and diagnostics](MuseRadio/SqueezeliteEdition/b49-guide.html) · Better artwork on FIP and France Musique. Updated links for 24 stations, including 10 presets. Your stations stay in order.
+[B50 guide and diagnostics](MuseRadio/SqueezeliteEdition/b50-guide.html) · Smart Idle shows a dim clock or a black screen after 30 seconds without playback, even with a silent PC connected over USB. Music wakes the screen.
 
 [Customize the startup image](MuseRadio/SqueezeliteEdition/b40-guide.html) in **System → Startup image** over USB or Wi-Fi. Crop, zoom and preview a photo or logo before saving. Compression is automatic.
 
