@@ -2,11 +2,11 @@
 
 Source for the [RaspiAudio Open Source App Store](https://apps.raspiaudio.com/).
 
-## Muse Radio unified firmware · B50
+## Muse Radio unified firmware · B51
 
-[Install or configure over USB](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Compare editions](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3#compare) · [Illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-50#readme)
+[Install or configure over USB](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Compare editions](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3#compare) · [Illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-51#readme)
 
-[B50 guide and diagnostics](MuseRadio/SqueezeliteEdition/b50-guide.html) · Smart Idle shows a dim clock or a black screen after 30 seconds without playback, even with a silent PC connected over USB. Music wakes the screen.
+[B51 guide and diagnostics](MuseRadio/SqueezeliteEdition/b51-guide.html) · The Muse now follows the volume saved in Lyrion Music Server (LMS) when you start or restart playback. You can use the LMS slider straight away.
 
 [Customize the startup image](MuseRadio/SqueezeliteEdition/b40-guide.html) in **System → Startup image** over USB or Wi-Fi. Crop, zoom and preview a photo or logo before saving. Compression is automatic.
 
