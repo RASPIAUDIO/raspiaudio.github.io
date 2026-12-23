@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse Radio · B53 guide | RaspiAudio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:32px 20px 56px;max-width:980px;background:#0a101d;color:#eef6ff;font:17px/1.55 system-ui,sans-serif}
+header,section,footer{padding:24px 0;border-bottom:1px solid #293951}
+h1,h2,p,figure{margin:0 0 14px}h1{font-size:clamp(34px,6vw,52px);line-height:1.07;letter-spacing:-.04em}h2{font-size:26px;line-height:1.2}
+p{max-width:76ch}a{color:#7ed9ff;text-underline-offset:3px}a:focus-visible{outline:3px solid #f7bc50;outline-offset:4px}
+small{display:block;color:#62e8bf;font-weight:650;letter-spacing:.11em;margin-bottom:12px}
+.install{display:inline-block;background:#66ebc6;color:#081324;border-radius:8px;font-weight:700;padding:11px 18px;text-decoration:none;margin:6px 12px 8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,248px),1fr));gap:18px;margin-top:20px}
+figcaption{font-size:16px;color:#c5d6eb;margin-top:10px}b{color:#fff}img{display:block;max-width:100%;height:auto;border-radius:8px;border:1px solid #2f4665}
+.grid img{width:100%;max-width:320px}aside{margin-top:22px;border-left:3px solid #f7bc50;background:#191e2a;padding:14px 18px}footer{display:flex;flex-wrap:wrap;gap:12px 20px}
+</style>
+</head>
+<body>
+<header>
+<small>Muse Radio unified firmware &nbsp; / &nbsp; B53</small>
+<h1>Choose how the speaker amplifier runs</h1>
+<p>Choose Class AB, Class D (default) or Class D + limiter under Audio → Amp mode. The two starred modes are experimental. Lower the volume before switching.</p>
+<a class="install" href="/SerialConfig/?device=muse-s3">Install B53</a> <a href="#lms-volume">Volume controls</a> · <a href="#smart-idle">Smart Idle</a> · <a href="#notes">Release notes</a>
+<p>Use desktop Chrome and a USB data cable. Back up your Muse and leave <b>Erase all</b> unchecked to keep compatible settings. Already using signed Recovery B? Check <b>Settings → System</b> for the Wi-Fi update. The radio waits for your approval.</p>
+</header>
+<main>
+<section id="amp-mode">
+<h2>Set the amplifier mode</h2>
+<p><b>On the Muse</b> · Hold ✓ for 1.2 seconds. Open <b>Audio → Amp mode</b>. Click the lower dial, turn to choose and click again to save. Press ✓ to cancel an edit.</p>
+<p><b>USB or Wi-Fi</b> · Close Settings on the Muse. Open <b>System → Audio → Amp mode</b>, then click <b>Save amp mode</b>. Your choice survives restarts.</p>
+<ul>
+<li><b>Class AB*</b> requests operation without boost.</li>
+<li><b>Class D</b> keeps the standard speaker behavior. Choose this to restore the default.</li>
+<li><b>Class D + limiter*</b> requests the amplifier’s anti-clipping function.</li>
+</ul>
+<p>* PWM control is experimental. The radio cannot confirm that the amplifier accepted the command. If the sound cuts out, lower the volume and return to Class D.</p>
+</section>
+<section id="lms-volume">
+<h2>Set the level from LMS</h2>
+<ol>
+<li>Select the Muse in LMS and enable variable volume for that player.</li>
+<li>Play a track at a low volume. Stop it, set the slider to 20, and press Play again. The speaker rises to 20 without a turn of the dial.</li>
+<li>Move the slider at any time. Higher levels come in gradually. Reducing the volume or muting takes effect immediately.</li>
+<li>Stop the track to return to the previous radio or USB volume.</li>
+</ol>
+<p><b>If the previous source was muted</b>, the saved LMS level keeps the speaker silent until you move the slider to a different level or turn the upper dial. With <b>fixed output</b> in LMS, use the dial on the Muse.</p>
+</section>
+<section id="smart-idle">
+<h2>Turn on Smart Idle</h2>
+<div class="grid">
+<figure><img src="/SerialConfig/muse/b50/smart-idle.png" width="320" height="240" alt="Screen menu with When playback stops selected and Clock when off set to On"><figcaption>Screen menu in the Muse Radio simulator.</figcaption></figure>
+<div>
+<p><b>On the Muse</b> · Hold CHECK for 1.2 seconds. Use the lower dial to open <b>Screen → Idle mode</b>. Choose <b>When playback stops</b> and click to confirm.</p>
+<p>Set <b>Clock when off</b> to <b>On</b> for a dim clock or <b>Off</b> for a black screen. Check your time zone and connect to Wi-Fi after a cold start to set the clock.</p>
+</div>
+</div>
+<p><b>Over USB or Wi-Fi</b> · Open <b>System → Display &amp; sources</b>. Under <b>Playback</b>, set <b>Idle mode</b> to <b>When playback stops</b>. Under <b>When idle</b>, choose <b>Dim clock</b> or <b>Black screen</b>. Click <b>Save display, sources and alarm</b>.</p>
+<p><b>Try it</b> · Pause a song on your PC. Leave the USB cable connected and wait 30 seconds without touching the controls. Restart the song to wake the screen. Muting the Muse alone keeps the screen awake if the computer is still sending music. If the computer sends silence, the Muse treats it like a pause.</p>
+<p>Smart Idle changes the display only. When a radio station resumes after a stream, the playing screen stays visible. To stop Internet radio, hold OK on the remote for one second.</p>
+<aside><b>Prefer the original behaviour?</b> The default <b>After inactivity</b> keeps your battery and USB timeouts. <b>Always on</b> keeps the screen lit until you use the sleep timer.</aside>
+</section>
+<section id="stations">
+<h2>Station updates carried over from B49</h2>
+<p><b>Station links.</b> The B49 update refreshed 24 links in the 52-station catalogue, including 10 of the 18 factory presets. It updates saved links only when they match a known older address. The original RTBF preset on slot 16 now plays La Première. Direct feeds can still carry ads.</p>
+<p><b>Your favourites.</b> Names, custom URLs and preset order stay intact. If you want to keep a particular old address, export your list before updating. A downgrade won’t restore the old links.</p>
+<p><b>FIP and France Musique.</b> When the track image is unavailable, the radio tries another size, then the current programme. If there’s no artwork to download, a station card replaces the old picture.</p>
+<p><a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/muse-b-53/edition/recovery/B49-stations.md">Check all 52 stations and stream formats ↗</a></p>
+</section>
+<section>
+<h2 id="calibration">Try acoustic calibration</h2>
+<p>If the bass sounds too heavy, plug in both front microphones, remove headphones and close any app using the USB microphone. Play a station at volume 20–45 with Balanced, Warm, Speech or your own EQ.</p>
+<div class="grid">
+<figure><img src="/SerialConfig/muse/b48/acoustic.png" alt="Start test selected in the Acoustic calibration menu"><figcaption>Hold ✓ for 1.2 seconds. With the lower dial, select Audio → Acoustic calibration → Start test. Stay quiet for 6.4 seconds.</figcaption></figure>
+<figure><img src="/SerialConfig/muse/b48/review.png" alt="Example of Compare and Apply and save"><figcaption>Example result. Press Compare to hear the difference. Select Apply and save or Discard.</figcaption></figure>
+</div>
+<p>The Muse checks both microphones and can reduce excess near 250 and 500 Hz by up to 3 dB in total. If the readings are unreliable or no excess is detected, it keeps your settings. No audio is saved or sent by the test.</p>
+<p>You can unplug the microphones after saving. Select <b>Remove correction</b> to clear the adjustment. Flat bypasses it and headphones stay stereo. The front microphones measure at the speaker, so listen before you save.</p>
+<p><a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/muse-b-53/edition/recovery/B48.md#physical-validation">See the UMIK-1 comparison and limits</a></p>
+</section>
+<section>
+<h2>Try a listening profile</h2>
+<p>Hold <b>✓</b> for 1.2 seconds. Select <b>Audio → Sound profile</b> and press the lower dial. Turn to try <b>Balanced</b> for music, <b>Warm</b> for gentler highs or <b>Speech</b> for talk radio. Press to keep your choice. The Muse also saves it after a short pause.</p>
+<div class="grid">
+<figure><img src="/SerialConfig/muse/b47/balanced.png" alt="Sound profile set to Balanced on the Muse"><figcaption>Turn to compare profiles at the same volume setting.</figcaption></figure>
+<figure><img src="/SerialConfig/muse/b47/manual.png" alt="Band adjustment and the Custom profile on the Muse"><figcaption>Change a band to save a Custom curve. Return to it after trying a preset.</figcaption></figure>
+</div>
+<p><b>Flat</b> resets the sliders to zero and disables EQ and loudness. To bypass the filters without moving your sliders, turn off both switches individually.</p>
+</section>
+<section>
+<h2>Fine-tune over Wi-Fi or USB</h2>
+<p>Open <b>System → Audio</b> over Wi-Fi or USB. Choose <b>Balanced</b>, <b>Warm</b> or <b>Speech</b>. You can adjust any of the ten bands before selecting <b>Save sound settings</b>.</p>
+<img src="/SerialConfig/muse/b45/sound.png" alt="Sound controls with the Balanced curve and the Save sound settings button" style="display:block;width:100%;max-width:320px;height:auto;margin:1.5rem auto">
+<p><b>Already tuned your radio?</b> B53 keeps custom EQ and loudness choices. New installations start in Balanced. B53 remembers when you explicitly turned off both filters in B45 or later. Older versions could not distinguish an intentional reset from the factory setting. To turn the filters off, clear both checkboxes and save. Your choice survives restarts.</p>
+<p>Balanced restores 4 dB of speaker level at volume 1–94, tapering to zero extra gain at 100. Headphones and the alarm keep their previous level limits. Changing a band or enabling loudness turns off the Balanced level correction.</p>
+<p><a href="/SerialConfig/muse/b45/compare.html">Compare measured curves</a> · <a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-53/edition/docs/acoustics">Get the test setup and REW files</a></p>
+</section>
+<section>
+<h2>Hold OK for one second</h2>
+<p>On the Internet Radio playback screen, hold <b>OK</b> on the remote and release. When you see <b>Radio stopped</b>, the connection has closed. Repeat to hear what is on air now. A short press still opens audio information.</p>
+<p>Want a dedicated button? Go to <b>System → Infrared remote</b>, choose <b>Radio stop / resume</b> and learn a spare key. Your previous eleven assignments stay in place.</p>
+<p>Using Home Assistant? Once ESPHome reconnects, look for <b>Radio stop</b> and <b>Radio resume</b> on the Muse device page. These buttons leave USB and other sources alone. <a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/muse-b-53/edition/recovery/B41.md#home-assistant">See automation examples</a></p>
+</section>
+<section>
+<h2>Track titles first, artwork next</h2>
+<p>LMS loads track information first and retries covers as memory becomes available. Check <b>Audio diagnostics</b> on your Muse or open <b>Advanced Squeezelite → Hardware</b> over Wi-Fi.</p>
+<div class="grid">
+<figure><img src="b41-diagnostics.png" alt="Audio diagnostics on the Muse display with free RAM and PSRAM"><figcaption>Internal memory and largest available block on the simulated radio.</figcaption></figure>
+<figure><img src="b41-hardware.png" alt="Advanced hardware page with memory and LMS counters"><figcaption>In the browser, check how often the player deferred text or cover requests.</figcaption></figure>
+</div>
+</section>
+<section>
+<h2>Frame it in your browser</h2>
+<p>After installing B53, select <b>Open settings over USB</b> or visit your Muse’s local address on Wi-Fi. Go to <b>System → Startup image → Choose image</b>. Select a JPEG, PNG or WebP up to 16 MiB.</p>
+<figure><img src="b40-startup.png" alt="A sunset picture inside the Muse crop editor"><figcaption>Drag and zoom to fill the screen. Choose Fit for the entire picture with black margins.</figcaption></figure>
+<p>The browser automatically prepares a 320 × 240 JPEG of up to 48 KiB. Your original stays on your device. Only the small image goes to your Muse.</p>
+</section>
+<section>
+<h2>Save it for the next start</h2>
+<p>Select <b>Save to radio</b> and wait for confirmation. Use <b>View saved</b> to check it. Your music can keep playing. Restart whenever you want to see the result.</p>
+<figure><img src="b40-screen.png" alt="Custom picture on the emulated display at power-on"><figcaption>The startup screen in the simulator. The version label stays hidden on custom images.</figcaption></figure>
+<p>To bring the default logo and version back, select <b>Restore original logo</b>, confirm and restart.</p>
+</section>
+<section>
+<h2>One menu for sharing and shortcuts</h2>
+<p>From playback, hold <b>✓ CHECK</b> until Settings opens. Turn the lower dial to <b>Actions</b> and press it. Tap ✓ to go back. A short tap during normal radio playback still switches to USB.</p>
+<div class="grid">
+<figure><img src="b39-check-hint.png" alt="Hold for Settings appears at the bottom of the screen"><figcaption>Keep holding until the menu opens. If the screen is asleep, wake it with a tap first.</figcaption></figure>
+<figure><img src="b39-actions.png" alt="Actions menu with Sendspin share and four Home Assistant shortcuts"><figcaption>On an unpaired radio the shortcuts show as offline. Opening this menu does not share audio.</figcaption></figure>
+</div>
+<p><b>Sendspin share</b> · With a paired server, choose 1 for USB, 2 for the microphone or 3 to cancel. Tap ✓ to stop.</p>
+<p><b>HA shortcuts</b> · Select 1, 2, 3 or CHECK with the lower dial. Your existing Home Assistant automations keep their bindings.</p>
+<p><b>Volume dial</b> · Press to mute or unmute. With a wake word selected, hold for three seconds and release to toggle the local microphone. For audio information, open Settings → Audio → Diagnostics.</p>
+</section>
+<section>
+<h2>When Wi-Fi won’t connect</h2>
+<p>The Muse tries saved networks again before showing setup. Check that the router offers 2.4 GHz. Codes 2 and 36 alone do not mean the password is wrong. Move closer and retry before changing your saved network.</p>
+<div class="grid">
+<figure><img src="b39-fallback.png" alt="Wi-Fi setup after the saved access point was unavailable"><figcaption>Check the error at the bottom of your own screen. Scan the QR code on your Muse to set up Wi-Fi.</figcaption></figure>
+<figure><img src="b39-wifi-result.png" alt="Network saved in the on-device Wi-Fi editor"><figcaption>You can also connect with the dial. These examples show a simulated radio and a test network.</figcaption></figure>
+</div>
+</section>
+<section>
+<h2>Install B53 from B24 through B37</h2>
+<p>On the blue update offer, hold the lower station dial for 1.5 seconds, then release. Click it again within 12 seconds to approve. Keep power connected. Older layouts need the USB installer.</p>
+</section>
+<section>
+<h2>Approve an update on B38 or later</h2>
+<p><b>Blue offer</b> · Click the lower dial or press OK to review the update.</p>
+<p><b>Orange prompt</b> · Check the version, then click the lower dial or press OK again within 45 seconds. Wait for orange before pressing again.</p>
+<p>Press the upper volume dial or Back to postpone. The update also waits if you leave the prompt alone.</p>
+</section>
+<section>
+<h2>Use a wake word during USB playback</h2>
+<p>Connect a microphone and hold <b>CHECK for 1.2 seconds</b>. Open <b>Voice → Wake word</b>. Press the lower dial, turn to a phrase, then press again to confirm. Exit with CHECK. Confirm a word saved before B37 once. Use <b>VOL for three seconds</b> to toggle listening. Both choices survive a restart.</p>
+<img src="b37-microphone.png" style="max-width:100%;height:auto" alt="Turquoise arrows mark local detection. A red microphone indicates active microphone use.">
+<p>Choose a preset or Home Assistant under <b>System → Services → Hands-free voice</b>. Saving voice settings over Wi-Fi or USB requires local confirmation again. USB speaker playback alone does not turn the microphone red.</p>
+</section>
+<section>
+<h2>Join a Wi-Fi network</h2>
+<p>New radio? Start at the QR screen. To reopen it, hold <b>CHECK for 1.2 seconds</b> and choose <b>Connections → Wi-Fi portal</b>. Scan the code on your own radio. The images here show a fictional network.</p>
+<div class="grid">
+<figure><img src="b36-wifi-start.gif" width="320" height="240" alt="The lower dial pulses next to a sample QR code"><figcaption><b>1 · Press the lower dial</b> to enter setup directly on the radio.</figcaption></figure>
+<figure><img src="b36-wifi-choose.gif" width="320" height="240" alt="The selection moves through example networks"><figcaption><b>2 · Choose a 2.4 GHz network.</b> Turn and press the dial. Press 2 to scan again or 3 for a hidden network.</figcaption></figure>
+<figure><img src="b36-wifi-type.gif" width="320" height="240" alt="The character wheel cycles through letters, digits and symbols"><figcaption><b>3 · Enter your password.</b> Turn to choose a character, press to add it. Press CHECK to connect and restart.</figcaption></figure>
+</div>
+<p>Press <b>1</b> to go back, <b>2</b> to delete or <b>3</b> to switch character groups. Hold the upper dial to reveal the password. For accented characters use USB or your phone.</p>
+</section>
+<section>
+<h2>Wake up to a station</h2>
+<p>Hold <b>CHECK for 1.2 seconds</b>. Check <b>Screen → Time zone</b>, then select <b>Alarm clock</b>. For USB or Wi-Fi settings, close the on-device menu and open <b>System → Display &amp; sources</b>.</p>
+<div class="grid">
+<figure><img src="b36-alarm.png" alt="Alarm clock controls on the Muse"><figcaption><b>Schedule and snooze.</b> Pick a preset, repeat days, volume and fade-in. Press 1 to snooze or 3 to stop.</figcaption></figure>
+<figure><img src="b36-favorite.png" alt="A station saved to preset 2"><figcaption><b>Save a favorite.</b> While listening to internet radio, hold 1, 2 or 3 for two seconds to replace that preset. Tap to recall it.</figcaption></figure>
+<figure><img src="b36-vu.png" alt="One analog VU needle on the playback screen"><figcaption><b>Watch the level.</b> Select Screen → Meters → Analog VU. Playback stays stereo. Sources → Source fade softens transitions.</figcaption></figure>
+</div>
+<p>Leave the Muse powered. After a cold start, it must get network time. Once the clock is set, a local chime can take over if the station is unavailable.</p>
+</section>
+<section>
+<h2>Find stations by country, genre or language</h2>
+<p>Open <b>System → Radio Settings</b> over USB or Wi-Fi. Search Radio Browser, pick a result and choose <b>Use this stream</b>. Check the preset number and click <b>Save manual radio</b> to replace it.</p>
+<img src="b36-station-search.png" alt="Radio Browser station search using country, genre and language filters">
+</section>
+<aside id="notes"><b>B53 release notes</b> · B53 fixes saving Amp mode over USB. Reconnect after updating the radio. <a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/muse-b-53">Read the release notes</a> · <a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/muse-b-53/edition/recovery/B53.md">Test results</a></aside>
+</main>
+<footer><a href="/SerialConfig/?device=muse-s3">Open USB setup</a><a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/codex/muse-radio-recovery-b/README.md">Full guide and source</a><a href="b49-guide.html">Previous guide (B49)</a></footer>
+</body></html>

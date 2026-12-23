@@ -24,15 +24,15 @@ Open **Can’t open the port?** on Linux. If the device group is `dialout` and `
 
 ## Muse Radio unified firmware
 
-[Install Muse Radio unified firmware](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Release and sources](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/muse-b-52)
+[Install Muse Radio unified firmware](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Release and sources](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/muse-b-53)
 
-Internet radio, AirPlay 2 and USB audio work without LMS. Add LMS for your music library and multiroom, or use Sendspin with Music Assistant. See the [illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-52#readme).
+Internet radio, AirPlay 2 and USB audio work without LMS. Add LMS for your music library and multiroom, or use Sendspin with Music Assistant. See the [illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-53#readme).
 
-[B52 speaker modes](../MuseRadio/SqueezeliteEdition/b52-guide.html#amp-mode) · Choose Class AB, Class D (default) or Class D + limiter under Audio → Amp mode. The two starred modes are experimental. Lower the volume before switching. On USB or Wi-Fi, open **System → Audio → Amp mode** and select **Save amp mode**.
+[B53 speaker modes](../MuseRadio/SqueezeliteEdition/b53-guide.html#amp-mode) · Choose Class AB, Class D (default) or Class D + limiter under Audio → Amp mode. The two starred modes are experimental. Lower the volume before switching. On USB or Wi-Fi, open **System → Audio → Amp mode** and select **Save amp mode**.
 
-[LMS volume](../MuseRadio/SqueezeliteEdition/b52-guide.html#lms-volume) · The Muse now follows the volume saved in Lyrion Music Server (LMS) when you start or restart playback. You can use the LMS slider straight away. If the radio was muted, move the slider to a new level or turn the upper dial.
+[LMS volume](../MuseRadio/SqueezeliteEdition/b53-guide.html#lms-volume) · The Muse now follows the volume saved in Lyrion Music Server (LMS) when you start or restart playback. You can use the LMS slider straight away. If the radio was muted, move the slider to a new level or turn the upper dial.
 
-[Smart Idle](../MuseRadio/SqueezeliteEdition/b52-guide.html#smart-idle) · Open **System → Display & sources** over USB or Wi-Fi. Select **Idle mode → When playback stops** and choose **When idle → Dim clock** or **Black screen**. The screen sleeps after 30 seconds of pause, stop or USB silence and wakes when playback resumes. **After inactivity** keeps your existing timeouts by default.
+[Smart Idle](../MuseRadio/SqueezeliteEdition/b53-guide.html#smart-idle) · Open **System → Display & sources** over USB or Wi-Fi. Select **Idle mode → When playback stops** and choose **When idle → Dim clock** or **Black screen**. The screen sleeps after 30 seconds of pause, stop or USB silence and wakes when playback resumes. **After inactivity** keeps your existing timeouts by default.
 
 [B49](../MuseRadio/SqueezeliteEdition/b49-guide.html) refreshes 24 factory station links, including 10 presets, and improves artwork on FIP and France Musique. On boot, saved URLs matching known old addresses are upgraded in place. Custom links stay intact.
 
@@ -46,7 +46,7 @@ The speaker uses mono EQ and remembers profiles. Try optional speaker calibratio
 
 [B37](../MuseRadio/SqueezeliteEdition/b37-guide.html) enables local wake detection when you confirm a word on the radio. Listening works during USB playback and the choice survives restarts. Voice settings saved over USB or Wi-Fi require confirmation on the radio. The player also retries stalled stations automatically.
 
-The [USB installer](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) verifies the B52 player and matching Recovery. Leave **Erase all** off to keep compatible settings. Signed Recovery B users can also approve the [B52 update over Wi-Fi](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/muse-b-52). On B38 or later, click the lower dial once on blue and again on orange within 45 seconds. On B24–B37, hold the lower dial for 1.5 seconds, release and tap again within 12 seconds.
+The [USB installer](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) verifies the B53 player and matching Recovery. Leave **Erase all** off to keep compatible settings. Signed Recovery B users can also approve the [B53 update over Wi-Fi](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/muse-b-53). On B38 or later, click the lower dial once on blue and again on orange within 45 seconds. On B24–B37, hold the lower dial for 1.5 seconds, release and tap again within 12 seconds.
 
 [B36](../MuseRadio/SqueezeliteEdition/b36-guide.html) introduced manual Wi-Fi entry, the local alarm clock, long-press favorites, Radio Browser search, a single analog VU meter and source fades.
 
