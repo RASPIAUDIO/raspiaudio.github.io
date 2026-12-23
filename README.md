@@ -2,11 +2,11 @@
 
 Source for the [RaspiAudio Open Source App Store](https://apps.raspiaudio.com/).
 
-## Muse Radio unified firmware · B51
+## Muse Radio unified firmware · B52
 
-[Install or configure over USB](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Compare editions](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3#compare) · [Illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-51#readme)
+[Install or configure over USB](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Compare editions](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3#compare) · [Illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-52#readme)
 
-[B51 guide and diagnostics](MuseRadio/SqueezeliteEdition/b51-guide.html) · The Muse now follows the volume saved in Lyrion Music Server (LMS) when you start or restart playback. You can use the LMS slider straight away.
+[B52 guide and diagnostics](MuseRadio/SqueezeliteEdition/b52-guide.html) · Choose Class AB, Class D (default) or Class D + limiter under Audio → Amp mode. The two starred modes are experimental. Lower the volume before switching.
 
 [Customize the startup image](MuseRadio/SqueezeliteEdition/b40-guide.html) in **System → Startup image** over USB or Wi-Fi. Crop, zoom and preview a photo or logo before saving. Compression is automatic.
 
