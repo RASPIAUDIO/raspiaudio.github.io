@@ -2,11 +2,11 @@
 
 Source for the [RaspiAudio Open Source App Store](https://apps.raspiaudio.com/).
 
-## Muse Radio unified firmware · B54
+## Muse Radio unified firmware · B55
 
-[Install or configure over USB](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Compare editions](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3#compare) · [Illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-54#readme)
+[Install or configure over USB](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Compare editions](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3#compare) · [Illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-55#readme)
 
-[B54 guide and diagnostics](MuseRadio/SqueezeliteEdition/b54-guide.html) · German station names and track titles now display Ä Ö Ü ä ö ü ß ẞ. Open Audio → Amp mode to choose Class D (default), Class AB or Class D + limiter. The two starred modes are experimental. Lower the volume before switching.
+[B55 guide and diagnostics](MuseRadio/SqueezeliteEdition/b55-guide.html) · Lower the volume before changing Audio → Amp mode. After changing modes, turn the Muse OFF with the rear ON/OFF switch, wait 5 seconds, then turn it back ON.
 
 [Customize the startup image](MuseRadio/SqueezeliteEdition/b40-guide.html) in **System → Startup image** over USB or Wi-Fi. Crop, zoom and preview a photo or logo before saving. Compression is automatic.
 
