@@ -1,22 +1,26 @@
 # Squeezelite-ESP32 Installer
 
-[Get to know your Muse](MuseRadio/SqueezeliteEdition/b63-guide.html) · [Button animations](MuseRadio/SqueezeliteEdition/buttons/index.html) · [B62 illustrated user guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-62/edition/docs/guide/b62)
+[Get to know your Muse](MuseRadio/SqueezeliteEdition/b64-guide.html) · [Button animations](MuseRadio/SqueezeliteEdition/buttons/index.html) · [B62 illustrated user guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-62/edition/docs/guide/b62)
 
 Source for the [RaspiAudio Open Source App Store](https://apps.raspiaudio.com/).
 
-## Muse Radio unified firmware · B63
+## Muse Radio unified firmware · B64
 
-[Install or configure over USB](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Compare editions](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3#compare) · [Illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-63#readme)
+[Install or configure over USB](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Compare editions](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3#compare) · [Illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-64#readme)
 
-B63 uses pure black backgrounds and keeps the color gradient behind the artwork on the right. Live AAC and MP3 stations buffer briefly at startup. Compressing the System page and sharing Opus tables leave more room in the player’s flash partition.
+B64 disables native Spotify Connect to prevent interruptions during background reconnects. You can still play Spotify through AirPlay or a computer over USB.
 
-Once B63 is installed, future Wi-Fi updates require the complete orange prompt to reach the display driver. If the prompt disappears or fails to refresh, the radio postpones the update. Check again in Settings → System.
+Tap **✓** to cycle through available sources. USB audio appears as soon as a computer recognizes the Muse, even when playback is paused. With only a charger or battery, ✓ goes straight to Squeezelite if LMS is available. Otherwise the radio keeps playing.
 
-[Play on two Muse Radios (experimental)](MuseRadio/SqueezeliteEdition/b63-guide.html#multiroom) · On the playing Muse, choose **Settings → Multiroom → Share with...** and click the second Muse. Use **This / other** for the full mix or a left/right pair. Install B63 on both. Auto discovery is on by default. Turn it off on shared networks.
+If you set **Settings → Sources → Start-up source** to USB audio, the Muse starts on radio when no computer is connected. Your USB preference stays saved for the next start with a computer.
 
-[Pair Sendspin with Music Assistant](MuseRadio/SqueezeliteEdition/b63-guide.html#sendspin-pairing) · When Music Assistant asks for a pairing code, read the six digits on the Muse. The radio keeps playing while you pair.
+Once B64 is installed, future Wi-Fi updates require the complete orange prompt to reach the display driver. If the prompt disappears or fails to refresh, the radio postpones the update. Check again in Settings → System.
 
-[B63 guide and diagnostics](MuseRadio/SqueezeliteEdition/b63-guide.html) · Lower the volume before changing Audio → Amp mode. After changing modes, turn the Muse OFF with the rear ON/OFF switch, wait 5 seconds, then turn it back ON.
+[Play on two Muse Radios (experimental)](MuseRadio/SqueezeliteEdition/b64-guide.html#multiroom) · On the playing Muse, choose **Settings → Multiroom → Share with...** and click the second Muse. Use **This / other** for the full mix or a left/right pair. Install B64 on both. Auto discovery is on by default. Turn it off on shared networks.
+
+[Pair Sendspin with Music Assistant](MuseRadio/SqueezeliteEdition/b64-guide.html#sendspin-pairing) · When Music Assistant asks for a pairing code, read the six digits on the Muse. The radio keeps playing while you pair.
+
+[B64 guide and diagnostics](MuseRadio/SqueezeliteEdition/b64-guide.html) · Lower the volume before changing Audio → Amp mode. After changing modes, turn the Muse OFF with the rear ON/OFF switch, wait 5 seconds, then turn it back ON.
 
 [Customize the startup image](MuseRadio/SqueezeliteEdition/b40-guide.html) in **System → Startup image** over USB or Wi-Fi. Crop, zoom and preview a photo or logo before saving. Compression is automatic.
 

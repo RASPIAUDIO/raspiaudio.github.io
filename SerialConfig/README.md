@@ -1,6 +1,6 @@
 # USB Configurator
 
-[Get to know your Muse](../MuseRadio/SqueezeliteEdition/b63-guide.html) · [Button animations](../MuseRadio/SqueezeliteEdition/buttons/index.html) · [B62 illustrated user guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-62/edition/docs/guide/b62)
+[Get to know your Muse](../MuseRadio/SqueezeliteEdition/b64-guide.html) · [Button animations](../MuseRadio/SqueezeliteEdition/buttons/index.html) · [B62 illustrated user guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-62/edition/docs/guide/b62)
 
 Use Chrome or Edge on a desktop computer. Connect the radio with a USB data cable and open the configurator over HTTPS or localhost.
 
@@ -26,23 +26,27 @@ Open **Can’t open the port?** on Linux. If the device group is `dialout` and `
 
 ## Muse Radio unified firmware
 
-[Install Muse Radio unified firmware](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Release and sources](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/muse-b-63)
+[Install Muse Radio unified firmware](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Release and sources](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/muse-b-64)
 
-Internet radio, AirPlay 2 and USB audio work without LMS. Add LMS for your music library and multiroom, or use Sendspin with Music Assistant. See the [illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-63#readme).
+Internet radio, AirPlay 2 and USB audio work without LMS. Add LMS for your music library and multiroom, or use Sendspin with Music Assistant. See the [illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-64#readme).
 
-B63 uses pure black backgrounds and keeps the color gradient behind the artwork on the right. Live AAC and MP3 stations buffer briefly at startup. Compressing the System page and sharing Opus tables leave more room in the player’s flash partition.
+B64 disables native Spotify Connect to prevent interruptions during background reconnects. You can still play Spotify through AirPlay or a computer over USB.
 
-Once B63 is installed, future Wi-Fi updates require the complete orange prompt to reach the display driver. If the prompt disappears or fails to refresh, the radio postpones the update. Check again in Settings → System.
+Tap **✓** to cycle through available sources. USB audio appears as soon as a computer recognizes the Muse, even when playback is paused. With only a charger or battery, ✓ goes straight to Squeezelite if LMS is available. Otherwise the radio keeps playing.
 
-[Multiroom from the radio (experimental)](../MuseRadio/SqueezeliteEdition/b63-guide.html#multiroom) · On the playing Muse, choose **Settings → Multiroom → Share with...** and click the second Muse. Use **This / other** for the full mix or a left/right pair. Install B63 on both. Auto discovery is on by default. Turn it off on shared networks.
+If you set **Settings → Sources → Start-up source** to USB audio, the Muse starts on radio when no computer is connected. Your USB preference stays saved for the next start with a computer.
 
-[Pair Sendspin with Music Assistant](../MuseRadio/SqueezeliteEdition/b63-guide.html#sendspin-pairing) · When Music Assistant asks for a pairing code, read the six digits on the Muse. The radio keeps playing while you pair.
+Once B64 is installed, future Wi-Fi updates require the complete orange prompt to reach the display driver. If the prompt disappears or fails to refresh, the radio postpones the update. Check again in Settings → System.
 
-[Speaker modes](../MuseRadio/SqueezeliteEdition/b63-guide.html#amp-mode) · Lower the volume before changing Audio → Amp mode. After changing modes, turn the Muse OFF with the rear ON/OFF switch, wait 5 seconds, then turn it back ON. On USB or Wi-Fi, open **System → Audio → Amp mode** and select **Save amp mode**.
+[Multiroom from the radio (experimental)](../MuseRadio/SqueezeliteEdition/b64-guide.html#multiroom) · On the playing Muse, choose **Settings → Multiroom → Share with...** and click the second Muse. Use **This / other** for the full mix or a left/right pair. Install B64 on both. Auto discovery is on by default. Turn it off on shared networks.
 
-[LMS volume](../MuseRadio/SqueezeliteEdition/b63-guide.html#lms-volume) · The Muse now follows the volume saved in Lyrion Music Server (LMS) when you start or restart playback. You can use the LMS slider straight away. If the radio was muted, move the slider to a new level or turn the upper dial.
+[Pair Sendspin with Music Assistant](../MuseRadio/SqueezeliteEdition/b64-guide.html#sendspin-pairing) · When Music Assistant asks for a pairing code, read the six digits on the Muse. The radio keeps playing while you pair.
 
-[Smart Idle](../MuseRadio/SqueezeliteEdition/b63-guide.html#smart-idle) · Open **System → Display & sources** over USB or Wi-Fi. Select **Idle mode → When playback stops** and choose **When idle → Dim clock** or **Black screen**. The screen sleeps after 30 seconds of pause, stop or USB silence and wakes when playback resumes. **After inactivity** keeps your existing timeouts by default.
+[Speaker modes](../MuseRadio/SqueezeliteEdition/b64-guide.html#amp-mode) · Lower the volume before changing Audio → Amp mode. After changing modes, turn the Muse OFF with the rear ON/OFF switch, wait 5 seconds, then turn it back ON. On USB or Wi-Fi, open **System → Audio → Amp mode** and select **Save amp mode**.
+
+[LMS volume](../MuseRadio/SqueezeliteEdition/b64-guide.html#lms-volume) · The Muse now follows the volume saved in Lyrion Music Server (LMS) when you start or restart playback. You can use the LMS slider straight away. If the radio was muted, move the slider to a new level or turn the upper dial.
+
+[Smart Idle](../MuseRadio/SqueezeliteEdition/b64-guide.html#smart-idle) · Open **System → Display & sources** over USB or Wi-Fi. Select **Idle mode → When playback stops** and choose **When idle → Dim clock** or **Black screen**. The screen sleeps after 30 seconds of pause, stop or USB silence and wakes when playback resumes. **After inactivity** keeps your existing timeouts by default.
 
 [B49](../MuseRadio/SqueezeliteEdition/b49-guide.html) refreshes 24 factory station links, including 10 presets, and improves artwork on FIP and France Musique. On boot, saved URLs matching known old addresses are upgraded in place. Custom links stay intact.
 
@@ -56,7 +60,7 @@ The speaker uses mono EQ and remembers profiles. Try optional speaker calibratio
 
 [B37](../MuseRadio/SqueezeliteEdition/b37-guide.html) enables local wake detection when you confirm a word on the radio. Listening works during USB playback and the choice survives restarts. Voice settings saved over USB or Wi-Fi require confirmation on the radio. The player also retries stalled stations automatically.
 
-The [USB installer](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) verifies the B63 player and matching Recovery. Leave **Erase all** off to keep compatible settings. Signed Recovery B users can also approve the [B63 update over Wi-Fi](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/muse-b-63). On B38 or later, click the lower dial once on blue and again on orange within 45 seconds. On B24–B37, hold the lower dial for 1.5 seconds, release and tap again within 12 seconds.
+The [USB installer](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) verifies the B64 player and matching Recovery. Leave **Erase all** off to keep compatible settings. Signed Recovery B users can also approve the [B64 update over Wi-Fi](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/muse-b-64). On B38 or later, click the lower dial once on blue and again on orange within 45 seconds. On B24–B37, hold the lower dial for 1.5 seconds, release and tap again within 12 seconds.
 
 [B36](../MuseRadio/SqueezeliteEdition/b36-guide.html) introduced manual Wi-Fi entry, the local alarm clock, long-press favorites, Radio Browser search, a single analog VU meter and source fades.
 
