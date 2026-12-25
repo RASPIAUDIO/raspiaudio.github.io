@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse Radio · Buttons and Wi-Fi updates | RaspiAudio</title>
+<link rel="stylesheet" href="guide.css">
+<script defer src="guide.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../b62-guide.html"><span aria-hidden="true">‹</span> Muse Radio</a>
+  <nav aria-label="On this page"><a href="#controls">Buttons</a><a href="#update">Wi-Fi update</a></nav>
+  <button id="motion" type="button" hidden>Still images</button>
+</header>
+<main>
+<section id="controls">
+  <p class="eyebrow">First listen</p>
+  <h1>Meet your Muse</h1>
+  <p class="intro">Scan the QR code or press the lower dial to set up Wi-Fi on the radio. Once you’re listening, try the controls below.</p>
+  <div class="layout">
+    <figure class="screen">
+      <img width="320" height="240" src="button-guide.png" data-motion="button-guide.gif" alt="Six example screens highlight the station and volume dials, presets, CHECK and the two update prompts.">
+      <figcaption>Button guide · Illustrated walkthrough</figcaption>
+    </figure>
+    <dl>
+      <dt>Lower dial</dt><dd>Turn to browse stations. Press to play the one you want.</dd>
+      <dt>Upper dial</dt><dd>Turn to adjust the volume. Press to mute or unmute.</dd>
+      <dt>1 &nbsp; 2 &nbsp; 3</dt><dd>Tap to play a favourite. Hold a number for 2 seconds and release to replace it with the current station.</dd>
+      <dt>✓ &nbsp; CHECK</dt><dd>Tap to change sources. Hold for 1.2 seconds to open Settings. Tap again to leave.</dd>
+    </dl>
+  </div>
+  <p class="note"><strong>On B62</strong> The guide opens once after first Wi-Fi setup. On an existing radio, hold ✓ and select <b>Button guide</b> at the end of Settings. Press the lower dial to advance, <b>3</b> to go back or <b>1</b> to exit. The examples never install an update.</p>
+  <a class="jump" href="#update">Show me how to update ↓</a>
+</section>
+<section id="update">
+  <p class="eyebrow">Wi-Fi update &nbsp; / &nbsp; B38 and later</p>
+  <h2>Which button do I press?</h2>
+  <p class="intro">If the blue offer is already on screen, start at step 3. Follow the glowing ring on the radio below. Your version number may differ.</p>
+  <div class="layout reader">
+    <div class="demo">
+      <figure id="detail">
+        <img id="gesture" src="hold.png" data-motion="hold.gif" width="520" height="414" alt="Hold the tick button between the two microphone sockets until Settings opens.">
+        <figcaption>Illustrated example · B60 update</figcaption>
+      </figure>
+      <div id="pager" hidden>
+        <button type="button" id="prev" aria-label="Previous gesture">← Back</button>
+        <span aria-live="polite" id="count"></span>
+        <button type="button" id="next">Next →</button>
+      </div>
+    </div>
+    <ol id="steps">
+      <li><a href="hold.gif" data-name="hold" aria-current="step"><span>Open Settings</span>Hold ✓ between the two microphone sockets. Release when the menu appears.</a></li>
+      <li><a href="find.gif" data-name="find"><span>Check for updates</span>Turn the lower dial to System. Press to open it. Select Check for updates and press again.</a></li>
+      <li><a href="review.gif" data-name="review"><span>Blue · Review</span>Press the lower dial once. Wait for orange before pressing again.</a></li>
+      <li><a href="install.gif" data-name="install"><span>Orange · Install</span>Press the lower dial again within 45 seconds. Keep power connected until the radio restarts.</a></li>
+      <li><a href="later.gif" data-name="later"><span>Or choose Later</span>Before confirming, press the upper dial or let the timer run out. You can check again from System.</a></li>
+    </ol>
+  </div>
+  <p class="note"><strong>Using the remote?</strong> Press OK on blue, wait for orange, then press OK again. Press Back to postpone. If the screen is asleep, wake it with a short press first.</p>
+  <p class="legacy">On B24 through B37, hold the lower dial for 1.5 seconds on blue, release and click again within 12 seconds. Earlier versions need the <a href="/SerialConfig/?device=muse-s3">USB installer</a>.</p>
+</section>
+</main>
+<footer><a href="../b62-guide.html">Full guide</a><a href="#controls">Back to buttons ↑</a></footer>
+</body>
+</html>
