@@ -2,15 +2,15 @@
 
 Source for the [RaspiAudio Open Source App Store](https://apps.raspiaudio.com/).
 
-## Muse Radio unified firmware · B59
+## Muse Radio unified firmware · B60
 
-[Install or configure over USB](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Compare editions](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3#compare) · [Illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-59#readme)
+[Install or configure over USB](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Compare editions](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3#compare) · [Illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-60#readme)
 
-[Pair Sendspin with Music Assistant](MuseRadio/SqueezeliteEdition/b59-guide.html#sendspin-pairing) · When Music Assistant asks for a pairing code, read the six digits on the Muse. The radio keeps playing while you pair.
+[Play on two Muse Radios (experimental)](MuseRadio/SqueezeliteEdition/b60-guide.html#multiroom) · On the playing Muse, choose **Settings → Multiroom → Share with...** and click the second Muse. Use **This / other** for the full mix or a left/right pair. Install B60 on both. Auto discovery is on by default. Turn it off on shared networks.
 
-[Play on two Muse Radios (experimental)](MuseRadio/SqueezeliteEdition/b59-guide.html#multiroom) · Share a station or USB audio from Settings → Multiroom. A second Muse can now pair while connected to an idle Music Assistant server. No external server required.
+[Pair Sendspin with Music Assistant](MuseRadio/SqueezeliteEdition/b60-guide.html#sendspin-pairing) · When Music Assistant asks for a pairing code, read the six digits on the Muse. The radio keeps playing while you pair.
 
-[B59 guide and diagnostics](MuseRadio/SqueezeliteEdition/b59-guide.html) · Lower the volume before changing Audio → Amp mode. After changing modes, turn the Muse OFF with the rear ON/OFF switch, wait 5 seconds, then turn it back ON.
+[B60 guide and diagnostics](MuseRadio/SqueezeliteEdition/b60-guide.html) · Lower the volume before changing Audio → Amp mode. After changing modes, turn the Muse OFF with the rear ON/OFF switch, wait 5 seconds, then turn it back ON.
 
 [Customize the startup image](MuseRadio/SqueezeliteEdition/b40-guide.html) in **System → Startup image** over USB or Wi-Fi. Crop, zoom and preview a photo or logo before saving. Compression is automatic.
 
