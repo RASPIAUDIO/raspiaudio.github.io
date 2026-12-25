@@ -2,13 +2,13 @@
 
 Source for the [RaspiAudio Open Source App Store](https://apps.raspiaudio.com/).
 
-## Muse Radio unified firmware · B56
+## Muse Radio unified firmware · B57
 
-[Install or configure over USB](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Compare editions](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3#compare) · [Illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-56#readme)
+[Install or configure over USB](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3) · [Compare editions](https://apps.raspiaudio.com/SerialConfig/?device=muse-s3#compare) · [Illustrated guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-57#readme)
 
-[Play on two Muse Radios (experimental)](MuseRadio/SqueezeliteEdition/b56-guide.html#multiroom) · Share a station or USB audio with a second Muse on the same Wi-Fi. No external server required.
+[Play on two Muse Radios (experimental)](MuseRadio/SqueezeliteEdition/b57-guide.html#multiroom) · Share a station or USB audio with a second Muse. Open Settings → Multiroom on both radios. No IP address or external server needed.
 
-[B56 guide and diagnostics](MuseRadio/SqueezeliteEdition/b56-guide.html) · Lower the volume before changing Audio → Amp mode. After changing modes, turn the Muse OFF with the rear ON/OFF switch, wait 5 seconds, then turn it back ON.
+[B57 guide and diagnostics](MuseRadio/SqueezeliteEdition/b57-guide.html) · Lower the volume before changing Audio → Amp mode. After changing modes, turn the Muse OFF with the rear ON/OFF switch, wait 5 seconds, then turn it back ON.
 
 [Customize the startup image](MuseRadio/SqueezeliteEdition/b40-guide.html) in **System → Startup image** over USB or Wi-Fi. Crop, zoom and preview a photo or logo before saving. Compression is automatic.
 

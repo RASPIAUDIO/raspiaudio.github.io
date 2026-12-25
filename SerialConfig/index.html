@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>USB Configurator | RASPIAUDIO</title>
   <script type="module" src="../S31/Squeezelite/web/install-button.js"></script>
-  <script type="module" src="./configurator.js?v=radio-b56-1"></script>
+  <script type="module" src="./configurator.js?v=radio-b57-1"></script>
   <style>
     :root{font:16px/1.5 system-ui,sans-serif;color-scheme:dark;--page:#0d1521;--panel:#172435;--line:#354966;--text:#edf5ff;--muted:#b3c5db;--accent:#89d4ff;background:var(--page);color:var(--text)}
     body{margin:0 auto;max-width:1220px;padding:24px clamp(16px,4vw,48px) 36px}header{margin-bottom:20px}a{color:var(--accent)}
@@ -73,7 +73,7 @@
             </ol>
           </div>
           <p>Click Install and select the ESP32-S3 bootloader port.</p>
-          <p id="museLmsNotice" hidden><strong>B56 · Two-room audio (experimental)</strong> · Share a station or USB audio with a second Muse on the same Wi-Fi. No external server required. <a href="/MuseRadio/SqueezeliteEdition/b56-guide.html">B56 guide and release notes ↗</a></p>
+          <p id="museLmsNotice" hidden><strong>B57 · Multiroom from the radio (experimental)</strong> · Share a station or USB audio with a second Muse. Open Settings → Multiroom on both radios. No IP address or external server needed. <a href="/MuseRadio/SqueezeliteEdition/b57-guide.html">B57 guide and release notes ↗</a></p>
           <button class="primary" id="museFlash" disabled>Install firmware</button>
           <label class="erase"><input type="checkbox" id="eraseAll" autocomplete="off" aria-describedby="museHelp"> Erase all</label>
           <p id="museHelp" aria-live="polite"></p>
@@ -136,68 +136,71 @@
         <p>Once the radio joins Wi-Fi, select <strong>Advanced Squeezelite · Wi-Fi</strong> to open the full player settings in your browser. USB provides the simplified controls. LMS runs on your server.</p>
         <img loading="lazy" src="muse/advanced.png" alt="Advanced Squeezelite over Wi-Fi">
       </details>
-      <details class="only-b56"><summary>Play on two Muse Radios (experimental)</summary>
-<p>Install B56 on both Muse Radio S3 units. Connect them to the same trusted Wi-Fi network and start with both volumes low.</p>
+      <details class="only-b57"><summary>Set up Multiroom from the radio (experimental)</summary>
+<p>Install B57 on both Muse Radios. Use the same trusted Wi-Fi and start with both volumes low. Hold <b>✓</b> until <b>Settings</b> opens. Use the lower dial to select <b>Multiroom</b> at the end of the list.</p>
 <ol>
-<li><b>Receiving Muse</b> · Open <b>System → Services</b> over USB or Wi-Fi. Enable Sendspin and restart if prompted. Select <b>Show pairing token</b> and note the radio’s IPv4 address. Keep the token private.</li>
-<li><b>Sending Muse</b> · Start an internet station or USB audio. Open <b>System → Services → Play on two Muse Radios</b>. Enter the receiver’s address and first-use token, then select <b>Play together</b>.</li>
-<li><b>To finish</b> · Select <b>Stop sharing</b>. For the next session, use the same address and leave the token blank.</li>
+<li><b>On the first radio</b> · Start a station or USB playback before opening the menu. Choose <b>Create group</b> and leave the group name on screen.</li>
+<li><b>On the second radio</b> · Choose <b>Join group</b>. Click the matching group name. The first radio will show your request.</li>
+<li><b>On the first radio</b> · Click <b>Accept</b>. For a new pair, enter the six-digit code shown on the second radio. Turn and click the lower dial for each digit. Press <b>3</b> to go back one digit.</li>
+<li><b>To listen</b> · Look for <b>Sharing</b> and <b>Listening</b>. Tap <b>✓</b> to close the menus. The next time you connect, a remembered pair skips the code.</li>
+<li><b>To finish</b> · Open <b>Settings → Multiroom</b> and select <b>Stop sharing</b> on the first radio or <b>Leave group</b> on the second.</li>
 </ol>
+<p><b>No group listed?</b> Keep both menus open. Check that Sendspin is enabled on the receiving Muse under <b>System → Services</b> over USB or Wi-Fi. Guest networks can block discovery. You can also pair manually under <b>System → Services → Play on two Muse Radios</b>.</p>
 <p>Wake word detection pauses on the sending Muse and resumes when sharing ends if enabled. Each speaker has its own volume. <b>Muting one radio can leave the other playing.</b></p>
       </details>
-      <details class="only-b56"><summary>Choose a speaker amplifier mode</summary>
+      <details class="only-b57"><summary>Choose a speaker amplifier mode</summary>
         <p>Turn the volume down first. Hold ✓ on the Muse, then open <strong>Audio → Amp mode</strong>. Click the lower dial, turn to choose and click to save. For USB or Wi-Fi, close Settings on the radio and use <strong>System → Audio → Amp mode → Save amp mode</strong>.</p>
-        <p><strong>Class D</strong> is the default and gives you more power. At maximum volume on battery, the Muse may restart. Class AB is quieter. Class D + limiter requests the built-in limiter to reduce clipping. Both alternatives are experimental. After changing modes, turn the Muse OFF with the rear ON/OFF switch, wait 5 seconds, then turn it back ON. <a href="/MuseRadio/SqueezeliteEdition/b56-guide.html#amp-mode">Check the limits ↗</a></p>
+        <p><strong>Class D</strong> is the default and gives you more power. At maximum volume on battery, the Muse may restart. Class AB is quieter. Class D + limiter requests the built-in limiter to reduce clipping. Both alternatives are experimental. After changing modes, turn the Muse OFF with the rear ON/OFF switch, wait 5 seconds, then turn it back ON. <a href="/MuseRadio/SqueezeliteEdition/b57-guide.html#amp-mode">Check the limits ↗</a></p>
       </details>
-      <details class="only-b56"><summary>Control volume from Lyrion Music Server</summary>
+      <details class="only-b57"><summary>Control volume from Lyrion Music Server</summary>
         <p>Enable variable volume for the Muse in LMS. Move the player slider, stop playback, then press Play again. The Muse returns to that level gradually if it is higher. Lower levels take effect immediately.</p>
-        <p>If the local source was muted, move the slider to a different level or turn the upper dial to hear music. With fixed output, use the dial. <a href="/MuseRadio/SqueezeliteEdition/b56-guide.html#lms-volume">Read the guide ↗</a></p>
+        <p>If the local source was muted, move the slider to a different level or turn the upper dial to hear music. With fixed output, use the dial. <a href="/MuseRadio/SqueezeliteEdition/b57-guide.html#lms-volume">Read the guide ↗</a></p>
       </details>
-      <details class="only-b56"><summary>Show a clock when music stops</summary>
+      <details class="only-b57"><summary>Show a clock when music stops</summary>
         <p>Hold <strong>CHECK</strong> for 1.2 seconds. With the lower dial, select <strong>Screen → Idle mode → When playback stops</strong>. Set <strong>Clock when off</strong> to <strong>On</strong> for a dim clock or <strong>Off</strong> for a black screen.</p>
         <p>Over USB or Wi-Fi, open <strong>System → Display &amp; sources</strong>. Choose the same idle mode and select <strong>Dim clock</strong> or <strong>Black screen</strong> under <strong>When idle</strong>. Save your settings.</p>
-        <p>Pause playback for 30 seconds, then resume to wake the display. <strong>After inactivity</strong> keeps the original timeouts by default. <a href="/MuseRadio/SqueezeliteEdition/b56-guide.html#smart-idle">See the menu and USB example ↗</a></p>
+        <p>Pause playback for 30 seconds, then resume to wake the display. <strong>After inactivity</strong> keeps the original timeouts by default. <a href="/MuseRadio/SqueezeliteEdition/b57-guide.html#smart-idle">See the menu and USB example ↗</a></p>
       </details>
-      <details class="only-b56"><summary>Calibrate the speaker with both microphones</summary>
+      <details class="only-b57"><summary>Calibrate the speaker with both microphones</summary>
         <p>On the radio, plug in both front microphones and unplug headphones. Close any app using the USB microphone. Play a station at volume 20–45 and choose a sound profile other than Flat.</p>
         <p>Hold ✓ for 1.2 seconds. Open <strong>Audio → Acoustic calibration → Start test</strong> with the lower dial. Stay quiet for 6.4 seconds. Select <strong>Compare</strong> before choosing <strong>Apply and save</strong> or <strong>Discard</strong>.</p>
-        <p>Calibration is off by default. It runs locally and leaves your saved sound alone if either input is unreliable. You can unplug the microphones after saving. <a href="/MuseRadio/SqueezeliteEdition/b56-guide.html#calibration">Illustrated instructions ↗</a></p>
+        <p>Calibration is off by default. It runs locally and leaves your saved sound alone if either input is unreliable. You can unplug the microphones after saving. <a href="/MuseRadio/SqueezeliteEdition/b57-guide.html#calibration">Illustrated instructions ↗</a></p>
       </details>
-      <details class="only-b56"><summary>Stop or resume Internet Radio</summary>
+      <details class="only-b57"><summary>Stop or resume Internet Radio</summary>
         <p>During live radio playback, hold <strong>OK</strong> on the remote for about one second and release. Repeat to reconnect live with your volume and mute settings. Tap OK briefly for diagnostics.</p>
         <p>For one-tap control, learn a key for <strong>Radio stop / resume</strong> in <strong>System → Infrared remote</strong>. In Home Assistant, open the Muse device and use <strong>Radio stop</strong> or <strong>Radio resume</strong>.</p>
       </details>
-      <details class="only-b56"><summary>Customize the startup image</summary>
-        <p>With B56 installed, open <strong>System → Startup image</strong> over USB or Wi-Fi. Choose a JPEG, PNG or WebP. Drag and zoom to crop, or choose Fit to keep the whole picture. Compression is automatic.</p>
+      <details class="only-b57"><summary>Customize the startup image</summary>
+        <p>With B57 installed, open <strong>System → Startup image</strong> over USB or Wi-Fi. Choose a JPEG, PNG or WebP. Drag and zoom to crop, or choose Fit to keep the whole picture. Compression is automatic.</p>
         <img loading="lazy" src="/MuseRadio/SqueezeliteEdition/b40-startup.png" alt="Startup preview with Fill, Fit and Zoom controls">
         <p>Choose <strong>Save to radio</strong> and restart when convenient. To undo, select Restore original logo. You can change the picture without reinstalling.</p>
       </details>
-      <details open><summary>Front panel and shortcuts</summary><img loading="lazy" id="frontPreview" src="muse/edition-front.svg?v=b56" alt="Upper dial controls volume, lower dial chooses stations. Tap buttons 1, 2 or 3 for your favorites."></details>
+      <details open><summary>Front panel and shortcuts</summary><img loading="lazy" id="frontPreview" src="muse/edition-front.svg?v=b57" alt="Upper dial controls volume, lower dial chooses stations. Tap buttons 1, 2 or 3 for your favorites."></details>
       <details id="diagnosticsGuide"><summary>Check audio and streaming status</summary>
         <p>Open System → Audio diagnostics to check the source, codec, sample rates and buffer events. On the radio, select Settings → Audio → Diagnostics. If no wake word is selected, you can also hold the upper dial for 1.2 seconds and release.</p>
         <img loading="lazy" src="muse/edition-diagnostics.png" alt="Audio diagnostics showing an LMS FLAC stream">
       </details>
-      <details class="only-b56"><summary>Share audio or trigger Home Assistant</summary>
+      <details class="only-b57"><summary>Share audio or trigger Home Assistant</summary>
         <p>Hold ✓ CHECK for 1.2 seconds, turn the lower dial to Actions and press it. Choose Sendspin share, then press 1 for USB, 2 for the microphone or 3 to cancel. Tap ✓ to stop sharing.</p>
         <p>Choose HA shortcut 1, 2, 3 or CHECK to send the corresponding event to a connected Home Assistant. Opening Actions alone sends nothing.</p>
         <img loading="lazy" src="/MuseRadio/SqueezeliteEdition/b39-actions.png" alt="The Actions menu on an unpaired radio">
       </details>
-      <details class="only-b56"><summary>Approve a Wi-Fi update</summary>
-        <p>On B24 through B37, hold the lower dial for 1.5 seconds, release and click again within 12 seconds to install B56.</p>
+      <details class="only-b57"><summary>Approve a Wi-Fi update</summary>
+        <p>On B24 through B37, hold the lower dial for 1.5 seconds, release and click again within 12 seconds to install B57.</p>
         <p>On B38 or later, click the lower dial to review a blue offer. Wait for orange, then click again within 45 seconds. Click the upper dial to postpone.</p>
       </details>
-      <details class="only-b56"><summary>Connect with the dial on B56</summary>
+      <details class="only-b57"><summary>Connect with the dial on B57</summary>
         <p>At the QR screen, press the lower dial. Turn to choose your network or a character and press to select it. Press 3 to switch character groups, 2 to delete or 1 to go back. Hold the upper dial to check the password. Press ✓ to connect.</p>
         <img loading="lazy" src="/MuseRadio/SqueezeliteEdition/b36-wifi-type.gif" alt="Example password entry using the lower dial">
       </details>
-      <details class="only-b56"><summary>Set an alarm, find stations and use the mono VU meter</summary>
+      <details class="only-b57"><summary>Set an alarm, find stations and use the mono VU meter</summary>
         <p>Hold ✓ for 1.2 seconds and choose Alarm clock. Check local time before enabling the alarm. Choose Screen → Meters → Analog VU to see one needle while keeping stereo playback.</p>
         <p>In System → Radio Settings, search Radio Browser by country, genre or language. During radio playback, hold 1, 2 or 3 for two seconds to replace that favorite.</p>
-        <a href="/MuseRadio/SqueezeliteEdition/b56-guide.html">B56 illustrated guide and release notes ↗</a>
+        <a href="/MuseRadio/SqueezeliteEdition/b57-guide.html">B57 illustrated guide and release notes ↗</a>
       </details>
       <details><summary>Save a Wi-Fi network</summary><p>Start the radio normally and choose <strong>Open settings over USB</strong>. Under Wi-Fi, choose your network and click Save network. The radio restarts. For phone setup, hold ✓ for 1.2 seconds and choose Connections → Wi-Fi portal. Scan the code on the radio.</p><img loading="lazy" src="muse/wifi.png" alt="Wi-Fi settings with an example network"></details>
       <details><summary>Assign a station to a button</summary><p>Open System → Radio Settings. Choose a preset number, search the catalog, select a station and click Put selected radio in preset. You can also paste a direct stream URL under Manual radio.</p><img loading="lazy" src="muse/presets.png" alt="Assigning FIP Jazz to button 3"></details>
-      <details class="only-b56"><summary>Set up a wake word</summary>
+      <details class="only-b57"><summary>Set up a wake word</summary>
         <p>Connect a microphone. Hold <strong>CHECK</strong> for 1.2 seconds and open <strong>Voice → Wake word</strong>. Press the lower dial to edit, turn to choose a phrase and press again to enable listening. Exit with CHECK. Confirm a word saved before B37 once.</p>
         <p>To change the action, open settings over USB or visit the radio’s IP address over Wi-Fi. Go to <strong>System → Services → Hands-free voice</strong>.</p>
         <ol>
@@ -210,34 +213,34 @@
         <p>Say the selected phrase. For Assist, wait for MIC ON unless wake verification is ready. If music masks your voice, turn it down or hold the lower dial for push-to-talk.</p>
         <img loading="lazy" src="muse/b31/sensitivity.png" alt="The three sensitivity options in the B31 settings">
       </details>
-      <details class="only-b56"><summary>Continue a conversation with Assist</summary>
+      <details class="only-b57"><summary>Continue a conversation with Assist</summary>
         <p>Pair Home Assistant with a voice pipeline. In <strong>System → Hands-free voice</strong>, choose one wake word, select <strong>Ask Home Assistant</strong> and enable <strong>Continuous conversation</strong>. Save, then hold <strong>VOL</strong> for three seconds to arm the microphone.</p>
         <div class="screens"><img loading="lazy" src="muse/b33/question.png" alt="You ask to play a station"><img loading="lazy" src="muse/b33/reply-screen.png" alt="Assist asks which station"><img loading="lazy" src="muse/b33/listen.png" alt="MIC ON means you can answer"></div>
         <p>In this simulator example, wait for the spoken question to finish and <strong>MIC ON</strong> to appear. Say the station name. You can pause briefly between words. After about 1.4 seconds of quiet the radio sends your answer. You can answer up to three follow-up questions when Assist requests them. Tap <strong>CHECK</strong> to cancel.</p>
         <p>Follow-ups are off by default. Saving voice settings over USB or Wi-Fi disarms the microphone until you confirm on the radio. Push-to-talk always ends after one turn.</p>
       </details>
-      <details class="only-b56"><summary>Customize the infrared remote</summary>
+      <details class="only-b57"><summary>Customize the infrared remote</summary>
         <p>Open <strong>System → Infrared remote</strong> over USB or Wi-Fi. Pick one of twelve actions, click <strong>Learn</strong> and press a compatible NEC key within 12 seconds. Confirm the code and click <strong>Save key</strong> within one minute.</p>
         <p><strong>Clear selected</strong> removes one mapping. <strong>Restore defaults</strong> clears them all. To approve a firmware update use the lower dial or the original, unmodified OK key.</p>
       </details>
-      <details class="only-b56"><summary>Use Home Assistant timers, announcements and wake verification</summary>
+      <details class="only-b57"><summary>Use Home Assistant timers, announcements and wake verification</summary>
         <p>Pair the Muse with ESPHome. Set a timer in Assist or send a timer from a Home Assistant automation. The digits show time left. The blue bar shows elapsed time, freezes in amber on pause and turns green when the timer ends. +1 means another timer is pending. II means paused. The chime needs an active connection and audible volume.</p>
         <div class="screens"><img loading="lazy" src="muse/b32/timer-multiple.png" alt="Tea is next with another timer pending"><img loading="lazy" src="muse/b32/timer-done.png" alt="Time up for Pasta"></div>
-        <p>Use <strong>Display message</strong> to send silent text. The timer keeps counting down and returns when the message clears. <a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/muse-b-56/edition/recovery/MESSAGES.md">Copy the message action ↗</a></p>
+        <p>Use <strong>Display message</strong> to send silent text. The timer keeps counting down and returns when the message clears. <a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/muse-b-57/edition/recovery/MESSAGES.md">Copy the message action ↗</a></p>
         <div class="screens"><img loading="lazy" src="muse/b32/message.png" alt="Door open on the playback screen"><img loading="lazy" src="muse/b32/after.png" alt="Pasta timer back on screen with 23 seconds left"></div>
         <p>For speech, use <strong>assist_satellite.announce</strong>. Music fades down and returns to its previous level.</p>
         <p>Optional wake verification lets you speak in one go. Enable <strong>Next-generation voice</strong> in Home Assistant Labs. Choose <strong>Ask Home Assistant</strong> and <strong>Verify wake word with Home Assistant</strong> on the Muse. Save, check for the ready message and hold VOL for 3 seconds. A local trigger sends up to 1.5 seconds of preceding audio along with your request.</p>
         <img loading="lazy" src="muse/b31/verify.png" alt="B31 example with Home Assistant verification ready">
-        <p><a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/muse-b-56/edition/recovery/B31.md#examples-for-home-assistant">Copy automation examples ↗</a></p>
+        <p><a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/muse-b-57/edition/recovery/B31.md#examples-for-home-assistant">Copy automation examples ↗</a></p>
       </details>
       <details><summary>Ask Home Assistant to play a station</summary>
         <p>Connect a microphone. Start normally, choose Open settings over USB and go to System → Services → Home Assistant → Enable / show key. Pair ESPHome in Home Assistant. Pair Sendspin separately in Music Assistant.</p>
         <p>Hold the lower dial until MIC ON, speak and release. Try “What time is it?” first. Use the guide to set up a station shortcut.</p>
-        <p><a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/muse-b-56/edition/recovery/VOICE.md" target="_blank" rel="noopener">Illustrated setup</a></p>
+        <p><a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/muse-b-57/edition/recovery/VOICE.md" target="_blank" rel="noopener">Illustrated setup</a></p>
         <img loading="lazy" src="muse/voice-dial.svg" alt="Hold the lower station dial to speak, release to send and tap CHECK to cancel">
       </details>
       <details><summary>Set up AirPlay 2 or Music Assistant</summary><p>Under System → Services, enable a service, save and restart. For Sendspin, use Show pairing token and enter it in Music Assistant. Keep the token private.</p><img loading="lazy" src="muse/services.png" alt="Services and pairing settings"></details>
-      <details><summary>Adjust the sound</summary><p>Under System → Audio, adjust the ten EQ bands in dB. <span class="only-b56">Balanced is the speaker default. Select Balanced, Warm or Speech to load a curve. Drag a point or use the ± controls for 1 dB steps. Select <strong>Save sound settings</strong> to apply. <a href="muse/b45/compare.html" target="_blank" rel="noopener">Compare measured profiles ↗</a></span> Try loudness compensation at low volume and save.</p><img loading="lazy" id="soundPreview" src="muse/b45/sound.png" alt="Equalizer and loudness controls"></details>
+      <details><summary>Adjust the sound</summary><p>Under System → Audio, adjust the ten EQ bands in dB. <span class="only-b57">Balanced is the speaker default. Select Balanced, Warm or Speech to load a curve. Drag a point or use the ± controls for 1 dB steps. Select <strong>Save sound settings</strong> to apply. <a href="muse/b45/compare.html" target="_blank" rel="noopener">Compare measured profiles ↗</a></span> Try loudness compensation at low volume and save.</p><img loading="lazy" id="soundPreview" src="muse/b45/sound.png" alt="Equalizer and loudness controls"></details>
       <footer><a id="fullGuide" href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/codex/muse-radio-recovery-b/README.md">Full guide on GitHub ↗</a><a href="https://raspiaudio.com/product/muse-radio/">Muse Radio product page ↗</a><a href="https://raspiaudio.com/">All RaspiAudio products ↗</a></footer>
     </section>
   </main>
