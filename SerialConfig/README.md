@@ -12,6 +12,14 @@ Run `node --test test-mncast-install.mjs` to check the B67 assets, offsets, sett
 
 Run `node test-wrover.cjs path/to/wrover/portal/PortalPage.h` with playwright-core and Chrome installed to test the selector and settings bridge using the actual firmware page and simulated Web Serial frames.
 
+## Muse Luxe B65
+
+[Connect a Luxe](https://apps.raspiaudio.com/SerialConfig/?device=muse-luxe) with a USB data cable and select its CP210x port. Open settings over USB with the speaker running normally. For an existing Luxe unified installation, leave First install unchecked. A first installation from another firmware resets saved settings.
+
+The Luxe installer checks the classic ESP32 chip and Recovery, verifies downloads before writing and checks each region after writing. Run `node test-luxe-install.mjs` to test the layout and `node test-luxe.cjs /path/to/PortalPage.h` with playwright-core and Chrome to test the serial configurator.
+
+## Muse Radio and MnCast S31
+
 [Get to know your Muse](../MuseRadio/SqueezeliteEdition/b64-guide.html) · [Button animations](../MuseRadio/SqueezeliteEdition/buttons/index.html) · [B62 illustrated user guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/muse-b-62/edition/docs/guide/b62)
 
 Use Chrome or Edge on a desktop computer. Connect the radio with a USB data cable and open the configurator over HTTPS or localhost.

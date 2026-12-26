@@ -235,7 +235,7 @@
     <p class="button-row" align="center">
       <esp-web-install-button class="upload-button"></esp-web-install-button>
       <a id="s31-install-link" href="./S31/Squeezelite/" hidden>Install S31 - Squeezelite (experimental) →</a>
-      <a id="usb-config-link" href="./SerialConfig/">USB configurator for MnCast WROVER, MnCast S31 and Muse Radio S3</a>
+      <a id="usb-config-link" href="./SerialConfig/">USB configurator for Muse Luxe, MnCast WROVER, MnCast S31 and Muse Radio S3</a>
     </p>
     <!-- ESP Web Tools Script -->
     <script
@@ -256,6 +256,12 @@
             html: "./Luxe/Luxe.html",
             image: "./Luxe/Luxe.png",
             applications: {
+              Unified: {
+                label: "Muse Luxe unified firmware · B65",
+                html: "./Luxe/Unified.html",
+                github: "https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/wrover-b65/edition/wrover/LUXE.md",
+                installUrl: "./SerialConfig/?device=muse-luxe",
+              },
               Bluetooth: {
                 html: "./Luxe/Bluetooth/Bluetooth.html",
                 github: "https://github.com/RASPIAUDIO/esp32-bluetooth-speaker",
@@ -690,7 +696,7 @@
           const application = devices[selectedDevice]?.applications[selectedApplication];
           const muse = selectedDevice === "MuseRadio";
           const usbLink = document.getElementById("usb-config-link");
-          usbLink.hidden = muse;
+          usbLink.hidden = muse || (selectedDevice === "Luxe" && Boolean(application?.installUrl));
           externalInstallLink.hidden = !application?.installUrl;
           if (muse && application?.installUrl) {
             applicationDescription.before(externalInstallLink);
@@ -702,7 +708,7 @@
             installButton.style.visibility = "hidden";
             installButton.removeAttribute("manifest");
             externalInstallLink.href = application.installUrl;
-            externalInstallLink.textContent = muse && !application.legacy
+            externalInstallLink.textContent = (muse || selectedDevice === "Luxe") && !application.legacy
               ? "Install or configure over USB →"
               : `Open ${application.label} installer`;
             return;

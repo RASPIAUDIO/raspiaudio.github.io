@@ -1,6 +1,7 @@
-import { SerialSettings } from "./transport.js?v=mncast-b67-1";
+import { SerialSettings } from "./transport.js?v=wrover-l65-m67-1";
 
 const profiles = {
+  "muse-luxe": {title:"Muse Luxe · ESP32-WROVER", page:"/"},
   "mangacast-wrover": {title: "MnCast · ESP32-WROVER", page: "/"},
   "mncast-s31": {title: "MnCast · Squeezelite ESP32-S31", manifest: "./firmware/s31/manifest.json", page: "/"},
   "muse-s3": {title: "Muse Radio · ESP32-S3", page: "/system"},
@@ -108,7 +109,7 @@ ui.wifi.addEventListener("click", async () => {
   if (flashing || link) return;
   let port;
   let opening = false, opened = false;
-  ui.wifi.disabled = ui.connect.disabled = ui.museFlash.disabled = ui.device.disabled = true;
+  ui.wifi.disabled = ui.connect.disabled = ui.museFlash.disabled = ui.luxeFlash.disabled = ui.device.disabled = true;
   ui.legacy.hidden = true;
   try {
     port = await choosePort();
@@ -130,17 +131,23 @@ ui.wifi.addEventListener("click", async () => {
   } finally {
     if (opened) await port.close().catch(() => {});
     ui.wifi.disabled = ui.connect.disabled = ui.museFlash.disabled = ui.device.disabled = false;
+    ui.luxeFlash.disabled = !navigator.serial;
     ui.legacy.hidden = !profiles[ui.device.value].manifest;
   }
 });
 
 function updateInstaller() {
+  const luxe = ui.device.value === "muse-luxe";
+  ui.luxeInstall.hidden = !luxe;
+  ui.luxeHelp.hidden = !luxe || Boolean(link);
+  ui.luxeFlash.disabled = !luxe || !navigator.serial || flashing || Boolean(link);
+  if (!luxe) ui.luxeFresh.checked = false;
   const muse = ui.device.value === "muse-s3";
   const mncast = ui.device.value === "mangacast-wrover";
   ui.wroverHelp.hidden = !mncast;
   ui.mnSettings.hidden = !mncast || Boolean(link);
   ui.mnFlash.disabled = !mncast || !navigator.serial || flashing || Boolean(link);
-  ui.wifi.hidden = mncast || Boolean(link);
+  ui.wifi.hidden = luxe || mncast || Boolean(link);
   if (!mncast) {
     ui.mnErase.checked = false;
     ui.mnMessage.textContent = "";
@@ -155,16 +162,16 @@ function updateInstaller() {
   ui.intro.hidden = !muse || Boolean(link);
   ui.picker.hidden = directMuse && muse;
   ui.flashCard.hidden = Boolean(link);
-  ui.flashTitle.textContent = muse ? "Install firmware · " + versionLabel : mncast ? "MnCast unified firmware · B67" : "Firmware";
+  ui.flashTitle.textContent = muse ? "Install firmware · " + versionLabel : mncast ? "MnCast unified firmware · B67" : luxe ? "Muse Luxe · B65" : "Firmware";
   ui.museInstall.hidden = !muse;
   showBootDemo(muse && !link);
   ui.museLmsNotice.hidden = !muse || restore;
-  ui.legacy.hidden = ui.installHelp.hidden = muse || mncast;
+  ui.legacy.hidden = ui.installHelp.hidden = muse || mncast || luxe;
   ui.settingsHelp.hidden = !muse || Boolean(link);
-  ui.portHelp.hidden = muse || mncast;
+  ui.portHelp.hidden = muse || mncast || luxe;
   ui.otherVersion.hidden = !restore || flashing;
   ui.museFlash.disabled = !navigator.serial || flashing;
-  if (mncast) {
+  if (mncast || luxe) {
     ui.installer.removeAttribute("manifest");
   } else if (!muse) {
     ui.installer.manifest = profiles[ui.device.value].manifest;
@@ -195,7 +202,7 @@ function preventClose(event) {
   event.returnValue = "";
 }
 
-window.addEventListener("pageshow", () => { if (!flashing) ui.mnErase.checked = false; });
+window.addEventListener("pageshow", () => { if (!flashing) ui.mnErase.checked = ui.luxeFresh.checked = false; });
 ui.mnFlash.addEventListener("click", async () => {
   if (flashing || link || ui.device.value !== "mangacast-wrover") return;
   const erase = ui.mnErase.checked;
@@ -390,7 +397,7 @@ ui.connect.addEventListener("click", async () => {
   try {
     const port = await choosePort();
     link = serial;
-    await serial.open(port, ui.device.value !== "mangacast-wrover");
+    await serial.open(port, !["mangacast-wrover", "muse-luxe"].includes(ui.device.value));
     opened = true;
     ui.installer.hidden = ui.wifi.hidden = ui.intro.hidden = ui.settingsHelp.hidden = true;
     ui.disconnect.hidden = false;
@@ -400,10 +407,14 @@ ui.connect.addEventListener("click", async () => {
         const detected = await serial.identify();
         if (detected === "esp32-wrover") {
           const reply = await serial.request("GET", "/status.json");
-          if (reply.status !== 200 || JSON.parse(reply.body).board !== "mangacast-wrover")
-            throw new RangeError("This WROVER player is not a MnCast. Select the matching device.");
-          profile = "mangacast-wrover";
-        } else if (detected !== "mangacast-wrover" && Object.hasOwn(profiles, detected)) profile = detected;
+          const selected = ui.device.value;
+          const expected = selected === "muse-luxe" ? "Muse Luxe" : "MnCast";
+          if (!["muse-luxe", "mangacast-wrover"].includes(selected))
+            throw new RangeError("Choose Muse Luxe or MnCast WROVER before connecting.");
+          if (reply.status !== 200 || JSON.parse(reply.body).board !== selected)
+            throw new RangeError("This WROVER player is not a " + expected + ". Select the matching device.");
+          profile = selected;
+        } else if (detected !== "muse-luxe" && detected !== "mangacast-wrover" && Object.hasOwn(profiles, detected)) profile = detected;
       } catch (error) {
         if (error instanceof RangeError) throw error;
         if (attempt === 3) throw new Error("This firmware did not answer the USB settings probe. Install the matching configurator preview and reconnect.");
@@ -429,7 +440,36 @@ if (directMuse) {
   ui.device.value = "muse-s3";
 } else if (new URLSearchParams(location.search).get("device") === "mangacast-wrover") {
   ui.device.value = "mangacast-wrover";
+} else if (new URLSearchParams(location.search).get("device") === "muse-luxe") {
+  ui.device.value = "muse-luxe";
 }
+ui.luxeFlash.addEventListener("click", async () => {
+  if (link || flashing || ui.device.value !== "muse-luxe") return;
+  const fresh = ui.luxeFresh.checked;
+  if (fresh && !confirm("Confirm this is a Muse Luxe. Replace existing firmware and clear all settings on this speaker?")) return;
+  flashing = true;
+  ui.device.disabled = ui.luxeFlash.disabled = ui.luxeFresh.disabled = ui.wifi.disabled = ui.connect.disabled = true;
+  const show = (msg, pct) => {
+    ui.luxeResult.hidden = false;
+    ui.luxeResult.textContent = msg;
+    ui.luxeProgress.hidden = pct == null;
+    if (pct != null) ui.luxeProgress.value = pct;
+  };
+  window.addEventListener("beforeunload", preventClose);
+  try {
+    const port = await choosePort();
+    show("Checking the Luxe and the firmware…");
+    const {flashLuxe} = await import("./luxe-install.mjs?v=b65-1");
+    show(await flashLuxe(port, fresh, show));
+  } catch (e) {
+    show(e.name === "NotFoundError" ? "No port selected." : e.message);
+  } finally {
+    window.removeEventListener("beforeunload", preventClose);
+    flashing = ui.luxeFresh.checked = false;
+    ui.device.disabled = ui.luxeFlash.disabled = ui.luxeFresh.disabled = ui.connect.disabled = false;
+    updateInstaller();
+  }
+});
 ui.device.addEventListener("change", () => {
   ui.eraseAll.checked = false;
   ui.flashStatus.hidden = true;
@@ -472,14 +512,19 @@ window.addEventListener("message", async event => {
         ? await directory(msg.path) : await request(msg.method.toUpperCase(), msg.path, msg.body, msg.contentType);
     }
     catch (error) { response.error = error.message; }
-    if (msg.channel === activeChannel && msg.path === "/api/system" && currentPage === "/system") {
+    const luxeStatus = profile === "muse-luxe" && msg.path === "/status.json";
+    if (msg.channel === activeChannel && (luxeStatus || (msg.path === "/api/system" && currentPage === "/system"))) {
       let ip;
-      try { ip = JSON.parse(response.value?.body).lms?.ip; } catch { /* No network status yet. */ }
+      try {
+        const info = JSON.parse(response.value?.body);
+        ip = luxeStatus ? (info.network?.connected && info.network.ip) : info.lms?.ip;
+      } catch { /* No network status yet. */ }
       const valid = typeof ip === "string" && ip.split(".").length === 4 &&
         ip.split(".").every(o => String(Number(o)) === o && Number.isInteger(+o) && +o >= 0 && +o < 256) &&
         /^(10[.]|192[.]168[.]|172[.](1[6-9]|2[0-9]|3[01])[.])/.test(ip);
       ui.advancedWifi.hidden = !valid;
-      if (valid) ui.advancedWifi.href = "http://" + ip + "/advanced";
+      ui.advancedWifi.textContent = luxeStatus ? "Open Wi-Fi settings ↗" : "Advanced Wi-Fi settings ↗";
+      if (valid) ui.advancedWifi.href = "http://" + ip + (luxeStatus ? "/" : "/advanced");
     }
     if (msg.channel === activeChannel) event.source.postMessage(response, "*");
   } else if (msg?.type === "serial-settings-page") {
