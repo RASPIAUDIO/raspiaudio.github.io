@@ -1,6 +1,7 @@
-import { SerialSettings } from "./transport.js";
+import { SerialSettings } from "./transport.js?v=mncast-b67-1";
 
 const profiles = {
+  "mangacast-wrover": {title: "MnCast · ESP32-WROVER", page: "/"},
   "mncast-s31": {title: "MnCast · Squeezelite ESP32-S31", manifest: "./firmware/s31/manifest.json", page: "/"},
   "muse-s3": {title: "Muse Radio · ESP32-S3", page: "/system"},
 };
@@ -129,12 +130,22 @@ ui.wifi.addEventListener("click", async () => {
   } finally {
     if (opened) await port.close().catch(() => {});
     ui.wifi.disabled = ui.connect.disabled = ui.museFlash.disabled = ui.device.disabled = false;
-    ui.legacy.hidden = ui.device.value === "muse-s3";
+    ui.legacy.hidden = !profiles[ui.device.value].manifest;
   }
 });
 
 function updateInstaller() {
   const muse = ui.device.value === "muse-s3";
+  const mncast = ui.device.value === "mangacast-wrover";
+  ui.wroverHelp.hidden = !mncast;
+  ui.mnSettings.hidden = !mncast || Boolean(link);
+  ui.mnFlash.disabled = !mncast || !navigator.serial || flashing || Boolean(link);
+  ui.wifi.hidden = mncast || Boolean(link);
+  if (!mncast) {
+    ui.mnErase.checked = false;
+    ui.mnMessage.textContent = "";
+    ui.mnProgress.hidden = true;
+  }
   ui.linuxPorts.hidden = !linuxMuse() || Boolean(link);
   ui.wifi.disabled = !navigator.serial;
   document.body.classList.toggle("muse", muse);
@@ -144,16 +155,18 @@ function updateInstaller() {
   ui.intro.hidden = !muse || Boolean(link);
   ui.picker.hidden = directMuse && muse;
   ui.flashCard.hidden = Boolean(link);
-  ui.flashTitle.textContent = muse ? "Install firmware · " + versionLabel : "Firmware";
+  ui.flashTitle.textContent = muse ? "Install firmware · " + versionLabel : mncast ? "MnCast unified firmware · B67" : "Firmware";
   ui.museInstall.hidden = !muse;
   showBootDemo(muse && !link);
   ui.museLmsNotice.hidden = !muse || restore;
-  ui.legacy.hidden = ui.installHelp.hidden = muse;
+  ui.legacy.hidden = ui.installHelp.hidden = muse || mncast;
   ui.settingsHelp.hidden = !muse || Boolean(link);
-  ui.portHelp.hidden = muse;
+  ui.portHelp.hidden = muse || mncast;
   ui.otherVersion.hidden = !restore || flashing;
   ui.museFlash.disabled = !navigator.serial || flashing;
-  if (!muse) {
+  if (mncast) {
+    ui.installer.removeAttribute("manifest");
+  } else if (!muse) {
     ui.installer.manifest = profiles[ui.device.value].manifest;
     ui.installer.setAttribute("manifest", ui.installer.manifest);
   }
@@ -181,6 +194,35 @@ function preventClose(event) {
   event.preventDefault();
   event.returnValue = "";
 }
+
+window.addEventListener("pageshow", () => { if (!flashing) ui.mnErase.checked = false; });
+ui.mnFlash.addEventListener("click", async () => {
+  if (flashing || link || ui.device.value !== "mangacast-wrover") return;
+  const erase = ui.mnErase.checked;
+  flashing = true;
+  ui.mnFlash.disabled = ui.mnErase.disabled = ui.connect.disabled = ui.device.disabled = true;
+  function show(message, pct) {
+    ui.mnMessage.textContent = message;
+    ui.mnProgress.hidden = pct == null;
+    ui.mnProgress.value = pct || 0;
+  }
+  try {
+    show("Select the MnCast serial port.");
+    const port = await navigator.serial.requestPort();
+    const warning = erase ? "ERASE ALL settings, Wi-Fi and presets permanently and install B67?" : "Install B67 while keeping recognized settings?";
+    if (!confirm("Confirm that the selected port belongs to the original MnCast WROVER, 4 MB. Other models can use the same USB adapter. " + warning)) {
+      show("Cancelled. Nothing written.");
+      return;
+    }
+    const {flashMnCast} = await import("./mncast-install.mjs?v=b67");
+    show(await flashMnCast(port,erase,show),100);
+  } catch (e) {
+    show(e.name === "NotFoundError" ? "No port selected. Nothing written." : e.message);
+  } finally {
+    flashing = ui.mnErase.checked = ui.mnErase.disabled = ui.connect.disabled = ui.device.disabled = false;
+    updateInstaller();
+  }
+});
 
 ui.museFlash.addEventListener("click", async () => {
   if (flashing || link || ui.device.value !== "muse-s3") return;
@@ -348,7 +390,7 @@ ui.connect.addEventListener("click", async () => {
   try {
     const port = await choosePort();
     link = serial;
-    await serial.open(port);
+    await serial.open(port, ui.device.value !== "mangacast-wrover");
     opened = true;
     ui.installer.hidden = ui.wifi.hidden = ui.intro.hidden = ui.settingsHelp.hidden = true;
     ui.disconnect.hidden = false;
@@ -356,8 +398,14 @@ ui.connect.addEventListener("click", async () => {
     for (let attempt = 0; attempt < 4 && !profile; attempt++) {
       try {
         const detected = await serial.identify();
-        if (Object.hasOwn(profiles, detected)) profile = detected;
+        if (detected === "esp32-wrover") {
+          const reply = await serial.request("GET", "/status.json");
+          if (reply.status !== 200 || JSON.parse(reply.body).board !== "mangacast-wrover")
+            throw new RangeError("This WROVER player is not a MnCast. Select the matching device.");
+          profile = "mangacast-wrover";
+        } else if (detected !== "mangacast-wrover" && Object.hasOwn(profiles, detected)) profile = detected;
       } catch (error) {
+        if (error instanceof RangeError) throw error;
         if (attempt === 3) throw new Error("This firmware did not answer the USB settings probe. Install the matching configurator preview and reconnect.");
       }
       if (link !== serial) return;
@@ -379,6 +427,8 @@ ui.connect.addEventListener("click", async () => {
 ui.disconnect.addEventListener("click", () => disconnect());
 if (directMuse) {
   ui.device.value = "muse-s3";
+} else if (new URLSearchParams(location.search).get("device") === "mangacast-wrover") {
+  ui.device.value = "mangacast-wrover";
 }
 ui.device.addEventListener("change", () => {
   ui.eraseAll.checked = false;

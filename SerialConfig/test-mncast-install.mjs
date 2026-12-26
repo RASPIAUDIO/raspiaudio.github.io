@@ -1,0 +1,65 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {install} from './mncast-install.mjs';
+import {files, recoveries} from './mncast-files.mjs';
+
+const read = f => readFileSync(new URL('./firmware/mncast-b67/'+f.name,import.meta.url));
+const get = async url => new Response(readFileSync(url));
+const digest = data => createHash("md5").update(data).digest("hex");
+function board(mode) {
+  const b = Buffer.alloc(4194304,255);
+  if(mode==='legacy') b[0x1000]=0xe9;
+  if(mode==='current'|| mode==='old') {
+    for(const f of files) read(f).copy(b,f.address);
+    b.fill(60,0x9000,0xd000);
+    if(mode==='old') { b[0x10000]=0; b[0xc0000]=0; }
+  }
+  let prior = mode==='old';
+  return {chip:{CHIP_NAME:'ESP32'},IS_STUB:true, detectFlashSize:async()=>'4MB', readReg:async()=>0,
+    b, writes:[], async eraseFlash(){this.writes.push(-1);b.fill(255)},
+    async flashMd5sum(a,n){
+      if(prior && a===65536 && n===recoveries[1].size) return recoveries[1].md5;
+      return digest(b.subarray(a,a+n));
+    },
+    async writeFlash({fileArray,eraseAll,reportProgress}){
+      assert(!eraseAll);
+      const [{data,address:a}]=fileArray;
+      if(a===65536)prior=false;
+      assert(a>=0xd000 || a+data.length<=0x9000);
+      b.fill(255,a,a+4096*Math.ceil(data.length/4096));
+      b.set(data,a); this.writes.push(a); reportProgress(0,data.length,data.length);
+    }};
+}
+const run=(l,erase=false,download=get)=>install(l,erase,()=>{},download);
+test("factory B67, empty NVS, correct flash offsets",async()=>{
+  const l=board();await run(l);
+  assert.deepEqual(l.writes.sort((a,b)=>a-b),[4096,32768,53248,65536,786432]);
+  assert(l.b.subarray(0x9000,0xd000).every(x=>x===255));
+  assert.equal(l.b.readUInt32LE(0xd000),1);
+});
+test("recognized private Recovery upgrade preserves all settings", async()=>{
+  const l=board("old");await run(l);assert.deepEqual(l.writes.sort((a,b)=>a-b),[65536,786432]);
+  assert(l.b.subarray(0x9000,0xd000).every(x=>x===60));
+});
+test("same public firmware, no redundant writes",async()=>{
+  const l=board("current");await run(l);assert.deepEqual(l.writes,[]);
+});
+test("legacy layout requires explicit erase",async()=>{
+  const l=board("legacy");await assert.rejects(run(l),/Unknown layout/);
+  assert.deepEqual(l.writes,[]);await run(l,true);assert.equal(l.writes[0],-1);
+});
+test("reject other models, protected chips and corrupt downloads before erase",async()=>{
+  for(const patch of [{chip:{CHIP_NAME:'ESP32-S3'}},{secureDownloadMode:true},{readReg:async()=>0x10},{readReg:async()=>0x100000},{IS_STUB:false},{detectFlashSize:async()=>'8MB'}]){
+    const l=Object.assign(board(),patch);await assert.rejects(run(l,true));assert.deepEqual(l.writes,[]);
+  }
+  const l=board('current');l.b[65536]=0;await assert.rejects(run(l,true),/Unrecognized Recovery/);assert.deepEqual(l.writes,[]);
+  const m=board('legacy');await assert.rejects(run(m,true,async u=>u.pathname.endsWith('wrover.bin')?new Response('bad'):get(u)),/Invalid download/);
+  assert.deepEqual(m.writes,[]);
+});
+test("check NVS independently after programming",async()=>{
+  const l=board("old");const write=l.writeFlash.bind(l);
+  l.writeFlash=async arg=>{await write(arg);l.b[0x9000]=0};
+  await assert.rejects(run(l),/Settings verification failed/);
+});

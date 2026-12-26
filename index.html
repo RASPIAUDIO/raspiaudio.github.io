@@ -235,7 +235,7 @@
     <p class="button-row" align="center">
       <esp-web-install-button class="upload-button"></esp-web-install-button>
       <a id="s31-install-link" href="./S31/Squeezelite/" hidden>Install S31 - Squeezelite (experimental) →</a>
-      <a id="usb-config-link" href="./SerialConfig/">USB configurator for MnCast S31 and Muse Radio S3</a>
+      <a id="usb-config-link" href="./SerialConfig/">USB configurator for MnCast WROVER, MnCast S31 and Muse Radio S3</a>
     </p>
     <!-- ESP Web Tools Script -->
     <script
@@ -282,6 +282,13 @@
             html: "./Mncast/Mncast.html",
             image: "./Mncast/Mncast.png",
             applications: {
+              Unified: {
+                label: "MnCast unified firmware · B67",
+                html: "./Mncast/Unified/Unified.html",
+                github: "https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/release/mncast-wrover",
+                installUrl: "./SerialConfig/?device=mangacast-wrover",
+                hasGuideLink: true,
+              },
               Bluetooth: {
                 html: "./Mncast/Bluetooth/Bluetooth.html",
                 github: "https://github.com/RASPIAUDIO/esp32-bluetooth-speaker",

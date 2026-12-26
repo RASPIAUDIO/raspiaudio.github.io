@@ -108,13 +108,13 @@ export class SerialSettings {
   sequence = 0;
   queue = Promise.resolve();
 
-  async open(port) {
+  async open(port, nativeUsb = true) {
     this.port = port;
     await port.open({baudRate: 115200, bufferSize: 16384});
     this.reader = port.readable.getReader();
     this.writer = port.writable.getWriter();
     this.reading = this.read();
-    await port.setSignals({dataTerminalReady: true, requestToSend: false});
+    await port.setSignals({dataTerminalReady: nativeUsb, requestToSend: false});
   }
 
   async read() {
