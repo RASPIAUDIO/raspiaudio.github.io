@@ -2,13 +2,13 @@
 
 ### MnCast · ESP32-WROVER
 
-Open [MnCast settings](./?device=mangacast-wrover) in desktop Chrome or Edge. Start the player normally, connect its USB data cable and select **Open settings over USB**. Choose its serial port. Choose **Install MnCast B67** for the public player and signed update support. Keep **Erase all** off to preserve recognized settings. First installs over an unknown layout require a backup and explicit full erase. The S31 installer is for a different processor.
+Open [MnCast settings](./?device=mangacast-wrover) in desktop Chrome or Edge. Start the player normally, connect its USB data cable and select **Open settings over USB**. Choose its serial port. Choose **Install MnCast B68** for the public player and signed update support. Keep **Erase all** off to preserve recognized settings. First installs over an unknown layout require a backup and explicit full erase. The S31 installer is for a different processor.
 
 On B66 or later, **Now playing → Status LED** controls brightness from 0 (off) to 100%. The default is 10%. The same saved value is available over Wi-Fi. Expand **LED colors** for the source and status legend. Disconnect before opening another serial application.
 
 In **Firmware update**, choose **Check GitHub**, review the offered version and confirm it. The player needs Wi-Fi even when the controls are open over USB.
 
-Run `node --test test-mncast-install.mjs` to check the B67 assets, offsets, settings preservation and refusal paths. The test uses simulated flash and real download bytes.
+Run `node --test test-mncast-install.mjs` to check the B68 assets, offsets, settings preservation and refusal paths. The test uses simulated flash and real download bytes.
 
 Run `node test-wrover.cjs path/to/wrover/portal/PortalPage.h` with playwright-core and Chrome installed to test the selector and settings bridge using the actual firmware page and simulated Web Serial frames.
 

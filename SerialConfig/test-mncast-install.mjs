@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {install} from './mncast-install.mjs';
 import {files, recoveries} from './mncast-files.mjs';
 
-const read = f => readFileSync(new URL('./firmware/mncast-b67/'+f.name,import.meta.url));
+const read = f => readFileSync(new URL('./firmware/mncast-b68/'+f.name,import.meta.url));
 const get = async url => new Response(readFileSync(url));
 const digest = data => createHash("md5").update(data).digest("hex");
 function board(mode) {
@@ -33,7 +33,7 @@ function board(mode) {
     }};
 }
 const run=(l,erase=false,download=get)=>install(l,erase,()=>{},download);
-test("factory B67, empty NVS, correct flash offsets",async()=>{
+test("factory B68, empty NVS, correct flash offsets",async()=>{
   const l=board();await run(l);
   assert.deepEqual(l.writes.sort((a,b)=>a-b),[4096,32768,53248,65536,786432]);
   assert(l.b.subarray(0x9000,0xd000).every(x=>x===255));
@@ -42,6 +42,15 @@ test("factory B67, empty NVS, correct flash offsets",async()=>{
 test("recognized private Recovery upgrade preserves all settings", async()=>{
   const l=board("old");await run(l);assert.deepEqual(l.writes.sort((a,b)=>a-b),[65536,786432]);
   assert(l.b.subarray(0x9000,0xd000).every(x=>x===60));
+});
+test("B67 to B68 writes only the player and preserves the entire settings partition", async()=>{
+  const l = board("current");
+  const old = readFileSync(new URL("./firmware/mncast-b67/mangacast-wrover.bin",import.meta.url));
+  old.copy(l.b,0xc0000);
+  const prefix = Buffer.from(l.b.subarray(0,0xc0000));
+  await run(l);
+  assert.deepEqual(l.writes,[0xc0000]);
+  assert.deepEqual(l.b.subarray(0,0xc0000),prefix);
 });
 test("same public firmware, no redundant writes",async()=>{
   const l=board("current");await run(l);assert.deepEqual(l.writes,[]);

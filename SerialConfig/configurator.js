@@ -1,4 +1,4 @@
-import { SerialSettings } from "./transport.js?v=wrover-l65-m67-1";
+import { SerialSettings } from "./transport.js?v=wrover-l65-m68-1";
 
 const profiles = {
   "muse-luxe": {title:"Muse Luxe · ESP32-WROVER", page:"/"},
@@ -162,7 +162,7 @@ function updateInstaller() {
   ui.intro.hidden = !muse || Boolean(link);
   ui.picker.hidden = directMuse && muse;
   ui.flashCard.hidden = Boolean(link);
-  ui.flashTitle.textContent = muse ? "Install firmware · " + versionLabel : mncast ? "MnCast unified firmware · B67" : luxe ? "Muse Luxe · B65" : "Firmware";
+  ui.flashTitle.textContent = muse ? "Install firmware · " + versionLabel : mncast ? "MnCast unified firmware · B68" : luxe ? "Muse Luxe · B65" : "Firmware";
   ui.museInstall.hidden = !muse;
   showBootDemo(muse && !link);
   ui.museLmsNotice.hidden = !muse || restore;
@@ -216,12 +216,12 @@ ui.mnFlash.addEventListener("click", async () => {
   try {
     show("Select the MnCast serial port.");
     const port = await navigator.serial.requestPort();
-    const warning = erase ? "ERASE ALL settings, Wi-Fi and presets permanently and install B67?" : "Install B67 while keeping recognized settings?";
+    const warning = erase ? "ERASE ALL settings, Wi-Fi and presets permanently and install B68?" : "Install B68 while keeping recognized settings?";
     if (!confirm("Confirm that the selected port belongs to the original MnCast WROVER, 4 MB. Other models can use the same USB adapter. " + warning)) {
       show("Cancelled. Nothing written.");
       return;
     }
-    const {flashMnCast} = await import("./mncast-install.mjs?v=b67");
+    const {flashMnCast} = await import("./mncast-install.mjs?v=b68");
     show(await flashMnCast(port,erase,show),100);
   } catch (e) {
     show(e.name === "NotFoundError" ? "No port selected. Nothing written." : e.message);

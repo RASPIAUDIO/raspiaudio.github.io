@@ -15,7 +15,7 @@ async function run(){
  });
  await page.addInitScript(({html})=>{
   const enc=new TextEncoder(), dec=new TextDecoder();
-  const status=window.deviceState={board:"mangacast-wrover",model:"MnCast",firmware:"2.0-squeezelite-b67-wrover",network:{connected:true,ip:"192.0.2.10"},led:10,optical:false,optical_active:false,audio:{source:"radio",volume:36,station:"FIP",preset:0,profile:0,stopped:false},presets:[{name:"FIP",url:"https://example.org/fip"}],lms:{enabled:true,connected:true},update:{state:"idle",version:66}};
+  const status=window.deviceState={board:"mangacast-wrover",model:"MnCast",firmware:"2.0-squeezelite-b68-wrover",network:{connected:true,ip:"192.0.2.10"},led:10,optical:false,optical_active:false,audio:{source:"radio",volume:36,station:"FIP",preset:0,profile:0,stopped:false},presets:[{name:"FIP",url:"https://example.org/fip"}],lms:{enabled:true,connected:true},update:{state:"idle",version:68}};
   Object.defineProperty(navigator,'serial',{value:{addEventListener(){},requestPort:async()=>{
     let ctrl,route,body;
     return {open:async()=>{},close:async()=>{},setSignals:async signals=>window.signals=signals,
