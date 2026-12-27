@@ -2,9 +2,11 @@
 
 ### MnCast · ESP32-WROVER
 
-Open [MnCast settings](./?device=mangacast-wrover) in desktop Chrome or Edge. Start the player normally, connect its USB data cable and select **Open settings over USB**. Choose its serial port. Choose **Install MnCast B70** for the public player and signed update support. Keep **Erase all** off to preserve recognized settings. First installs over an unknown layout require a backup and explicit full erase. The S31 installer is for a different processor.
+Open [MnCast settings](./?device=mangacast-wrover) in desktop Chrome or Edge. Start the player normally, connect its USB data cable and select **Open settings over USB**. Choose its serial port. Choose **Install MnCast B72** for the public player and signed update support. Keep **Erase all** off to preserve recognized settings. First installs over an unknown layout require a backup and explicit full erase. The S31 installer is for a different processor.
 
-B70 enables Bluetooth pairing automatically. Choose the **MnCast-XXXX** name on your phone or computer. Use **Bluetooth audio → Show name on display** to see it again. When a stream stops, the station returns at its own volume. A resumed stream on the same connection uses its previous Bluetooth volume.
+B72 improves AirPlay 2 in Music Assistant’s Automatic mode and refreshes the spectrum independently of the web interface. When AirPlay is playing, you can connect over Bluetooth without interrupting it. Start audio on the phone to switch. Stopping Bluetooth returns to the local station. Start AirPlay again to resume it.
+
+Bluetooth pairing is on by default. Choose the **MnCast-XXXX** name on your phone or computer. Use **Bluetooth audio → Show name on display** to see it again. When a stream stops, the station returns at its own volume. A resumed stream on the same connection uses its previous Bluetooth volume.
 
 Nearby devices can connect without a PIN while the input is free. To restrict discovery, clear **Allow pairing automatically**. This choice survives a restart. Choose **Pair for 2 minutes** when you want to connect. Use **Disconnect** to end an active connection.
 
@@ -14,7 +16,7 @@ On B66 or later, **Now playing → Status LED** controls brightness from 0 (off)
 
 In **Firmware update**, choose **Check GitHub**, review the offered version and confirm it. The player needs Wi-Fi even when the controls are open over USB.
 
-Run `node --test test-mncast-install.mjs` to check the B70 assets, offsets, settings preservation and refusal paths. The test uses simulated flash and real download bytes.
+Run `node --test test-mncast-install.mjs` to check the B72 assets, offsets, settings preservation and refusal paths. The test uses simulated flash and real download bytes.
 
 Run `node test-wrover.cjs path/to/wrover/portal/PortalPage.h` with playwright-core and Chrome installed to test the selector and settings bridge using the actual firmware page and simulated Web Serial frames.
 
