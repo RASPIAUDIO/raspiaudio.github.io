@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>USB Configurator | RASPIAUDIO</title>
   <script type="module" src="../S31/Squeezelite/web/install-button.js"></script>
-  <script type="module" src="./configurator.js?v=wrover-l65-m68-1"></script>
+  <script type="module" src="./configurator.js?v=wrover-l67-m68-1"></script>
   <style>
     :root{font:16px/1.5 system-ui,sans-serif;color-scheme:dark;--page:#0d1521;--panel:#172435;--line:#354966;--text:#edf5ff;--muted:#b3c5db;--accent:#89d4ff;background:var(--page);color:var(--text)}
     body{margin:0 auto;max-width:1220px;padding:24px clamp(16px,4vw,48px) 36px}header{margin-bottom:20px}a{color:var(--accent)}
@@ -69,11 +69,13 @@
         </div>
         <div id="luxeInstall" hidden>
           <p>For a Muse Luxe with 4 or 8 MB flash. Already installed? Start normally and choose <strong>Open settings over USB</strong>.</p>
-          <p><a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/wrover-b65/edition/wrover/LUXE.md" target="_blank" rel="noopener">User guide ↗</a></p>
-          <details><summary>Install or repair B65</summary>
-            <p>Coming from the private B64 preview? Upgrade over USB once to enable future Wi-Fi updates. Leave <strong>First install</strong> unchecked to preserve recognized B64 or B65 settings. Keep USB connected until verification finishes.</p>
+          <p><strong>Bluetooth audio</strong> · Hold <strong>+ and − for 2 seconds</strong> and select <strong>Muse Luxe-XXXX</strong> on your phone. You can also choose <strong>Pair for 2 minutes</strong> in USB or Wi-Fi settings.</p>
+          <p>Multiroom works as a receiver. If you host a group on this Luxe, keep your current version.</p>
+          <p><a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/luxe-b67/edition/wrover/LUXE.md" target="_blank" rel="noopener">User guide ↗</a></p>
+          <details><summary>Install or repair B67</summary>
+            <p>Coming from the private B64 preview? Upgrade over USB once to enable future Wi-Fi updates. Leave <strong>First install</strong> unchecked to preserve settings on a recognized unified installation. Keep USB connected until verification finishes.</p>
             <label><input id="luxeFresh" type="checkbox" autocomplete="off"> First install on a Muse Luxe. Replace old firmware and reset settings.</label>
-            <p><button id="luxeFlash" disabled>Install Muse Luxe B65</button></p>
+            <p><button id="luxeFlash" disabled>Install Muse Luxe B67</button></p>
             <progress id="luxeProgress" max="100" aria-label="Muse Luxe firmware progress" hidden></progress>
             <p role="status" id="luxeResult" hidden></p>
           </details>

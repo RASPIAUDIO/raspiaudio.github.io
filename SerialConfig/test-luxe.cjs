@@ -15,7 +15,7 @@ async function run(){
  });
  await page.addInitScript(({html})=>{
   const enc=new TextEncoder(), dec=new TextDecoder();
-  const status=window.deviceState={board:"muse-luxe",model:"Muse Luxe",firmware:"2.0-squeezelite-b64-wrover",network:{connected:true,ip:"192.168.1.10"},led:10,audio:{source:"radio",volume:36,station:"FIP",preset:0,profile:0,stopped:false},presets:[{name:"FIP",url:"https://example.org/fip"}],lms:{enabled:true,connected:true},update:{state:"idle",version:64}};
+  const status=window.deviceState={board:"muse-luxe",model:"Muse Luxe",firmware:"2.0-squeezelite-b65-wrover",network:{connected:true,ip:"192.168.1.10"},led:10,audio:{source:"radio",volume:36,station:"FIP",preset:0,profile:0,stopped:false},presets:[{name:"FIP",url:"https://example.org/fip"}],lms:{enabled:true,connected:true},update:{state:"idle",version:65}};
   Object.defineProperty(navigator,'serial',{value:{addEventListener(){},requestPort:async()=>{
     let ctrl,route,body;
     return {open:async()=>{},close:async()=>{},setSignals:async signals=>window.signals=signals,
@@ -36,10 +36,14 @@ async function run(){
       else if(route==='/config.json'&&new URLSearchParams(body).has('led')){
          status.led=Number(new URLSearchParams(body).get('led'));content='{"ok":true}';
       }else if(route==='/config.json' && new URLSearchParams(body).get('action')==='update-check'){
-         status.update={state:'available', latest:65, version:64, bytes:3363408};
+         status.update={state:'available', latest:67, version:65, bytes:3353440};
          content='{"ok":true}';
       }else if(route==='/config.json' && new URLSearchParams(body).get('action')==='update-install'){
          window.approved=new URLSearchParams(body).get('version');
+         content='{"ok":true}';
+      }else if(route==='/config.json' && new URLSearchParams(body).get('action')==='bluetooth'){
+         const pair=new URLSearchParams(body).get('command')==='pair';
+         status.bluetooth={state:pair?'Pairing':'Off',name:'Muse Luxe-1234',connected:false};
          content='{"ok":true}';
       }else throw Error(route);
       const response=enc.encode('HTTP/1.1 200 OK\r\nContent-Type: '+type+'\r\nContent-Length: '+enc.encode(content).length+'\r\n\r\n'+content);
@@ -48,6 +52,10 @@ async function run(){
   }}});
  },{html});
  await page.goto('http://localhost/SerialConfig/index.html?device=muse-luxe');
+ if(process.env.PREVIEW){
+   await page.locator('#luxeInstall summary').click();
+   await page.locator('#luxeInstall').screenshot({path:path.join(process.env.PREVIEW,'luxe-installer.png')});
+ }
  const device=page.locator('#device');
  assert.equal(await device.inputValue(),'muse-luxe');
  assert(!await page.locator('#installer').isVisible());
@@ -76,17 +84,24 @@ async function run(){
  assert(await panel.locator('#pairing').isVisible());
  await panel.locator('#checkUpdate').click();
  await panel.locator('#reviewUpdate').click();
- assert.equal(await panel.locator('#installUpdate').textContent(),'Install B65');
+ assert.equal(await panel.locator('#installUpdate').textContent(),'Install B67');
  await panel.locator('#cancelUpdate').click();
  assert.equal(await page.evaluate(()=>window.approved),undefined);
  await panel.locator('#reviewUpdate').click();
  await panel.locator('#installUpdate').click();
- await page.waitForFunction(()=>window.approved==='65');
+ await page.waitForFunction(()=>window.approved==='67');
+ assert(!await panel.locator('#bt').isVisible());
+ await page.evaluate(()=>{window.deviceState.bluetooth={state:'Off',name:'',connected:false};window.deviceState.firmware='2.0-squeezelite-b67-wrover'});
+ await panel.locator('#btPair').click();
+ await panel.locator('#btState').getByText(/Muse Luxe-1234/).waitFor();
+ if(process.env.PREVIEW)await panel.locator('#bt').screenshot({path:path.join(process.env.PREVIEW,'luxe-bluetooth.png')});
+ await panel.locator('#btClose').click();
+ await panel.locator('#btPair').waitFor();
  await page.click('#disconnect');
  await page.evaluate(()=>window.deviceState.board='mangacast-wrover');await page.click('#connect');
  await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('not a Muse Luxe'));
  assert(!await page.locator('#settings').isVisible());
- console.log("PASS Chrome · WROVER profile, no cross-flash, DTR/RTS low, USB RPC, B65 review/cancel/approve, real device HTML, 0/100, wrong board rejection");
+ console.log("PASS Chrome · WROVER profile, no cross-flash, DTR/RTS low, USB RPC, B67 review/cancel/approve, real device HTML, 0/100, wrong board rejection");
  }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1});

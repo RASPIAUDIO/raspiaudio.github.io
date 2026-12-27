@@ -12,9 +12,11 @@ Run `node --test test-mncast-install.mjs` to check the B68 assets, offsets, sett
 
 Run `node test-wrover.cjs path/to/wrover/portal/PortalPage.h` with playwright-core and Chrome installed to test the selector and settings bridge using the actual firmware page and simulated Web Serial frames.
 
-## Muse Luxe B65
+## Muse Luxe B67
 
 [Connect a Luxe](https://apps.raspiaudio.com/SerialConfig/?device=muse-luxe) with a USB data cable and select its CP210x port. Open settings over USB with the speaker running normally. For an existing Luxe unified installation, leave First install unchecked. A first installation from another firmware resets saved settings.
+
+Hold **+ and − for two seconds** to pair a phone, or open **Bluetooth audio → Pair for 2 minutes** in USB or Wi-Fi settings. Select **Muse Luxe-XXXX** and start playing. Pause to return to the radio. Repeat the button gesture to disconnect. B67 can receive Multiroom streams but cannot host a group. [Luxe guide](https://github.com/RASPIAUDIO/MuseRadio-DEMO/blob/luxe-b67/edition/wrover/LUXE.md)
 
 The Luxe installer checks the classic ESP32 chip and Recovery, verifies downloads before writing and checks each region after writing. Run `node test-luxe-install.mjs` to test the layout and `node test-luxe.cjs /path/to/PortalPage.h` with playwright-core and Chrome to test the serial configurator.
 

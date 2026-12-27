@@ -1,5 +1,5 @@
 // Luxe uses the classic ESP32 and a separate Recovery, not the S3 flash layout.
-import {parts,previous} from "./luxe-assets.mjs";
+import {parts,previous} from "./luxe-assets.mjs?v=b67-1";
 
 export async function inspectLuxe(loader, fresh) {
   const chip = loader.chip;
@@ -22,7 +22,7 @@ export async function inspectLuxe(loader, fresh) {
 }
 
 async function download(part) {
-  const url = new URL("./firmware/luxe/b65/" + part.file, import.meta.url);
+  const url = new URL("./firmware/luxe/b67/" + part.file, import.meta.url);
   const response = await fetch(url);
   if (!response.ok) throw Error("Failed to download " + part.file);
   const data = new Uint8Array(await response.arrayBuffer());
@@ -47,7 +47,7 @@ export async function installLuxe(loader, fresh, show) {
     await loader.writeFlash({fileArray:[{address,data}],flashSize:"keep",flashMode:"keep",
       flashFreq:"keep",eraseAll:false,compress:true,
       reportProgress(_index,sent,len) {
-        show("Installing B65. Keep the speaker connected.",Math.min(99,Math.floor(100*(written+size*sent/len)/total)));
+        show("Installing B67. Keep the speaker connected.",Math.min(99,Math.floor(100*(written+size*sent/len)/total)));
       }});
     if (await loader.flashMd5sum(address,size) !== md5)
       throw Error("Readback failed at 0x"+address.toString(16)+". Keep USB connected and retry.");
@@ -55,7 +55,7 @@ export async function installLuxe(loader, fresh, show) {
   }
   if (before && await loader.flashMd5sum(0x9000,0x4000)!==before)
     throw Error("Settings verification failed. Check the speaker.");
-  return "B65 verified. "+(before?"Settings preserved. ":"")+"Restart if needed and open settings over USB.";
+  return "B67 verified. "+(before?"Settings preserved. ":"")+"Restart if needed and open settings over USB.";
 }
 
 export async function flashLuxe(port, fresh, show) {

@@ -7,6 +7,7 @@ import {installLuxe} from "./luxe-install.mjs";
 const md5 = bytes => createHash("md5").update(bytes).digest("hex");
 let broken = false;
 globalThis.fetch = async url => {
+  assert(url.pathname.includes("/firmware/luxe/b67/"));
   const data = await readFile(url);
   if (broken && url.pathname.endsWith("/player.bin")) data[21]^=1;
   return new Response(data);
@@ -39,12 +40,16 @@ await run(d,true);
 assert.equal(d.written.at(-1),0x8000);
 assert.equal(await d.flashMd5sum(parts.player.address,parts.player.size),parts.player.md5);
 assert.equal(await d.flashMd5sum(parts.selector.address,parts.selector.size),parts.selector.md5);
+const b65=await readFile(new URL("./firmware/luxe/b65/player.bin",import.meta.url));
+d.flash.set(b65,parts.player.address);
+assert.notEqual(md5(b65),parts.player.md5);
 d.flash.fill(0x5a,0x9000,0xd000);
 const original=d.flash.subarray(0x9000,0xd000).slice().toString("hex");
 d.written.length=0;
 await assert.rejects(run(d,true),/Uncheck/);
 await run(d);
 assert.deepEqual(d.written,[0xc0000,0xd000]);
+assert.equal(await d.flashMd5sum(parts.player.address,parts.player.size),parts.player.md5);
 d.written.length=0;
 const sum=d.flashMd5sum;
 d.flashMd5sum=async(offset,length)=>offset===0x10000 && length===previous.size && !d.written.includes(offset)

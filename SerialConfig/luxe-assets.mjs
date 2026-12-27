@@ -37,9 +37,9 @@ export const parts = {
   "player": {
     "address": 786432,
     "file": "player.bin",
-    "size": 3364176,
-    "sha256": "32e831b930077a1cbe7e9f9e8d59269853787c0c066402d31e03be5c7652afe8",
-    "md5": "4a08506fb8e99721a93208cbda18523f"
+    "size": 3353440,
+    "sha256": "d3f423add30fdafa6c21c05013388775546d7400f2c49a86c0081c8a35c6c573",
+    "md5": "69c1d8bd30d0b4fec17c9b6da33fdf43"
   }
 };
 export const previous = {"size": 638112, "md5": "ea6aa3ca7826fbc7325595e51a56e80a"};

@@ -162,7 +162,7 @@ function updateInstaller() {
   ui.intro.hidden = !muse || Boolean(link);
   ui.picker.hidden = directMuse && muse;
   ui.flashCard.hidden = Boolean(link);
-  ui.flashTitle.textContent = muse ? "Install firmware · " + versionLabel : mncast ? "MnCast unified firmware · B68" : luxe ? "Muse Luxe · B65" : "Firmware";
+  ui.flashTitle.textContent = muse ? "Install firmware · " + versionLabel : mncast ? "MnCast unified firmware · B68" : luxe ? "Muse Luxe · B67" : "Firmware";
   ui.museInstall.hidden = !muse;
   showBootDemo(muse && !link);
   ui.museLmsNotice.hidden = !muse || restore;
@@ -459,7 +459,7 @@ ui.luxeFlash.addEventListener("click", async () => {
   try {
     const port = await choosePort();
     show("Checking the Luxe and the firmware…");
-    const {flashLuxe} = await import("./luxe-install.mjs?v=b65-1");
+    const {flashLuxe} = await import("./luxe-install.mjs?v=b67-1");
     show(await flashLuxe(port, fresh, show));
   } catch (e) {
     show(e.name === "NotFoundError" ? "No port selected." : e.message);
