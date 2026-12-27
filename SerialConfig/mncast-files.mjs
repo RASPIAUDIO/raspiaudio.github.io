@@ -1,4 +1,4 @@
-// MnCast WROVER B69. MD5 for device readback, SHA-256 for downloaded files.
+// MnCast WROVER B70. MD5 for device readback, SHA-256 for downloaded files.
 export const files = [
   {
     "address": 65536,
@@ -10,9 +10,9 @@ export const files = [
   {
     "address": 786432,
     "name": "mangacast-wrover.bin",
-    "size": 3319952,
-    "md5": "ed1c67a46077102bc121334bd6f7088f",
-    "sha256": "5e65828055fbcf80b4a73b9805d49eb57dfdf57e344024aa3a0e900f3175f656"
+    "size": 3325168,
+    "md5": "858d05f710ae67e5c5647c9a8c6955a2",
+    "sha256": "278c9589b8af85f6951c1d2cc2449ae892af52b8f50c4abd8a93c3ca4d086edf"
   },
   {
     "address": 32768,
