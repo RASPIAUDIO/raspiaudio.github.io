@@ -15,7 +15,7 @@ async function run(){
  });
  await page.addInitScript(({html})=>{
   const enc=new TextEncoder(), dec=new TextDecoder();
-  const status=window.deviceState={board:"mangacast-wrover",model:"MnCast",firmware:"2.0-squeezelite-b68-wrover",network:{connected:true,ip:"192.0.2.10"},led:10,optical:false,optical_active:false,audio:{source:"radio",volume:36,station:"FIP",preset:0,profile:0,stopped:false},presets:[{name:"FIP",url:"https://example.org/fip"}],lms:{enabled:true,connected:true},update:{state:"idle",version:68}};
+  const status=window.deviceState={board:"mangacast-wrover",model:"MnCast",firmware:"2.0-squeezelite-b69-wrover",network:{connected:true,ip:"192.0.2.10"},led:10,bluetooth:{name:"MnCast-1234",state:"Off",connected:false,avrcp:false},optical:false,optical_active:false,audio:{source:"radio",volume:36,station:"FIP",preset:0,profile:0,stopped:false},presets:[{name:"FIP",url:"https://example.org/fip"}],lms:{enabled:true,connected:true},update:{state:"idle",version:69}};
   Object.defineProperty(navigator,'serial',{value:{addEventListener(){},requestPort:async()=>{
     let ctrl,route,body;
     return {open:async()=>{},close:async()=>{},setSignals:async signals=>window.signals=signals,
@@ -33,6 +33,13 @@ async function run(){
       let content,type="application/json";
       if(route==='/'){content=html;type='text/html'}
       else if(route==='/status.json')content=JSON.stringify(status);
+      else if(route==='/config.json'&&new URLSearchParams(body).get('action')==='bluetooth'){
+         const command=new URLSearchParams(body).get('command');
+         if(command==='pair')status.bluetooth.state='Pairing';
+         if(command==='close')Object.assign(status.bluetooth,{state:'Off',connected:false,avrcp:false});
+         (window.btActions??=[]).push(command);
+         content='{"ok":true}';
+      }
       else if(route==='/config.json'&&new URLSearchParams(body).has('led')){
          status.led=Number(new URLSearchParams(body).get('led'));content='{"ok":true}';
       }else throw Error(route);
@@ -69,11 +76,24 @@ async function run(){
    assert.equal(await panel.locator('#brightness').textContent(),n?'100%':'Off');
  }
  assert.equal(await panel.locator('#vol').textContent(),'36');
+ await panel.locator('#btPair').click();
+ await panel.getByText('Pairing · MnCast-1234').waitFor();
+ await panel.locator('#btClose').click();
+ await panel.locator('#btPair').waitFor();
+ await page.evaluate(()=>Object.assign(window.deviceState.bluetooth,{state:'Connected',connected:true,avrcp:true}));
+ await panel.getByText('Connected · MnCast-1234').waitFor();
+ for(const action of ['prev','play','pause','next']){
+   await panel.locator('[data-bt="'+action+'"]').click();
+   await page.waitForFunction(a=>window.btActions.at(-1)===a,action);
+ }
+ await panel.locator('#btClose').click();
+ await panel.locator('#btPair').waitFor();
+ assert.deepEqual(await page.evaluate(()=>window.btActions),['pair','close','prev','play','pause','next','close']);
  await page.click('#disconnect');
  await page.evaluate(()=>window.deviceState.board='muse-luxe');await page.click('#connect');
  await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('not a MnCast'));
  assert(!await page.locator('#settings').isVisible());
- console.log("PASS Chrome · WROVER profile, no cross-flash, DTR/RTS low, USB RPC, real device HTML, 0/100, wrong board rejection");
+ console.log("PASS Chrome · WROVER profile, no cross-flash, DTR/RTS low, USB RPC, real device HTML, 0/100, B69 Bluetooth controls, wrong board rejection");
  }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1});

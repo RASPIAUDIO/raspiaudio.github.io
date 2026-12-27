@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>USB Configurator | RASPIAUDIO</title>
   <script type="module" src="../S31/Squeezelite/web/install-button.js"></script>
-  <script type="module" src="./configurator.js?v=wrover-l67-m68-1"></script>
+  <script type="module" src="./configurator.js?v=wrover-l67-m69-1"></script>
   <style>
     :root{font:16px/1.5 system-ui,sans-serif;color-scheme:dark;--page:#0d1521;--panel:#172435;--line:#354966;--text:#edf5ff;--muted:#b3c5db;--accent:#89d4ff;background:var(--page);color:var(--text)}
     body{margin:0 auto;max-width:1220px;padding:24px clamp(16px,4vw,48px) 36px}header{margin-bottom:20px}a{color:var(--accent)}
@@ -60,10 +60,10 @@
           <select id="device"><option value="mncast-s31">MnCast · Squeezelite ESP32-S31</option><option value="mangacast-wrover">MnCast · ESP32-WROVER</option><option value="muse-s3">Muse Radio unified firmware</option><option value="muse-luxe">Muse Luxe · ESP32-WROVER</option></select>
         </div>
         <div id="wroverHelp" hidden>
-          <p>Original MnCast · ESP32-WROVER · 4 MB only. Connect a USB data cable and close other serial apps. B68 keeps radio playback responsive during update checks. Allow about 25 seconds for a check. <a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/wrover-b68" target="_blank" rel="noopener">Release notes ↗</a></p>
+          <p>Original MnCast · ESP32-WROVER · 4 MB only. Connect a USB data cable and close other serial apps. For Bluetooth, open settings after installation and choose <strong>Bluetooth audio → Pair for 2 minutes</strong>. <a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/wrover-b69" target="_blank" rel="noopener">Release notes ↗</a></p>
           <p>Recognized MnCast upgrades keep your settings. An older installation may require a fresh start. Back up your settings first.</p>
           <label><input id="mnErase" type="checkbox" autocomplete="off"> Erase all · removes Wi-Fi, stations and preferences</label>
-          <p><button class="primary" id="mnFlash" disabled>Install MnCast B68</button> <a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/release/mncast-wrover" target="_blank" rel="noopener">User guide ↗</a></p>
+          <p><button class="primary" id="mnFlash" disabled>Install MnCast B69</button> <a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/release/mncast-wrover" target="_blank" rel="noopener">User guide ↗</a></p>
           <progress id="mnProgress" max="100" hidden></progress>
           <div id="mnMessage" role="status"></div>
         </div>

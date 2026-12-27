@@ -1,4 +1,4 @@
-import {files, recoveries, blank} from './mncast-files.mjs?v=b68';
+import {files, recoveries, blank} from './mncast-files.mjs?v=b69';
 
 export async function checkProtection(loader) {
   if (loader.chip.CHIP_NAME !== "ESP32" || loader.secureDownloadMode)
@@ -26,10 +26,10 @@ export async function install(loader, erase, report, get = fetch) {
     throw Error("Unknown layout. Back up your settings first. Only for a first install on MnCast WROVER, select Erase all to start fresh.");
   }
   const settings = !erase && preserve ? await md5(0x9000,0x4000) : null;
-  report("Downloading and verifying B68…",0);
+  report("Downloading and verifying B69…",0);
   const parts = [];
   for (const part of files) {
-    const response = await get(new URL("./firmware/mncast-b68/"+part.name, import.meta.url), {cache:'no-store'});
+    const response = await get(new URL("./firmware/mncast-b69/"+part.name, import.meta.url), {cache:'no-store'});
     if (!response.ok) throw Error("Download failed. Nothing written.");
     const data = new Uint8Array(await response.arrayBuffer());
     const digest = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",data)), b => b.toString(16).padStart(2,'0')).join('');
@@ -53,7 +53,7 @@ export async function install(loader, erase, report, get = fetch) {
   for (const part of files) if (await md5(part.address,part.size) !== part.md5)
     throw Error("Verification failed for "+part.name+". Keep USB connected and retry.");
   if (settings && await md5(0x9000,0x4000) !== settings) throw Error("Settings verification failed.");
-  return "B68 verified." + (settings ? " Saved settings verified." : "");
+  return "B69 verified." + (settings ? " Saved settings verified." : "");
 }
 
 export async function flashMnCast(port,erase,report) {
