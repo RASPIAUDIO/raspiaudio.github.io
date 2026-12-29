@@ -162,7 +162,7 @@ function updateInstaller() {
   ui.intro.hidden = !muse || Boolean(link);
   ui.picker.hidden = directMuse && muse;
   ui.flashCard.hidden = Boolean(link);
-  ui.flashTitle.textContent = muse ? "Install firmware · " + versionLabel : mncast ? "MnCast unified firmware · B74" : luxe ? "Muse Luxe · B67" : "Firmware";
+  ui.flashTitle.textContent = muse ? "Install firmware · " + versionLabel : mncast ? "MnCast unified firmware · B75" : luxe ? "Muse Luxe · B67" : "Firmware";
   ui.museInstall.hidden = !muse;
   showBootDemo(muse && !link);
   ui.museLmsNotice.hidden = !muse || restore;
@@ -216,12 +216,12 @@ ui.mnFlash.addEventListener("click", async () => {
   try {
     show("Select the MnCast serial port.");
     const port = await navigator.serial.requestPort();
-    const warning = erase ? "Permanently ERASE ALL data on the entire flash chip, including Wi-Fi and presets, and install B74?" : "Install B74 while keeping recognized settings?";
+    const warning = erase ? "Permanently ERASE ALL data on the entire flash chip, including Wi-Fi and presets, and install B75?" : "Install B75 while keeping recognized settings?";
     if (!confirm("Confirm that the selected port belongs to the original MnCast WROVER with 4 MB or 8 MB of flash. Other models can use the same USB adapter. " + warning)) {
       show("Cancelled. Nothing written.");
       return;
     }
-    const {flashMnCast} = await import("./mncast-install.mjs?v=b74-2");
+    const {flashMnCast} = await import("./mncast-install.mjs?v=b75");
     show(await flashMnCast(port,erase,show),100);
   } catch (e) {
     show(e.name === "NotFoundError" ? "No port selected. Nothing written." : e.message);

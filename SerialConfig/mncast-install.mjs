@@ -1,4 +1,4 @@
-import {files, recoveries, blank} from './mncast-files.mjs?v=b74';
+import {files, recoveries, blank} from './mncast-files.mjs?v=b75';
 
 export async function checkProtection(loader) {
   if (loader.chip.CHIP_NAME !== "ESP32" || loader.secureDownloadMode)
@@ -15,7 +15,7 @@ export async function install(loader, erase, report, get = fetch) {
   const capacity = await loader.detectFlashSize();
   if (!["4MB", "8MB"].includes(capacity))
     throw Error("This build requires a MnCast ESP32-WROVER with 4 MB or 8 MB of flash. Nothing written.");
-  // Both capacities use the same B74 layout in the lower 4 MB.
+  // Both capacities use the same B75 layout in the lower 4 MB.
   const md5 = (address, size) => loader.flashMd5sum(address, size);
   const table = files.find(f => f.address === 0x8000);
   const known = await md5(table.address, table.size) === table.md5;
@@ -29,10 +29,10 @@ export async function install(loader, erase, report, get = fetch) {
     throw Error("Unknown layout. Back up your settings first. Only for a first install on MnCast WROVER, select Erase all to start fresh.");
   }
   const settings = !erase && preserve ? await md5(0x9000,0x4000) : null;
-  report("Downloading and verifying B74…",0);
+  report("Downloading and verifying B75…",0);
   const parts = [];
   for (const part of files) {
-    const response = await get(new URL("./firmware/mncast-b74/"+part.name, import.meta.url), {cache:'no-store'});
+    const response = await get(new URL("./firmware/mncast-b75/"+part.name, import.meta.url), {cache:'no-store'});
     if (!response.ok) throw Error("Download failed. Nothing written.");
     const data = new Uint8Array(await response.arrayBuffer());
     const digest = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",data)), b => b.toString(16).padStart(2,'0')).join('');
@@ -58,7 +58,7 @@ export async function install(loader, erase, report, get = fetch) {
   for (const part of files) if (await md5(part.address,part.size) !== part.md5)
     throw Error("Verification failed for "+part.name+". Keep USB connected and retry.");
   if (settings && await md5(0x9000,0x4000) !== settings) throw Error("Settings verification failed.");
-  return "B74 verified." + (settings ? " Saved settings verified." : "");
+  return "B75 verified." + (settings ? " Saved settings verified." : "");
 }
 
 export async function flashMnCast(port,erase,report) {

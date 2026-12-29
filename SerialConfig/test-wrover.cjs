@@ -15,7 +15,7 @@ async function run(){
  });
  await page.addInitScript(({html})=>{
   const enc=new TextEncoder(), dec=new TextDecoder();
-  const status=window.deviceState={board:"mangacast-wrover",model:"MnCast",firmware:"2.0-squeezelite-b74-wrover",network:{connected:true,ip:"192.0.2.10"},led:10,bluetooth:{name:"MnCast-1234",state:"Pairing",automatic:true,connected:false,avrcp:false},optical:false,optical_active:false,audio:{source:"radio",volume:36,station:"FIP",preset:0,profile:0,stopped:false},presets:[{name:"FIP",url:"https://example.org/fip"}],lms:{enabled:true,connected:true},update:{state:"idle",version:74}};
+  const status=window.deviceState={board:"mangacast-wrover",model:"MnCast",firmware:"2.0-squeezelite-b75-wrover",network:{connected:true,ip:"192.0.2.10"},led:10,bluetooth:{name:"MnCast-1234",state:"Pairing",automatic:true,connected:false,avrcp:false},optical:false,optical_active:false,audio:{source:"radio",volume:36,station:"FIP",preset:0,profile:0,stopped:false},presets:[{name:"FIP",url:"https://example.org/fip"}],lms:{enabled:true,connected:true},update:{state:"idle",version:75}};
   Object.defineProperty(navigator,'serial',{value:{addEventListener(){},requestPort:async()=>{
     let ctrl,route,body;
     return {open:async()=>{},close:async()=>{},setSignals:async signals=>window.signals=signals,
@@ -57,10 +57,12 @@ async function run(){
  assert(!await page.locator('#museFlash').isVisible());
  assert(await page.locator('#mnFlash').isVisible());
  assert.match(await page.locator('#wroverHelp').innerText(),/4 MB or 8 MB/);
+ assert.match(await page.locator('#mnFlash').innerText(),/Install MnCast B75/);
  const confirmation=page.waitForEvent('dialog');
  const clickInstall=page.click('#mnFlash');
  const dialog=await confirmation;
  assert.match(dialog.message(),/4 MB or 8 MB/);
+ assert.match(dialog.message(),/Install B75/);
  await dialog.dismiss();
  await clickInstall;
  await page.getByText('Cancelled. Nothing written.').waitFor();
@@ -111,7 +113,7 @@ async function run(){
  await page.evaluate(()=>window.deviceState.board='muse-luxe');await page.click('#connect');
  await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('not a MnCast'));
  assert(!await page.locator('#settings').isVisible());
- console.log("PASS Chrome · WROVER profile, no cross-flash, DTR/RTS low, USB RPC, real device HTML, 0/100, B74 Bluetooth controls, wrong board rejection");
+ console.log("PASS Chrome · WROVER profile, no cross-flash, DTR/RTS low, USB RPC, real device HTML, 0/100, B75 Bluetooth controls, wrong board rejection");
  }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1});
