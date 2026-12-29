@@ -11,8 +11,11 @@ export async function checkProtection(loader) {
 
 export async function install(loader, erase, report, get = fetch) {
   await checkProtection(loader);
-  if (!loader.IS_STUB || await loader.detectFlashSize() !== '4MB')
-    throw Error("This build requires the 4 MB MnCast ESP32-WROVER.");
+  if (!loader.IS_STUB) throw Error("Could not start the USB flash loader. Nothing written.");
+  const capacity = await loader.detectFlashSize();
+  if (!["4MB", "8MB"].includes(capacity))
+    throw Error("This build requires a MnCast ESP32-WROVER with 4 MB or 8 MB of flash. Nothing written.");
+  // Both capacities use the same B74 layout in the lower 4 MB.
   const md5 = (address, size) => loader.flashMd5sum(address, size);
   const table = files.find(f => f.address === 0x8000);
   const known = await md5(table.address, table.size) === table.md5;
@@ -39,7 +42,9 @@ export async function install(loader, erase, report, get = fetch) {
   if (erase) {
     report("Erasing all settings and firmware…",0);
     await loader.eraseFlash();
-    if (await md5(0,0x400000) !== blank) throw Error("Erase verification failed.");
+    if (await md5(0,0x400000) !== blank ||
+        (capacity === "8MB" && await md5(0x400000,0x400000) !== blank))
+      throw Error("Erase verification failed.");
   }
   const total = parts.reduce((s,p)=>s+p.size,0);
   let done=0;
@@ -64,7 +69,7 @@ export async function flashMnCast(port,erase,report) {
   const transport=new Transport(port,false);
   const loader=new MnLoader({transport,baudrate:230400,terminal:{clean(){},write(){},writeLine(){}}});
   try {
-    report("Connecting to MnCast…",0);
+    report("Connecting to MnCast… Press and hold the silver knob until the download starts.",0);
     await loader.main();
     const result=await install(loader,erase,report);
     try { await loader.after("hard_reset"); } catch { return result+" Restart MnCast."; }

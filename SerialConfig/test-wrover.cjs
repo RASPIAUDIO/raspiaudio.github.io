@@ -56,6 +56,14 @@ async function run(){
  assert(!await page.locator('#installer').isVisible());
  assert(!await page.locator('#museFlash').isVisible());
  assert(await page.locator('#mnFlash').isVisible());
+ assert.match(await page.locator('#wroverHelp').innerText(),/4 MB or 8 MB/);
+ const confirmation=page.waitForEvent('dialog');
+ const clickInstall=page.click('#mnFlash');
+ const dialog=await confirmation;
+ assert.match(dialog.message(),/4 MB or 8 MB/);
+ await dialog.dismiss();
+ await clickInstall;
+ await page.getByText('Cancelled. Nothing written.').waitFor();
  assert(!await page.locator('#mnErase').isChecked());
  await page.check('#mnErase');
  await device.selectOption('mncast-s31');assert(await page.locator('#installer').isVisible());

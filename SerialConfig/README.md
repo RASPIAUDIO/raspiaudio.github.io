@@ -2,6 +2,10 @@
 
 ### MnCast · ESP32-WROVER
 
+The USB installer accepts **4 MB or 8 MB of flash**. Both use the same B74 firmware in the first 4 MB. Normal updates leave the upper 4 MB untouched. **Erase all** permanently clears the entire chip.
+
+After confirming the USB port, press and hold the silver knob when **Connecting to MnCast…** appears. Release it when the download starts. Keep USB connected until **B74 verified**. [Watch the button sequence](./mncast-b74-usb.gif).
+
 Open [MnCast settings](./?device=mangacast-wrover) in desktop Chrome or Edge. Start the player normally, connect its USB data cable and select **Open settings over USB**. Choose its serial port. Choose **Install MnCast B74** for the public player and signed update support. Keep **Erase all** off to preserve recognized settings. First installs over an unknown layout require a backup and explicit full erase. The S31 installer is for a different processor.
 
 In [B74](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/wrover-b74), MnCast briefly buffers incoming Bluetooth audio to reduce stuttering after switching from AirPlay or Internet radio.

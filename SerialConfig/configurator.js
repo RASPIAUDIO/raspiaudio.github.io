@@ -216,12 +216,12 @@ ui.mnFlash.addEventListener("click", async () => {
   try {
     show("Select the MnCast serial port.");
     const port = await navigator.serial.requestPort();
-    const warning = erase ? "ERASE ALL settings, Wi-Fi and presets permanently and install B74?" : "Install B74 while keeping recognized settings?";
-    if (!confirm("Confirm that the selected port belongs to the original MnCast WROVER, 4 MB. Other models can use the same USB adapter. " + warning)) {
+    const warning = erase ? "Permanently ERASE ALL data on the entire flash chip, including Wi-Fi and presets, and install B74?" : "Install B74 while keeping recognized settings?";
+    if (!confirm("Confirm that the selected port belongs to the original MnCast WROVER with 4 MB or 8 MB of flash. Other models can use the same USB adapter. " + warning)) {
       show("Cancelled. Nothing written.");
       return;
     }
-    const {flashMnCast} = await import("./mncast-install.mjs?v=b74");
+    const {flashMnCast} = await import("./mncast-install.mjs?v=b74-2");
     show(await flashMnCast(port,erase,show),100);
   } catch (e) {
     show(e.name === "NotFoundError" ? "No port selected. Nothing written." : e.message);
