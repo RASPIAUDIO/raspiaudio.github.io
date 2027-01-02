@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>USB Configurator | RASPIAUDIO</title>
   <script type="module" src="../S31/Squeezelite/web/install-button.js"></script>
-  <script type="module" src="./configurator.js?v=radio-b66-1-mn75"></script>
+  <script type="module" src="./configurator.js?v=radio-b66-1-mn76"></script>
   <style>
     :root{font:16px/1.5 system-ui,sans-serif;color-scheme:dark;--page:#0d1521;--panel:#172435;--line:#354966;--text:#edf5ff;--muted:#b3c5db;--accent:#89d4ff;background:var(--page);color:var(--text)}
     body{margin:0 auto;max-width:1220px;padding:24px clamp(16px,4vw,48px) 36px}header{margin-bottom:20px}a{color:var(--accent)}
@@ -61,22 +61,22 @@
         </div>
         <div id="wroverHelp" hidden>
           <p><strong>Original MnCast · ESP32-WROVER · 4 MB or 8 MB flash</strong>. Connect a USB data cable and close other serial apps.</p>
-          <p>When you see <strong>Connecting to MnCast…</strong>, press and hold the silver knob. Release it when the download starts. Keep USB connected until <strong>B75 verified</strong>.</p>
+          <p>When you see <strong>Connecting to MnCast…</strong>, press and hold the silver knob. Release it when the download starts. Keep USB connected until <strong>B76 verified</strong>.</p>
           <p>Leave <strong>Erase all</strong> off for upgrades. If you see <strong>Unknown layout</strong>, back up your settings before choosing a fresh install.</p>
           <label><input id="mnErase" type="checkbox" autocomplete="off"> Erase all · permanently deletes all data on the entire chip</label>
-          <p><button class="primary" id="mnFlash" disabled>Install MnCast B75</button> <a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/release/mncast-wrover" target="_blank" rel="noopener">User guide ↗</a></p>
+          <p><button class="primary" id="mnFlash" disabled>Install MnCast B76</button> <a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/tree/release/mncast-wrover" target="_blank" rel="noopener">User guide ↗</a></p>
           <progress id="mnProgress" max="100" hidden></progress>
           <div id="mnMessage" role="status"></div>
           <details open style="margin-top:14px">
             <summary style="cursor:pointer;font-weight:600">When to press the silver knob</summary>
             <figure style="max-width:460px;margin:10px 0">
-              <a href="./mncast-b74-usb.gif" target="_blank" rel="noopener" title="Enlarge the original B74 demonstration. The button timing is the same on B75." style="display:block;overflow:hidden;aspect-ratio:640/384;border-radius:8px;cursor:zoom-in">
+              <a href="./mncast-b74-usb.gif" target="_blank" rel="noopener" title="Enlarge the original B74 demonstration. The button timing is the same on B76." style="display:block;overflow:hidden;aspect-ratio:640/384;border-radius:8px;cursor:zoom-in">
                 <img src="./mncast-b74-usb.gif" loading="lazy" width="640" height="540" style="display:block;width:100%;height:auto;margin:0;transform:translateY(-9.25926%)" alt="A finger presses the silver knob straight down on the MnCast.">
               </a>
               <figcaption style="margin-top:8px">Choose the port first. Hold the knob while connecting, then release it when the download starts.</figcaption>
             </figure>
           </details>
-          <p><strong>New in B75</strong> · MnCast checks for updates over Wi-Fi at startup and once a day. When an update appears on the OLED, click the silver knob to review it. Click again to install or turn to postpone. <a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/wrover-b75" target="_blank" rel="noopener">Release notes ↗</a></p>
+          <p><strong>New in B76</strong> · Wi-Fi setup automatically lists nearby networks. Pick yours or type a hidden network name. New installations start on FIP. Upgrades keep your station and presets. <a href="https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/wrover-b76" target="_blank" rel="noopener">Release notes ↗</a></p>
           <p>Bluetooth pairing is on by default. Select <strong>MnCast-XXXX</strong> on your phone. Nearby devices can connect without a PIN. To limit discovery, turn off <strong>Allow pairing automatically</strong> in Bluetooth audio settings.</p>
         </div>
         <div id="luxeInstall" hidden>

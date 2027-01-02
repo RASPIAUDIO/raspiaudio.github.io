@@ -2,13 +2,15 @@
 
 ### MnCast · ESP32-WROVER
 
-The USB installer accepts **4 MB or 8 MB of flash**. Both use the same B75 firmware in the first 4 MB. Normal updates leave the upper 4 MB untouched. **Erase all** permanently clears the entire chip.
+The USB installer accepts **4 MB or 8 MB of flash**. Both use the same B76 firmware in the first 4 MB. Normal updates leave the upper 4 MB untouched. **Erase all** permanently clears the entire chip.
 
-After confirming the USB port, press and hold the silver knob when **Connecting to MnCast…** appears. Release it when the download starts. Keep USB connected until **B75 verified**. [Watch the button sequence](./mncast-b74-usb.gif).
+After confirming the USB port, press and hold the silver knob when **Connecting to MnCast…** appears. Release it when the download starts. Keep USB connected until **B76 verified**. [Watch the button sequence](./mncast-b74-usb.gif).
 
-Open [MnCast settings](./?device=mangacast-wrover) in desktop Chrome or Edge. Start the player normally, connect its USB data cable and select **Open settings over USB**. Choose its serial port. Choose **Install MnCast B75** for the public player and signed update support. Keep **Erase all** off to preserve recognized settings. First installs over an unknown layout require a backup and explicit full erase. The S31 installer is for a different processor.
+Open [MnCast settings](./?device=mangacast-wrover) in desktop Chrome or Edge. Start the player normally, connect its USB data cable and select **Open settings over USB**. Choose its serial port. Choose **Install MnCast B76** for the public player and signed update support. Keep **Erase all** off to preserve recognized settings. First installs over an unknown layout require a backup and explicit full erase. The S31 installer is for a different processor.
 
-[B75](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/wrover-b75) adds update alerts on the OLED. MnCast checks for updates over Wi-Fi at startup and once a day. When an update appears on the OLED, click the silver knob to review it. Click again to install or turn to postpone. If you miss the alert, use **Firmware update → Check GitHub** in settings. On B74, use that same menu to get B75.
+[B76](https://github.com/RASPIAUDIO/MuseRadio-DEMO/releases/tag/wrover-b76) automatically scans for nearby Wi-Fi networks in setup. Select a network, enter its password and choose **Connect**. Use **Scan again** to refresh the list or type the name of a hidden network. FIP is the default for new players. Upgrades keep the selected station and preset order.
+
+From B75 onwards, MnCast checks for updates over Wi-Fi at startup and once a day. When an update appears on the OLED, click the silver knob to review it. Click again to install or turn to postpone. If you miss the alert, use **Firmware update → Check GitHub** in settings. On B74 and earlier compatible builds, use that same menu to get B76.
 
 In Music Assistant, leave AirPlay on **Automatic**. Select the native Sendspin player and press **Play** to take over directly from AirPlay. Connecting a Bluetooth device in silence leaves the current stream playing. Start audio on that device to switch. After you stop Sendspin or Bluetooth, the local station resumes if it was playing. FIP can show a programme name when track details are missing.
 
@@ -22,7 +24,7 @@ On B66 or later, **Now playing → Status LED** controls brightness from 0 (off)
 
 In **Firmware update**, choose **Check GitHub**, review the offered version and confirm it. The player needs Wi-Fi even when the controls are open over USB.
 
-Run `node --test test-mncast-install.mjs` to check the B75 assets, offsets, settings preservation and refusal paths. The test uses simulated flash and real download bytes.
+Run `node --test test-mncast-install.mjs` to check the B76 assets, offsets, settings preservation and refusal paths. The test uses simulated flash and real download bytes.
 
 Run `node test-wrover.cjs path/to/wrover/portal/PortalPage.h` with playwright-core and Chrome installed to test the selector and settings bridge using the actual firmware page and simulated Web Serial frames.
 

@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {install} from './mncast-install.mjs';
 import {files, recoveries} from './mncast-files.mjs';
 
-const read = f => readFileSync(new URL('./firmware/mncast-b75/'+f.name,import.meta.url));
+const read = f => readFileSync(new URL('./firmware/mncast-b76/'+f.name,import.meta.url));
 const get = async url => new Response(readFileSync(url));
 const digest = data => createHash("md5").update(data).digest("hex");
 function board(mode, mb=4) {
@@ -33,7 +33,7 @@ function board(mode, mb=4) {
     }};
 }
 const run=(l,erase=false,download=get)=>install(l,erase,()=>{},download);
-for (const mb of [4,8]) test(mb+" MB factory B75, empty NVS, correct flash offsets",async()=>{
+for (const mb of [4,8]) test(mb+" MB factory B76, empty NVS, correct flash offsets",async()=>{
   const l=board(undefined,mb);await run(l);
   assert.deepEqual(l.writes.sort((a,b)=>a-b),[4096,32768,53248,65536,786432]);
   assert(l.b.subarray(0x9000,0xd000).every(x=>x===255));
@@ -72,7 +72,7 @@ test("recognized private Recovery upgrade preserves all settings", async()=>{
   const l=board("old");await run(l);assert.deepEqual(l.writes.sort((a,b)=>a-b),[65536,786432]);
   assert(l.b.subarray(0x9000,0xd000).every(x=>x===60));
 });
-for (const previous of ["b67","b68","b69","b70","b72","b73","b74"]) test(`Upgrade from ${previous} to B75 writes only the player and preserves the entire settings partition`, async()=>{
+for (const previous of ["b67","b68","b69","b70","b72","b73","b74","b75"]) test(`Upgrade from ${previous} to B76 writes only the player and preserves the entire settings partition`, async()=>{
   const l = board();
   for (const f of files) {
     readFileSync(new URL(`./firmware/mncast-${previous}/${f.name}`,import.meta.url)).copy(l.b,f.address);
@@ -85,15 +85,15 @@ for (const previous of ["b67","b68","b69","b70","b72","b73","b74"]) test(`Upgrad
   const player=files.find(f=>f.address===0xc0000);
   assert.deepEqual(l.b.subarray(player.address,player.address+player.size),read(player));
 });
-test("8 MB B74 to B75 keeps the entire settings area and the upper 4 MB", async()=>{
+test("8 MB B75 to B76 keeps the entire settings area and the upper 4 MB", async()=>{
   const l=board(undefined,8);
   for (const f of files) {
-    readFileSync(new URL(`./firmware/mncast-b74/${f.name}`,import.meta.url)).copy(l.b,f.address);
+    readFileSync(new URL(`./firmware/mncast-b75/${f.name}`,import.meta.url)).copy(l.b,f.address);
   }
   l.b.fill(0x33,0x9000,0xd000);
   l.b.fill(0x5a,0x400000);
   const original=Buffer.from(l.b.subarray(0,0xc0000));
-  assert.match(await run(l),/B75 verified\. Saved settings verified/);
+  assert.match(await run(l),/B76 verified\. Saved settings verified/);
   assert.deepEqual(l.writes,[0xc0000]);
   assert.deepEqual(l.b.subarray(0,0xc0000),original);
   assert(l.b.subarray(0x400000).every(x=>x===0x5a));

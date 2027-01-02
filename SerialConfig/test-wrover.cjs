@@ -15,7 +15,7 @@ async function run(){
  });
  await page.addInitScript(({html})=>{
   const enc=new TextEncoder(), dec=new TextDecoder();
-  const status=window.deviceState={board:"mangacast-wrover",model:"MnCast",firmware:"2.0-squeezelite-b75-wrover",network:{connected:true,ip:"192.0.2.10"},led:10,bluetooth:{name:"MnCast-1234",state:"Pairing",automatic:true,connected:false,avrcp:false},optical:false,optical_active:false,audio:{source:"radio",volume:36,station:"FIP",preset:0,profile:0,stopped:false},presets:[{name:"FIP",url:"https://example.org/fip"}],lms:{enabled:true,connected:true},update:{state:"idle",version:75}};
+  const status=window.deviceState={board:"mangacast-wrover",model:"MnCast",firmware:"2.0-squeezelite-b76-wrover",network:{canScan:true,connected:true,ip:"192.0.2.10"},led:10,bluetooth:{name:"MnCast-1234",state:"Pairing",automatic:true,connected:false,avrcp:false},optical:false,optical_active:false,audio:{source:"radio",volume:36,station:"FIP",preset:0,profile:0,stopped:false},presets:[{name:"FIP",url:"https://example.org/fip"}],lms:{enabled:true,connected:true},update:{state:"idle",version:76}};
   Object.defineProperty(navigator,'serial',{value:{addEventListener(){},requestPort:async()=>{
     let ctrl,route,body;
     return {open:async()=>{},close:async()=>{},setSignals:async signals=>window.signals=signals,
@@ -33,6 +33,12 @@ async function run(){
       let content,type="application/json";
       if(route==='/'){content=html;type='text/html'}
       else if(route==='/status.json')content=JSON.stringify(status);
+      else if(route==='/config.json'&&new URLSearchParams(body).get('action')==='wifi-scan'){
+         content='null';
+      }
+      else if(route==='/config.json'&&new URLSearchParams(body).get('action')==='wifi-results'){
+         content='["Studio","Studio","Second"]';
+      }
       else if(route==='/config.json'&&new URLSearchParams(body).get('action')==='bluetooth'){
          const command=new URLSearchParams(body).get('command');
          if(command==='auto-off')Object.assign(status.bluetooth,{automatic:false,state:'Off'});
@@ -57,12 +63,12 @@ async function run(){
  assert(!await page.locator('#museFlash').isVisible());
  assert(await page.locator('#mnFlash').isVisible());
  assert.match(await page.locator('#wroverHelp').innerText(),/4 MB or 8 MB/);
- assert.match(await page.locator('#mnFlash').innerText(),/Install MnCast B75/);
+ assert.match(await page.locator('#mnFlash').innerText(),/Install MnCast B76/);
  const confirmation=page.waitForEvent('dialog');
  const clickInstall=page.click('#mnFlash');
  const dialog=await confirmation;
  assert.match(dialog.message(),/4 MB or 8 MB/);
- assert.match(dialog.message(),/Install B75/);
+ assert.match(dialog.message(),/Install B76/);
  await dialog.dismiss();
  await clickInstall;
  await page.getByText('Cancelled. Nothing written.').waitFor();
@@ -75,6 +81,9 @@ async function run(){
  await page.click('#connect');
  const panel=page.frameLocator('#panel');
  await panel.locator('#led').waitFor();
+ await panel.locator('#nearby').selectOption('Studio',{timeout:5000});
+ assert.equal(await panel.locator('#nearby option').count(),3);
+ assert.equal(await panel.locator('#ssid').inputValue(),'Studio');
  if(process.env.PREVIEW){
    await panel.locator('#light summary').click();
    await page.locator('#panel').evaluate(frame=>frame.style.setProperty("height","1280px","important"));
@@ -113,7 +122,7 @@ async function run(){
  await page.evaluate(()=>window.deviceState.board='muse-luxe');await page.click('#connect');
  await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('not a MnCast'));
  assert(!await page.locator('#settings').isVisible());
- console.log("PASS Chrome · WROVER profile, no cross-flash, DTR/RTS low, USB RPC, real device HTML, 0/100, B75 Bluetooth controls, wrong board rejection");
+ console.log("PASS Chrome · WROVER profile, no cross-flash, DTR/RTS low, USB RPC, real device HTML, 0/100, B76 Wi-Fi discovery and Bluetooth controls, wrong board rejection");
  }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1});
